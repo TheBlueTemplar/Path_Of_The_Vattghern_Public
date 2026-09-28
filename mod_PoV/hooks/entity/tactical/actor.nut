@@ -59,12 +59,6 @@
 
 			// Rain kinda rework
 			this.getSkills().add(this.new("scripts/skills/special/pov_rain_special"));
-
-			// PoV Extra Scaling (optional)
-			if (::TLW.EnemyScaling && this.getFaction() != this.Const.Faction.Player) {
-				this.m.Skills.add(this.new("scripts/skills/special/pov_scaling_special"));
-			}
-
 		}
 
 	}
@@ -86,14 +80,20 @@
 		}
 	}
 
-	// If SSU Tweaks enabled, remove their Armor Encumburance Effect
-	// Done in onAfterInit rather than onInit because removeByID calls
-	// update() which calls onUpdateInjuryLayer(), and that requires
-	// sprites (e.g. "body") that child classes add after actor.onInit()
+	// Defer HP scaling and skill removal until child classes have created their sprites.
+	// Skill updates can call onUpdateInjuryLayer() once maximum HP is positive.
 	q.onAfterInit = @(__original) function () {
 
 		__original();
 
+		// PoV Extra Scaling (optional)
+		if (::World.State.getPlayer() != null && this.Tactical.isActive()
+			&& ::TLW.EnemyScaling && this.getFaction() != this.Const.Faction.Player)
+		{
+			this.m.Skills.add(this.new("scripts/skills/special/pov_scaling_special"));
+		}
+
+		// If SSU Tweaks enabled, remove their Armor Encumburance Effect
 		if (::TLW.hasSSU && ::TLW.SSUTweaks) {
 			if (this.getSkills().hasSkill("effects.ptr_armor_fatigue_recovery")) {
 				this.getSkills().removeByID("effects.ptr_armor_fatigue_recovery");
