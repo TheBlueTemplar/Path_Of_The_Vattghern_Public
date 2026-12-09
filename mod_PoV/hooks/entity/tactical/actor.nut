@@ -1,5 +1,5 @@
 ::TLW.HooksMod.hook("scripts/entity/tactical/actor", function (q) {
-// THERE IS ANOTHER TREE HOOK BELOW!
+	// THERE IS ANOTHER TREE HOOK BELOW!
 
 	// Custom Srprite Layers Addition
 	q.onInit = @(__original) function () {
@@ -59,37 +59,41 @@
 
 			// Rain kinda rework
 			this.getSkills().add(this.new("scripts/skills/special/pov_rain_special"));
-
-			// PoV Extra Scaling (optional)
-			if (::TLW.EnemyScaling && this.getFaction() != this.Const.Faction.Player) {
-				this.m.Skills.add(this.new("scripts/skills/special/pov_scaling_special"));
-			}
-
 		}
 
 	}
 
 	// Add some of my own sprite layers, so they dont appear in party screen, turn order images etc.
-	q.getImagePath = @(__original) function ()
-	{
-		if (!this.isPlacedOnMap() || this.isDiscovered())
-		{
-			return "tacticalentity(" + this.m.ContentID + "," + this.getID() + ",pov_bust_replacement,socket,miniboss,arrow)";
-		}
-		else
-		{
+	q.getImagePath = @(__original) function () {
+		if (!this.isPlacedOnMap() || this.isDiscovered()) {
+			local result = "tacticalentity(" + this.m.ContentID + "," + this.getID();
+			if (this.hasSprite("pov_bust_replacement")) {
+				result += ",pov_bust_replacement";
+			}
+			if (this.hasSprite("socket")) {
+				result += ",socket";
+			}
+			result += ",miniboss,arrow)";
+			return result;
+		} else {
 			return "ui/images/undiscovered_opponent.png";
 		}
 	}
 
-	// If SSU Tweaks enabled, remove their Armor Encumburance Effect
-	// Done in onAfterInit rather than onInit because removeByID calls
-	// update() which calls onUpdateInjuryLayer(), and that requires
-	// sprites (e.g. "body") that child classes add after actor.onInit()
+	// Defer HP scaling and skill removal until child classes have created their sprites.
+	// Skill updates can call onUpdateInjuryLayer() once maximum HP is positive.
 	q.onAfterInit = @(__original) function () {
-		
+
 		__original();
 
+		// PoV Extra Scaling (optional)
+		if (::World.State.getPlayer() != null && this.Tactical.isActive()
+			&& ::TLW.EnemyScaling && this.getFaction() != this.Const.Faction.Player)
+		{
+			this.m.Skills.add(this.new("scripts/skills/special/pov_scaling_special"));
+		}
+
+		// If SSU Tweaks enabled, remove their Armor Encumburance Effect
 		if (::TLW.hasSSU && ::TLW.SSUTweaks) {
 			if (this.getSkills().hasSkill("effects.ptr_armor_fatigue_recovery")) {
 				this.getSkills().removeByID("effects.ptr_armor_fatigue_recovery");
@@ -102,14 +106,15 @@
 			this.getSprite("pov_bust_replacement").setBrush("pov_bust_base_beasts")
 		}*/
 
-		if (this.hasSprite("socket") && this.hasSprite("pov_bust_replacement"))
+		if (this.hasSprite("socket")
+			&& this.hasSprite("pov_bust_replacement")
+			&& this.getSprite("socket").HasBrush)
 		{
 			local socket = this.getSprite("socket");
 			local replacement = this.getSprite("pov_bust_replacement");
 			local brush = socket.getBrush().Name;
 
-			switch (brush)
-			{
+			switch (brush) {
 				case "bust_base_assassin":
 					replacement.setBrush("pov_bust_base_assassin");
 					break;
@@ -178,6 +183,22 @@
 
 	}
 
+	// Dying while the entity is still moving crashes the game, so we delay it until
+	// tactical_state can handle it.
+	q.kill = @(__original) function (_killer = null, _skill = null, _fatalityType = ::Const.FatalityType.None, _silent = false) {
+		if (this.isAlive()
+			&& ("State" in ::Tactical)
+			&& ::Tactical.State != null
+			&& ::Tactical.getNavigator().isTravelling(this))
+		{
+			this.m.IsDying = true;
+			::Tactical.State.addPendingDeath(this, _killer, _skill, _fatalityType, _silent);
+			return;
+		}
+
+		__original(_killer, _skill, _fatalityType, _silent);
+	}
+
 	q.onDeath = @(__original) function (_killer, _skill, _tile, _fatalityType) {
 		// First mutant killed flag
 		if (this.getFlags().has("mutant") && !::World.Flags.has("FirstMutantKilledEvent")) {
@@ -229,4 +250,3 @@
 		}
 	}
 });
-

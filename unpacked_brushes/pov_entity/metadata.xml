@@ -1,0 +1,29 @@
+<brush name="gfx/pov_entity.png" version="17">
+  <!-- Eyes Effects -->
+  <sprite id="pov_vattghern_eyes" offsetY="35" ic="FFFFFFFE" width="104" height="142" img="pov_vattghern_eyes.png" left="-4" right="34" top="7" bottom="29"/>
+  <sprite id="pov_possessed_eyes" offsetY="35" ic="FFFFFFFE" width="104" height="142" img="pov_possessed_eyes.png" left="-4" right="34" top="7" bottom="29"/>
+  <!-- Other Effects -->
+  <sprite id="pov_bust_paralyzed" offsetY="35" ic="FFB4D7D9" width="104" height="142" img="pov_bust_paralyzed.png" left="-14" right="24" top="30" bottom="68" />
+  <!-- Glow and similar Effects -->
+  <sprite id="pov_foul_stench" offsetY="30" f="64F1" ic="FF141B29" img="pov_foul_stench.png" />
+  <sprite id="pov_mutant_glow" offsetY="30" f="64F1" ic="FF141B29" img="pov_mutant_glow.png" />
+  <sprite id="pov_bubble" offsetY="30" f="64F1" ic="FF141B29" img="pov_bubble.png" />
+  <!-- Bust -->
+  <sprite id="pov_mutant_bust" offsetY="35" ic="FF4F647A" width="140" height="248" img="pov_mutant_bust.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="pov_forsaken_bust" offsetY="35" ic="FF4F647A" width="140" height="248" img="pov_forsaken_bust.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="pov_forsaken_boss_bust" offsetY="35" ic="FF4F647A" width="140" height="248" img="pov_forsaken_boss_bust.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="pov_vattghern_bust" offsetY="35" ic="FF464646" width="104" height="142" img="pov_vattghern_bust.png" left="-49" right="51" top="-71" bottom="-5" />
+  <!-- Misc -->
+  <sprite id="pov_empty" offsetY="35" b7="0" ic="FFBF9151" width="142" height="142" img="pov_empty.png" left="-68" right="68" top="-88" bottom="72" />
+  <!-- Enemies - Undead -->
+  <sprite id="pov_bust_sword_ghost_01" offsetY="35" b7="0" ic="FFBF9151" width="142" height="142" img="undead\pov_bust_sword_ghost_01.png" left="-68" right="68" top="-88" bottom="72" />
+  <sprite id="pov_bust_sword_ghost_02" offsetY="35" b7="0" ic="FFBF9151" width="142" height="142" img="undead\pov_bust_sword_ghost_02.png" left="-68" right="68" top="-88" bottom="72" />
+  <sprite id="pov_bust_armor_ghost_00" offsetY="35" b7="0" ic="FFBF9151" width="175" height="175" img="undead\pov_bust_armor_ghost_00.png" left="-66" right="66" top="-66" bottom="66" />
+  <sprite id="pov_bust_armor_ghost_01" offsetY="35" b7="0" ic="FFBF9151" width="175" height="175" img="undead\pov_bust_armor_ghost_01.png" left="-66" right="66" top="-66" bottom="66" />
+  <sprite id="pov_bust_armor_ghost_02" offsetY="35" b7="0" ic="FFBF9151" width="175" height="175" img="undead\pov_bust_armor_ghost_02.png" left="-66" right="66" top="-66" bottom="66" />
+  <sprite id="pov_bust_armor_ghost_dead" offsetY="35" b7="0" ic="FFBF9151" width="175" height="175" img="undead\pov_bust_armor_ghost_dead.png" left="-66" right="66" top="-66" bottom="66" />
+  <!-- Enemies - Beasts -->
+  <sprite id="pov_vamphold_01" offsetX="-5" offsetY="35" ic="FF39455B" width="174" height="214" img="beasts\pov_vamphold_01.png" left="-69" right="21" top="-24" bottom="68" />
+  <sprite id="pov_vamphold_02" offsetX="-5" offsetY="35" ic="FF39455B" width="174" height="214" img="beasts\pov_vamphold_02.png" left="-68" right="26" top="-43" bottom="81" />
+  <sprite id="pov_vamphold_03" offsetX="-5" offsetY="35" ic="FF39455B" width="174" height="214" img="beasts\pov_vamphold_03.png" left="-68" right="6" top="-26" bottom="68" />  
+</brush>

@@ -1,0 +1,52 @@
+<brush name="gfx/pov_shields.png" version="17">
+ <!-- Player Faction Shields -->
+  <!-- Round Shields -->
+  <sprite id="shield_round_1822" offsetY="35" ic="FF385258" width="130" height="142" img="icons\shield_round_1822.png" left="7" right="55" top="-58" bottom="0"/>
+  <sprite id="shield_round_1822_damaged" offsetY="35" ic="FF324A52" width="130" height="142" img="icons\shield_round_1822_damaged.png" left="7" right="55" top="-58" bottom="2"/>
+  <sprite id="shield_round_1822_destroyed" offsetY="2" f="6405" ic="FF324A52" width="70" height="68" img="icons\shield_round_1822_destroyed.png" left="-31" right="33" top="-30" bottom="24"/>
+  <sprite id="shield_round_1823" offsetY="35" ic="FF385258" width="130" height="142" img="icons\shield_round_1823.png" left="7" right="55" top="-58" bottom="0"/>
+  <sprite id="shield_round_1823_damaged" offsetY="35" ic="FF324A52" width="130" height="142" img="icons\shield_round_1823_damaged.png" left="7" right="55" top="-58" bottom="2"/>
+  <sprite id="shield_round_1823_destroyed" offsetY="2" f="6405" ic="FF324A52" width="70" height="68" img="icons\shield_round_1823_destroyed.png" left="-31" right="33" top="-30" bottom="24"/>
+  <!-- Heater Shields -->
+  <sprite id="shield_heater_1822" offsetY="35" ic="FF2D3A4A" width="130" height="142" img="icons\shield_heater_1822.png" left="7" right="53" top="-71" bottom="3"/>
+  <sprite id="shield_heater_1822_damaged" offsetY="35" ic="FF273545" width="130" height="142" img="icons\shield_heater_1822_damaged.png" left="7" right="53" top="-71" bottom="5"/>
+  <sprite id="shield_heater_1822_destroyed" offsetY="26" f="640A" ic="FF273545" width="102" height="54" img="icons\shield_heater_1822_destroyed.png" left="-42" right="40" top="-28" bottom="25"/>
+  <sprite id="shield_heater_1823" offsetY="35" ic="FF2D3A4A" width="130" height="142" img="icons\shield_heater_1823.png" left="7" right="53" top="-71" bottom="3"/>
+  <sprite id="shield_heater_1823_damaged" offsetY="35" ic="FF273545" width="130" height="142" img="icons\shield_heater_1823_damaged.png" left="7" right="53" top="-71" bottom="5"/>
+  <sprite id="shield_heater_1823_destroyed" offsetY="26" f="640A" ic="FF273545" width="102" height="54" img="icons\shield_heater_1823_destroyed.png" left="-42" right="40" top="-28" bottom="25"/>
+  <!-- Kite Shields -->
+  <sprite id="shield_kite_1822" offsetY="35" ic="FF2D3B4A" width="130" height="142" img="icons\shield_kite_1822.png"  left="4" right="62" top="-70" bottom="22"/>
+  <sprite id="shield_kite_1822_damaged" offsetY="35" ic="FF253243" width="130" height="142" img="icons\shield_kite_1822_damaged.png"  left="7" right="55" top="-70" bottom="22"/>
+  <sprite id="shield_kite_1822_destroyed" offsetX="-18" offsetY="30" f="640A" ic="FF253243" width="98" height="61" img="icons\shield_kite_1822_destroyed.png" left="-49" right="47" top="-30" bottom="22"/>
+  <sprite id="shield_kite_1823" offsetY="35" ic="FF2D3B4A" width="130" height="142" img="icons\shield_kite_1823.png"  left="4" right="62" top="-70" bottom="22"/>
+  <sprite id="shield_kite_1823_damaged" offsetY="35" ic="FF253243" width="130" height="142" img="icons\shield_kite_1823_damaged.png"  left="7" right="55" top="-70" bottom="22"/>
+  <sprite id="shield_kite_1823_destroyed" offsetX="-18" offsetY="30" f="640A" ic="FF253243" width="98" height="61" img="icons\shield_kite_1823_destroyed.png" left="-49" right="47" top="-30" bottom="22"/>
+  <!-- Tower Shields -->
+  <sprite id="towershield_1822" offsetY="35" ic="FF14182B" width="100" height="176" img="icons\towershield_1822.png" left="4" right="62" top="-70" bottom="22"/>
+  <sprite id="towershield_1822_damaged" offsetY="35" ic="FF15192E" width="100" height="176" img="icons\towershield_1822_damaged.png" left="7" right="55" top="-70" bottom="22"/>
+  <sprite id="towershield_1822_destroyed" offsetX="-18" offsetY="30" f="640A" ic="FF15192E" width="176" height="100" img="icons\towershield_1822_destroyed.png" top="-30" bottom="22"/>
+  <sprite id="towershield_1823" offsetY="35" ic="FF14182B" width="100" height="176" img="icons\towershield_1823.png" left="4" right="62" top="-70" bottom="22"/>
+  <sprite id="towershield_1823_damaged" offsetY="35" ic="FF15192E" width="100" height="176" img="icons\towershield_1823_damaged.png" left="7" right="55" top="-70" bottom="22"/>
+  <sprite id="towershield_1823_destroyed" offsetX="-18" offsetY="30" f="640A" ic="FF15192E" width="176" height="100" img="icons\towershield_1823_destroyed.png" top="-30" bottom="22"/>
+ <!-- Other Added Shields -->
+  <!-- Bucklers -->
+  <sprite id="pov_steel_buckler_shield_01_damaged" offsetY="35" ic="FF2C323E" width="104" height="142" img="icons\pov_steel_buckler_shield_01_damaged.png" left="13" right="49" top="-53" bottom="-9" />
+  <sprite id="pov_steel_buckler_shield_01_destroyed" offsetY="-18" f="6401" ic="FF2B313D" width="62" height="49" img="icons\pov_steel_buckler_shield_01_destroyed.png" top="-19" bottom="17" />
+  <sprite id="pov_steel_buckler_shield_01" offsetY="35" ic="FF363D4B" width="104" height="142" img="icons\pov_steel_buckler_shield_01.png" left="14" right="50" top="-52" bottom="-8" />
+  <sprite id="pov_steel_buckler_shield_02_damaged" offsetY="35" ic="FF262635" width="104" height="142" img="icons\pov_steel_buckler_shield_02_damaged.png" left="13" right="49" top="-53" bottom="-9" />
+  <sprite id="pov_steel_buckler_shield_02_destroyed" offsetY="-18" f="6401" ic="FF2B313D" width="62" height="49" img="icons\pov_steel_buckler_shield_02_destroyed.png" top="-19" bottom="17" />
+  <sprite id="pov_steel_buckler_shield_02" offsetY="35" ic="FF2B293A" width="104" height="142" img="icons\pov_steel_buckler_shield_02.png" left="14" right="50" top="-52" bottom="-8" />
+  <sprite id="pov_steel_buckler_shield_03_damaged" offsetY="35" ic="FF262635" width="104" height="142" img="icons\pov_steel_buckler_shield_03_damaged.png" left="13" right="49" top="-53" bottom="-9" />
+  <sprite id="pov_steel_buckler_shield_03_destroyed" offsetY="-18" f="6401" ic="FF2B313D" width="62" height="49" img="icons\pov_steel_buckler_shield_03_destroyed.png" top="-19" bottom="17" />
+  <sprite id="pov_steel_buckler_shield_03" offsetY="35" ic="FF2B293A" width="104" height="142" img="icons\pov_steel_buckler_shield_03.png" left="14" right="50" top="-52" bottom="-8" />
+  <!-- Named Bucklers -->
+  <sprite id="pov_named_steel_buckler_shield_01_damaged" offsetY="35" ic="FF2C323E" width="104" height="142" img="icons\pov_named_steel_buckler_shield_01_damaged.png" left="13" right="49" top="-53" bottom="-9" />
+  <sprite id="pov_named_steel_buckler_shield_01_destroyed" offsetY="-18" f="6401" ic="FF2B313D" width="62" height="49" img="icons\pov_named_steel_buckler_shield_01_destroyed.png" top="-19" bottom="17" />
+  <sprite id="pov_named_steel_buckler_shield_01" offsetY="35" ic="FF363D4B" width="104" height="142" img="icons\pov_named_steel_buckler_shield_01.png" left="14" right="50" top="-52" bottom="-8" />
+  <sprite id="pov_named_steel_buckler_shield_02_damaged" offsetY="35" ic="FF262635" width="104" height="142" img="icons\pov_named_steel_buckler_shield_02_damaged.png" left="13" right="49" top="-53" bottom="-9" />
+  <sprite id="pov_named_steel_buckler_shield_02_destroyed" offsetY="-18" f="6401" ic="FF2B313D" width="62" height="49" img="icons\pov_named_steel_buckler_shield_02_destroyed.png" top="-19" bottom="17" />
+  <sprite id="pov_named_steel_buckler_shield_02" offsetY="35" ic="FF2B293A" width="104" height="142" img="icons\pov_named_steel_buckler_shield_02.png" left="14" right="50" top="-52" bottom="-8" />
+  <sprite id="pov_named_steel_buckler_shield_03_damaged" offsetY="35" ic="FF262635" width="104" height="142" img="icons\pov_named_steel_buckler_shield_03_damaged.png" left="13" right="49" top="-53" bottom="-9" />
+  <sprite id="pov_named_steel_buckler_shield_03_destroyed" offsetY="-18" f="6401" ic="FF2B313D" width="62" height="49" img="icons\pov_named_steel_buckler_shield_03_destroyed.png" top="-19" bottom="17" />
+  <sprite id="pov_named_steel_buckler_shield_03" offsetY="35" ic="FF2B293A" width="104" height="142" img="icons\pov_named_steel_buckler_shield_03.png" left="14" right="50" top="-52" bottom="-8" />
+</brush>

@@ -1,0 +1,37 @@
+<brush name="gfx/pov_weapons_1.png" version="17">
+  <!-- Handguns -->
+  <sprite id="pov_icon_feuerbuchse_01_empty" offsetY="35" ic="FF354153" width="200" height="142" img="pov_icon_feuerbuchse_01_empty.png" left="-48" right="80" top="-47" bottom="-13" />
+  <sprite id="pov_icon_feuerbuchse_01_loaded" offsetY="35" ic="FF354253" width="200" height="142" img="pov_icon_feuerbuchse_01_loaded.png" left="-48" right="80" top="-50" bottom="-8" />
+  <sprite id="pov_icon_feuerbuchse_02_empty" offsetY="35" ic="FF354153" width="200" height="142" img="pov_icon_feuerbuchse_02_empty.png" left="-48" right="80" top="-47" bottom="-13" />
+  <sprite id="pov_icon_feuerbuchse_02_loaded" offsetY="35" ic="FF354253" width="200" height="142" img="pov_icon_feuerbuchse_02_loaded.png" left="-48" right="80" top="-50" bottom="-8" />
+  <sprite id="pov_icon_named_feuerbuchse_01_empty" offsetY="35" ic="FF354153" width="200" height="142" img="pov_icon_named_feuerbuchse_01_empty.png" left="-48" right="80" top="-47" bottom="-13" />
+  <sprite id="pov_icon_named_feuerbuchse_01_loaded" offsetY="35" ic="FF354253" width="200" height="142" img="pov_icon_named_feuerbuchse_01_loaded.png" left="-48" right="80" top="-50" bottom="-8" />
+  <sprite id="pov_icon_named_feuerbuchse_02_empty" offsetY="35" ic="FF354153" width="200" height="142" img="pov_icon_named_feuerbuchse_02_empty.png" left="-48" right="80" top="-47" bottom="-13" />
+  <sprite id="pov_icon_named_feuerbuchse_02_loaded" offsetY="35" ic="FF354253" width="200" height="142" img="pov_icon_named_feuerbuchse_02_loaded.png" left="-48" right="80" top="-50" bottom="-8" />
+
+  <sprite id="pov_icon_feuerspeier_empty" offsetY="35" ic="FF354153" width="200" height="142" img="pov_icon_feuerspeier_empty.png" left="-58" right="90" top="-57" bottom="-3" />
+  <sprite id="pov_icon_feuerspeier_loaded" offsetY="35" ic="FF354253" width="200" height="142" img="pov_icon_feuerspeier_loaded.png" left="-58" right="90" top="-54" bottom="-8" />
+  <sprite id="pov_icon_named_feuerspeier_empty" offsetY="35" ic="FF354153" width="200" height="142" img="pov_icon_named_feuerspeier_empty.png" left="-58" right="90" top="-57" bottom="-3" />
+  <sprite id="pov_icon_named_feuerspeier_loaded" offsetY="35" ic="FF354253" width="200" height="142" img="pov_icon_named_feuerspeier_loaded.png" left="-58" right="90" top="-54" bottom="-8" />
+  <!-- Whip / Flails -->
+  <sprite id="pov_icon_mace_whip" offsetY="35" ic="FF374554" width="180" height="152" img="pov_icon_mace_whip.png" left="-42" right="60" top="-89" bottom="19" />
+  <sprite id="pov_icon_mace_whip_bloodied" offsetY="35" ic="FF374554" width="180" height="152" img="pov_icon_mace_whip_bloodied.png" left="-42" right="60" top="-89" bottom="19" />
+  <sprite id="pov_icon_mace_whip_named" offsetY="35" ic="FF374554" width="180" height="152" img="pov_icon_mace_whip_named.png" left="-42" right="60" top="-89" bottom="19" />
+  <sprite id="pov_icon_mace_whip_named_bloodied" offsetY="35" ic="FF374554" width="180" height="152" img="pov_icon_mace_whip_named_bloodied.png" left="-42" right="60" top="-89" bottom="19" />
+  <!-- Thrown Weapons -->
+  <sprite id="pov_icon_named_spiked_balls_01" offsetY="35" ic="FF404C54" width="104" height="142" img="pov_icon_named_spiked_balls_01.png" left="10" right="50" top="-60" bottom="-2" />
+  <sprite id="pov_icon_named_spiked_balls_02" offsetY="35" ic="FF404C54" width="104" height="142" img="pov_icon_named_spiked_balls_02.png" left="10" right="50" top="-60" bottom="-2" />
+  <!-- Staves -->
+  <sprite id="pov_icon_rough_staff" offsetY="35" ic="FF4E5860" width="104" height="142" img="pov_icon_rough_staff.png" left="-52" right="12" top="-64" bottom="54" />
+  <sprite id="pov_icon_rough_staff_bloodied" offsetY="35" ic="FF3D4758" width="130" height="142" img="pov_icon_rough_staff_bloodied.png" left="-52" right="12" top="-64" bottom="52" />
+  <sprite id="pov_icon_named_rough_staff" offsetY="35" ic="FF4E5860" width="104" height="142" img="pov_icon_named_rough_staff.png" left="-52" right="12" top="-64" bottom="54" />
+  <sprite id="pov_icon_named_rough_staff_bloodied" offsetY="35" ic="FF3D4758" width="130" height="142" img="pov_icon_named_rough_staff_bloodied.png" left="-52" right="12" top="-64" bottom="52" />
+  <!-- Legendary -->
+  <sprite id="pov_icon_witchersword" offsetY="35" ic="FF5B5F67" width="150" height="160" img="pov_icon_witchersword.png" left="-55" right="24" top="-53" bottom="45" />
+  <sprite id="pov_icon_witchersword_bloodied" offsetY="35" ic="FF474B5B" width="150" height="160" img="pov_icon_witchersword_bloodied.png" left="-55" right="24" top="-53" bottom="45" />
+  <!-- Banners -->
+  <sprite id="player_banner_1822_shaft" offsetY="35" ic="FF34506F" width="200" height="300" img="player_banner\player_banner_1822_shaft.png" left="21" right="55" top="-53" bottom="19" />
+  <sprite id="player_banner_1822" offsetY="45" ic="FF2E3E59" width="200" height="230" img="player_banner\player_banner_1822.png" left="-65" right="33" top="-35" bottom="109" />
+  <sprite id="player_banner_1823_shaft" offsetY="35" ic="FF34506F" width="200" height="300" img="player_banner\player_banner_1823_shaft.png" left="21" right="55" top="-53" bottom="19" />
+  <sprite id="player_banner_1823" offsetY="45" ic="FF2E3E59" width="200" height="230" img="player_banner\player_banner_1823.png" left="-65" right="33" top="-35" bottom="109" />
+</brush>

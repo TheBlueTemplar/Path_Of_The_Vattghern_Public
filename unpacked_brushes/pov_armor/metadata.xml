@@ -1,0 +1,13 @@
+<brush name="gfx/pov_armor.png" version="17">
+	<!-- Armor Upgrades -->
+	<sprite id="pov_upgrade_ghost_plates" offsetY="35" ic="FF242D3B" width="104" height="142" img="armor_upgrades\pov_upgrade_ghost_plates.png" left="-44" right="50" top="-53" bottom="13" />
+	<sprite id="pov_upgrade_ghost_plates_damaged" offsetY="35" ic="FF242D3F" width="104" height="142" img="armor_upgrades\pov_upgrade_ghost_plates_damaged.png" left="-44" right="50" top="-53" bottom="13" />
+	<sprite id="pov_upgrade_ghost_plates_dead" offsetX="6" offsetY="10" f="64FD" ic="FF242D43" width="131" height="125" img="armor_upgrades\pov_upgrade_ghost_plates_dead.png" left="-57" right="59" top="-53" bottom="55" />
+	<!-- Legend Armor (Tabards) -->
+	<sprite id="bust_legend_tabard_1822" offsetY="35" f="64FE" ic="FF24379B" width="104" height="142" img="legend_armor\bust_legend_tabard_1822.png" left="-44" right="50" top="-53" bottom="13" />
+	<sprite id="bust_legend_tabard_1822_damaged" offsetY="35" f="64FE" ic="FF2437A5" width="104" height="142" img="legend_armor\bust_legend_tabard_1822_damaged.png" left="-44" right="50" top="-53" bottom="13" />
+	<sprite id="bust_legend_tabard_1822_dead" offsetX="6" offsetY="10" f="64FE" ic="FF2437AF" width="131" height="125" img="legend_armor\bust_legend_tabard_1822_dead.png" left="-57" right="59" top="-53" bottom="55" />
+	<sprite id="bust_legend_tabard_1823" offsetY="35" f="64FE" ic="FF24379B" width="104" height="142" img="legend_armor\bust_legend_tabard_1823.png" left="-44" right="50" top="-53" bottom="13" />
+	<sprite id="bust_legend_tabard_1823_damaged" offsetY="35" f="64FE" ic="FF2437A5" width="104" height="142" img="legend_armor\bust_legend_tabard_1823_damaged.png" left="-44" right="50" top="-53" bottom="13" />
+	<sprite id="bust_legend_tabard_1823_dead" offsetX="6" offsetY="10" f="64FE" ic="FF2437AF" width="131" height="125" img="legend_armor\bust_legend_tabard_1823_dead.png" left="-57" right="59" top="-53" bottom="55" />
+</brush>
