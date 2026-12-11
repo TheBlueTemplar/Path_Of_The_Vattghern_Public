@@ -27,7 +27,15 @@ local namedRanges = {
 	["shield.pov_named_schrat"] = [15, 30],
 	["shield.legend_craftable_schrat"] = [15, 30],
 	["shield.legend_craftable_greenwood_schrat"] = [15, 30],
+	["shield.legend_craftable_kraken"] = [25, 35],
 	["shield.named_orc_heavy_shield"] = [20, 40]
+};
+
+local namedShieldBaseStats = {
+	["shield.legend_craftable_schrat"] = { MeleeDefense = 20, RangedDefense = 20, StaminaModifier = -12, Condition = 50, ConditionMax = 50 },
+	["shield.legend_craftable_greenwood_schrat"] = { MeleeDefense = 30, RangedDefense = 25, StaminaModifier = -12, Condition = 90, ConditionMax = 90 },
+	["shield.legend_craftable_kraken"] = { MeleeDefense = 28, RangedDefense = 28, StaminaModifier = -18, Condition = 125, ConditionMax = 125 },
+	["shield.named_lindwurm"] = { MeleeDefense = 20, RangedDefense = 30, StaminaModifier = -15, Condition = 70, ConditionMax = 70 }
 };
 
 ::TLW.HooksMod.hook("scripts/items/shields/named/named_shield", function (q)
@@ -35,6 +43,11 @@ local namedRanges = {
 	q.randomizeValues = @(__original) function ()
 	{
 		local id = this.getID();
+		// Legends captures these base values when it rolls the named shield.
+		if (id in namedShieldBaseStats)
+		{
+			foreach (stat, value in namedShieldBaseStats[id]) this.m[stat] = value;
+		}
 		if (id in namedRanges)
 		{
 			this.m.RegularDamage = namedRanges[id][0];
