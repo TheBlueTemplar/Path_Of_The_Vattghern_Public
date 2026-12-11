@@ -9,7 +9,7 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Name = "Experienced Vatt\'ghern";
 		this.m.Icon = "ui/backgrounds/pov_vattghern_background.png";
 		this.m.BackgroundDescription = "An expert monster hunter, though what is considered a monster these days can be broad...";
-		this.m.GoodEnding = "%name% has achieved something noone from their kind has easily done - mercenary or vattghern - and that is a peaceful retirement. Noone knows of their whereabouts, and noone really dares, or cares enough to look into it. What is sure, is that they have left a shining legacy behind in the %companyname%, and now are likely enjoying some great wine in a comfortable cottage, in a lush green field...";
+		this.m.GoodEnding = "%name% has achieved something no one from their kind has easily done - mercenary or vattghern - and that is a peaceful retirement. No one knows of their whereabouts, and no one really dares, or cares enough to look into it. What is sure, is that they have left a shining legacy behind in the %companyname%, and now are likely enjoying some great wine in a comfortable cottage, in a lush green field...";
 		this.m.BadEnding = "Not much was known of %name% and what happened to them, other than to assume a fate most common. Last time anyone saw %name%, they were tracking an especially vicious beast, a \"bruxa\", which might have been their last...";
 		this.m.HiringCost = 700;
 		this.m.DailyCost = 50;
@@ -22,7 +22,7 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 			::Legends.Traits.getID(::Legends.Trait.Ailing),
 			::Legends.Traits.getID(::Legends.Trait.Swift),
 			::Legends.Traits.getID(::Legends.Trait.Clubfooted),
-			::Legends.Traits.getID(::Legends.Trait.Hesistant),
+			::Legends.Traits.getID(::Legends.Trait.Hesitant),
 			::Legends.Traits.getID(::Legends.Trait.Tiny),
 			::Legends.Traits.getID(::Legends.Trait.Fragile),
 			::Legends.Traits.getID(::Legends.Trait.Clumsy),
@@ -64,37 +64,6 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Level = this.Math.rand(3, 5);
 		this.m.BackgroundType = this.Const.BackgroundType.Combat;
 
-		this.m.Modifiers.Scout = this.Const.LegendMod.ResourceModifiers.Scout[2];
-		this.m.Modifiers.Repair = this.Const.LegendMod.ResourceModifiers.Repair[1];
-		this.m.Modifiers.Healing = this.Const.LegendMod.ResourceModifiers.Healing[2];
-		this.m.Modifiers.Injury = this.Const.LegendMod.ResourceModifiers.Injury[1];
-		this.m.Modifiers.Crafting = this.Const.LegendMod.ResourceModifiers.Crafting[1];
-		this.m.Modifiers.Gathering = this.Const.LegendMod.ResourceModifiers.Gather[1];
-		this.m.Modifiers.Training = this.Const.LegendMod.ResourceModifiers.Training[2];
-		this.m.Modifiers.Fletching = this.Const.LegendMod.ResourceModifiers.Fletching[1];
-		this.m.Modifiers.Hunting = this.Const.LegendMod.ResourceModifiers.Hunting[3];
-		this.m.Modifiers.Terrain = [
-			0.0, // ?
-			0.0, //ocean
-			0.005, //plains
-			0.025, //swamp
-			0.005, //hills
-			0.020, //forest
-			0.020, //forest
-			0.020, //forest_leaves
-			0.020, //autumn_forest
-			0.010, //mountains
-			0.0, // ?
-			0.00, //farmland
-			0.010, // snow
-			0.015, // badlands
-			0.015, //highlands
-			0.010, //stepps
-			0.0, //ocean
-			0.010, //desert
-			0.0 //oasis
-		];
-
 		this.m.PerkTreeDynamic = {
 			Weapon = [
 				// Removed in 19.3
@@ -121,17 +90,9 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 				this.Const.Perks.SturdyTree,
 				this.Const.Perks.IntelligentTree
 			],
-			Enemy = [
-				this.Const.Perks.SwordmastersTree,
-				this.Const.Perks.BeastTree,
-				this.Const.Perks.OccultTree,
-				this.Const.Perks.GreenskinTree,
-				this.Const.Perks.UndeadTree
-			],
 			Class = [
 				this.Const.Perks.LongswordClassTree,
-				this.Const.Perks.HealerClassTree,
-				this.Const.Perks.HerbalistProfessionTree,
+				this.Const.Perks.PoisonClassTree
 			],
 			Magic = [
 				this.Const.Perks.VattghernMagicTree
@@ -142,9 +103,7 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 	//Default Male
 	function setGender(_gender = -1) {
 		if (_gender == -1) {
-			_gender = ::Legends.Mod.ModSettings.getSetting("GenderEquality").getValue() == "Disabled"
-				? 0
-				: ::Math.rand(0, 1);
+			_gender = this.randomizeHumanGender();
 		}
 
 		if (_gender != 1) {
@@ -164,16 +123,18 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 	}
 
 	function onChangeAttributes() {
-		/* Base values are:
-		Hp 		50 - 60
-		Res 	30 - 40
-		Fat 	90 - 100
-		Msk 	47 - 57
-		Rsk 	32 - 42
-		Mdf 	0  - 5
-		Rdf 	0  - 5
-		Ini 	100 - 110
-		Values below are additions/substractions
+		/* PoV-modified default human stat ranges (Legends.Backgrounds.BaseAttr.Default).
+		Hitpoints = 55 - 65
+		Resolve = 35 - 40
+		Fatigue = 95 - 105
+		Melee Skill = 45 - 55
+		Ranged Skill = 35 - 45
+		Melee Defense = -1 - 5
+		Ranged Defense = -1 - 5
+		Initiative = 90 - 110
+
+		The values below adjust these ranges before Legends rolls starting stats.
+		With Gender Stat Difference enabled, female characters also get -10 HP and +10 Fatigue.
 		*/
 		local c = {
 			Hitpoints = [
@@ -217,6 +178,15 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 	function onAdded() {
 		this.character_background.onAdded();
 		local actor = this.getContainer().getActor();
+		foreach (profession in [
+			::Legends.Profession.LegendFavouredEnemyBeast,
+			::Legends.Profession.LegendFavouredEnemyGreenskin,
+			::Legends.Profession.LegendFavouredEnemyOccult,
+			::Legends.Profession.LegendFavouredEnemySwordmaster,
+			::Legends.Profession.LegendFavouredEnemyUndead
+		]) {
+			actor.getBackground().addProfession(profession);
+		}
 		//::Legends.Traits.grant(this, ::Legends.Trait.LegendLWRelationship); // fu,trait
 
 		// Add Vattghern Trait
@@ -277,15 +247,15 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 
 		local r = this.Math.rand(0, equipmentSets.len() - 1);
 		local selectedSet = equipmentSets[r];
-		items.equip(this.Const.World.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, selectedSet.armor]
 		]));
-		items.equip(this.Const.World.Common.pickHelmet([
+		items.equip(::Legends.Items.pickHelmet([
 			[1, selectedSet.helmet]
 		]));
 
-		//items.equip(this.Const.World.Common.pickArmor([[ 1, "vattghern_armor_01" ]]));
-		//items.equip(this.Const.World.Common.pickHelmet([[ 1, "vattghern_helmet_01" ]]));
+		//items.equip(::Legends.Items.pickArmor([[ 1, "vattghern_armor_01" ]]));
+		//items.equip(::Legends.Items.pickHelmet([[ 1, "vattghern_helmet_01" ]]));
 	}
 
 	function getTooltip() {
@@ -300,7 +270,7 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 			id = 13,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Gets the [color=" + this.Const.UI.Color.povPerkBurgundy + "]Field Triage[/color] and the [color=" + this.Const.UI.Color.povPerkBurgundy + "]Potion Brewer[/color] perks."
+			text = "Gets the [color=" + this.Const.UI.Color.povPerkBurgundy + "]Field Surgery[/color] and the [color=" + this.Const.UI.Color.povPerkBurgundy + "]Alchemy[/color] professions."
 		});
 		return ret;
 	}
@@ -308,5 +278,26 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 	function onUpdate(_properties) {
 		this.character_background.onUpdate(_properties);
 		_properties.Threat += 5;
+		_properties.Modifiers.Scout += this.Const.LegendMod.ResourceModifiers.Scout[2];
+		_properties.Modifiers.Repair += this.Const.LegendMod.ResourceModifiers.Repair[1];
+		_properties.Modifiers.Healing += this.Const.LegendMod.ResourceModifiers.Healing[2];
+		_properties.Modifiers.Injury += this.Const.LegendMod.ResourceModifiers.Injury[1];
+		_properties.Modifiers.Crafting += this.Const.LegendMod.ResourceModifiers.Crafting[1];
+		_properties.Modifiers.Gathering += this.Const.LegendMod.ResourceModifiers.Gather[1];
+		_properties.Modifiers.Training += this.Const.LegendMod.ResourceModifiers.Training[2];
+		_properties.Modifiers.Fletching += this.Const.LegendMod.ResourceModifiers.Fletching[1];
+		_properties.Modifiers.Terrain.Plains += 0.005;
+		_properties.Modifiers.Terrain.Swamp += 0.025;
+		_properties.Modifiers.Terrain.Hills += 0.005;
+		_properties.Modifiers.Terrain.Forest += 0.020;
+		_properties.Modifiers.Terrain.SnowyForest += 0.020;
+		_properties.Modifiers.Terrain.LeaveForest += 0.020;
+		_properties.Modifiers.Terrain.AutumnForest += 0.020;
+		_properties.Modifiers.Terrain.Mountains += 0.010;
+		_properties.Modifiers.Terrain.Snow += 0.010;
+		_properties.Modifiers.Terrain.Badlands += 0.015;
+		_properties.Modifiers.Terrain.Tundra += 0.015;
+		_properties.Modifiers.Terrain.Steppe += 0.010;
+		_properties.Modifiers.Terrain.Desert += 0.010;
 	}
 });

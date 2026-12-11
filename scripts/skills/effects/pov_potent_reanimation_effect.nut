@@ -16,7 +16,7 @@ this.pov_potent_reanimation_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "They are much more agressive, and deal more damage, at the cost of their defences.";
+		return "They are much more aggressive and deal more damage, at the cost of their defences.";
 	}
 
 	function getTooltip()

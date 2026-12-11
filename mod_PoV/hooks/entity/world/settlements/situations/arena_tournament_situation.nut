@@ -18,6 +18,10 @@
 				text = "Able to participate in a special Arena Tournament"
 			});
 		}
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

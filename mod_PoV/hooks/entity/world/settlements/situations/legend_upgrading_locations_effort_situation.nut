@@ -42,6 +42,10 @@
 				text = "After some time, the settlement will be able to construct an additional location"
 			});
 		}
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

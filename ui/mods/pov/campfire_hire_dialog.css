@@ -1,0 +1,15 @@
+.world-campfire-screen .ui-control.popup-dialog.pov-camp-upgrade-limit
+{
+	width: 44.9rem;
+	height: 20.3rem;
+	background-image: url("coui://gfx/ui/skin/save_game_name_background.png");
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+
+.world-campfire-screen .pov-camp-upgrade-limit-message
+{
+	width: 44.9rem;
+	padding: 1.4rem 2.5rem;
+	text-align: center;
+}

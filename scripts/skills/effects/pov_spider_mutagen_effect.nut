@@ -62,7 +62,7 @@ this.pov_spider_mutagen_effect <- this.inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = "Attacks with any weapon deal [color=" + this.Const.UI.Color.PositiveValue + "]+12%[/color] damage to a poisoned enemy, but [color=" + this.Const.UI.Color.NegativeValue + "]-12%[/color] damage to an enemy that is not poisoned."
+				text = "Attacks with any weapon deal [color=" + this.Const.UI.Color.PositiveValue + "]+12%[/color] damage to a poisoned enemy, but [color=" + this.Const.UI.Color.NegativeValue + "]-10%[/color] damage to an enemy that is not poisoned."
 			},
 		];
 		return ret;
@@ -108,7 +108,7 @@ this.pov_spider_mutagen_effect <- this.inherit("scripts/skills/skill", {
 		{
 			_properties.DamageRegularMult *= 1.12;
 		}else{
-			_properties.DamageRegularMult *= 0.88;
+			_properties.DamageRegularMult *= 0.90;
 		}
 	}
 

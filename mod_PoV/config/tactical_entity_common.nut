@@ -30,7 +30,7 @@
 {
 	if (!_entity.getFlags().has("undead") && !_entity.getCurrentProperties().IsImmuneToPoison)
 	{
-		local damageMult = _entity.getCurrentProperties().IsResistantToMiasma ? 0.5 : 1.0;
+		local damageMult = _entity.getCurrentProperties().DamageReceivedMiasmaMult;
 		::Tactical.spawnIconEffect("status_effect_00", _tile, ::Const.Tactical.Settings.SkillIconOffsetX, ::Const.Tactical.Settings.SkillIconOffsetY, ::Const.Tactical.Settings.SkillIconScale, ::Const.Tactical.Settings.SkillIconFadeInDuration, ::Const.Tactical.Settings.SkillIconStayDuration, ::Const.Tactical.Settings.SkillIconFadeOutDuration, ::Const.Tactical.Settings.SkillIconMovement);
 		local sounds = [];
 		if (_entity.getFlags().has("human"))
@@ -83,9 +83,9 @@
 
 	if (_entity.getFlags().has("undead") || _entity.getFlags().has("cultist"))
 	{
-		if (!_entity.getSkills().hasEffect(::Legends.Effect.LegendConsecratedEffect))
+		if (!_entity.getSkills().hasEffect(::Legends.Effect.LegendConsecrated))
 		{
-			::Legends.Effects.grant(_entity, ::Legends.Effect.LegendConsecratedEffect, function(_effect) {
+			::Legends.Effects.grant(_entity, ::Legends.Effect.LegendConsecrated, function(_effect) {
 				if (_killer != null && _killer.getFaction() == this.Const.Faction.Player)
 					_effect.setActor(_killer);
 			}.bindenv(this));
@@ -94,9 +94,9 @@
 	}
 	else if (faction == this.Const.Faction.Player || faction == this.Const.Faction.Civilian || faction == this.Const.Faction.NobleHouse)
 	{
-		if (!_entity.getSkills().hasEffect(::Legends.Effect.LegendSanctifiedEffect))
+		if (!_entity.getSkills().hasEffect(::Legends.Effect.LegendSanctified))
 		{
-			::Legends.Effects.grant(_entity, ::Legends.Effect.LegendSanctifiedEffect);
+			::Legends.Effects.grant(_entity, ::Legends.Effect.LegendSanctified);
 		}
 	}
 };

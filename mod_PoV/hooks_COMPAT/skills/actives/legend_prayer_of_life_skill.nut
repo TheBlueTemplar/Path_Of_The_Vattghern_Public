@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/skills/actives/legend_prayer_of_life_skill", function ( q ) {
+::TLW.HooksMod.hook("scripts/skills/actives/legend_prayer_of_hope_skill", function ( q ) {
 
 	q.create = @(__original) function()
 	{	
@@ -27,21 +27,20 @@
 
 			if (a.getFaction() == _user.getFaction())
 			{
-				if (!a.getFlags().has("cultist") && !a.getSkills().hasSkill("effects.legend_prayer_of_life"))
+				if (!a.getFlags().has("cultist") && !::Legends.Effects.has(a, ::Legends.Effect.LegendPrayerOfHope))
 				{
-					local effect = this.new("scripts/skills/effects/legend_prayer_of_life_effect");
-					effect.setHeal(bonus);
-					a.getSkills().add(effect);
+					::Legends.Effects.grant(a, ::Legends.Effect.LegendPrayerOfHope, @(_effect) _effect.setHeal(bonus));
 				}
 			}
 
 			if (a.getFlags().has("undead") && !a.getFlags().has("ghoul"))
 			{
-				if (!a.getSkills().hasSkill("effects.disintegrating"))
+				if (!::Legends.Effects.has(a, ::Legends.Effect.LegendDisintegrating))
 				{
-					local disintegrating = this.new("scripts/skills/effects/legend_disintegrating_effect");
-					disintegrating.m.Damage = bonus * 0.75;
-					a.getSkills().add(disintegrating);
+					::Legends.Effects.grant(a, ::Legends.Effect.LegendDisintegrating, function (_effect) {
+						if ("Damage" in _effect.m)
+							_effect.m.Damage = bonus * 0.75;
+					});
 				}
 			}
 		}

@@ -1,0 +1,864 @@
+.pov-ui .character-screen .character-screen-statuetes
+{
+	background-image: url("coui://gfx/ui/skin/pov_background_inventory_xmas.png");
+}
+
+.pov-ui .ui-control.item.is-list-item
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_slot.png");
+}
+
+.pov-ui .character-screen-container .paperdoll-module .l-slot-container.is-backpack
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bag_slot.png");
+}
+
+.pov-ui .ui-control.is-brother-slot.is-roster-slot:not(.is-blocked-slot),
+.pov-ui .ui-control.is-brother-slot.is-rider-slot:not(.is-blocked-slot)
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_figure.png");
+}
+
+.pov-ui .ui-control.is-brother-slot.is-reserve-slot:not(.is-blocked-slot),
+.pov-ui .ui-control.is-brother-slot.is-horse-slot:not(.is-blocked-slot)
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_tent.png");
+}
+
+.pov-ui .ui-control.dialog-1024-768
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_background_01.png");
+}
+
+.pov-ui .ui-control.dialog-800-720-2
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_background_02.png");
+}
+
+.pov-ui .ui-control.dialog-800-720,
+.pov-ui .msu-popup,
+.pov-ui .ui-control.popup-dialog.independent-perks-popup-800x720-dialog
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_background_03.png");
+}
+
+.pov-ui .ui-control.dialog-1800-768
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_background_obit_01.png");
+}
+
+.pov-ui .ui-control.dialog-1280-768
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_background_01_wide.png");
+}
+
+.pov-ui .camp-screen > .l-commander-dialog-container.is-tall .ui-control.dialog-1280-768
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_background_01_wide.png"), url("coui://gfx/ui/skin/pov_dialog_background_01_wide.png");
+}
+
+.pov-ui .ui-control.dialog-449-250,
+.pov-ui .camp-screen .ui-control.popup-dialog.change-preset-name-popup,
+.pov-ui .character-screen .ui-control.popup-dialog.change-formation-name-popup,
+.pov-ui .character-screen .ui-control.popup-dialog.change-name-and-title-popup,
+.pov-ui .character-screen .ui-control.popup-dialog.dismiss-popup,
+.pov-ui .dialog-container .ui-control.popup-dialog.dev-input-popup,
+.pov-ui .tactical-combat-result-screen .ui-control.popup-dialog.stash-resize-popup
+{
+	background-image: url("coui://gfx/ui/skin/pov_popup_background_449x250.png");
+}
+
+.pov-ui .character-screen .ui-control.popup-dialog.levelup-popup,
+.pov-ui .character-screen .ui-control.popup-dialog.unlock-perk-popup,
+.pov-ui .character-screen .ui-control.popup-dialog.unlock-profession-popup,
+.pov-ui .dialog-screen > .l-dialog-container,
+.pov-ui .tactical-dialog-screen > .l-dialog-container,
+.pov-ui .world-town-screen > .l-shop-dialog-container .ui-control.popup-dialog.swap-confirmation-popup
+{
+	background-image: url("coui://gfx/ui/skin/pov_popup_background_600x300.png");
+}
+
+.pov-ui .character-screen .notice-popup-dialog,
+.pov-ui .l-training-dialog-container .notice-popup-dialog,
+.pov-ui .load-campaign-menu-module .delete-save-dialog,
+.pov-ui .retire-dialog,
+.pov-ui .save-campaign-menu-module .enter-save-name-dialog,
+.pov-ui .world-campfire-screen .ui-control.popup-dialog.pov-camp-upgrade-limit
+{
+	background-image: url("coui://gfx/ui/skin/pov_save_game_name_background.png");
+}
+
+.pov-ui .camp-screen > .l-barber-dialog-container .content > .column,
+.pov-ui .camp-screen > .l-commander-dialog-container .content > .left-column,
+.pov-ui .camp-screen > .l-commander-dialog-container .content > .right-column > .bottom-row > .l-list-container,
+.pov-ui .camp-screen > .l-commander-dialog-container .content > .right-column > .top-row,
+.pov-ui .camp-screen > .l-crafting-dialog-container .content > .column,
+.pov-ui .camp-screen > .l-healer-dialog-container .content > .column,
+.pov-ui .camp-screen > .l-painter-dialog-container .content > .column,
+.pov-ui .world-campfire-screen > .l-hire-dialog-container .content > .column,
+.pov-ui .world-relations-screen > .l-relations-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-barber-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-hire-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-tavern-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-taxidermist-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-temple-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-training-dialog-container .content > .column,
+.pov-ui .world-town-screen > .l-travel-dialog-container .content > .column
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_panel_01.png");
+}
+
+.pov-ui .camp-screen > .l-barber-dialog-container .content .details-container .appearance-control .text,
+.pov-ui .world-town-screen > .l-barber-dialog-container .content .details-container .appearance-control .text
+{
+	background-image: url("coui://gfx/ui/skin/pov_barber_textbox.png");
+}
+
+.pov-ui .camp-screen > .l-repair-dialog-container .content .column.is-left,
+.pov-ui .camp-screen > .l-repair-dialog-container .content .column.is-right,
+.pov-ui .camp-screen > .l-workshop-dialog-container .content .column.is-left,
+.pov-ui .camp-screen > .l-workshop-dialog-container .content .column.is-right,
+.pov-ui .tactical-combat-result-screen .loot-panel .column.is-left,
+.pov-ui .tactical-combat-result-screen .loot-panel .column.is-right,
+.pov-ui .world-town-screen > .l-shop-dialog-container .content .column.is-left,
+.pov-ui .world-town-screen > .l-shop-dialog-container .content .column.is-right
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_panel_02.png");
+}
+
+.pov-ui .camp-screen .ui-control.popup-dialog.popup-300x600-dialog
+{
+	background-image: url("coui://gfx/ui/skin/pov_popup_background_300x600.png");
+}
+
+.pov-ui .character-screen-container .inventory-list-module .automation-threshold-settings-panel
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_panel_automation_threshold.png");
+}
+
+.pov-ui .character-screen-container .inventory-list-module .filter-panel .armor-filter-panel
+{
+	background-image: url("coui://gfx/ui/skin/pov_dialog_panel_armor_filter.png");
+}
+
+.pov-ui .ui-control.tactical-screen .left-module-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_tactical_header_left.png");
+}
+
+.pov-ui .ui-control.tactical-screen .topbar-container .middle-module-container
+{
+	/* Keep the artwork at full scale and leave room for the two side headers. */
+	width: calc(100% - 71.2rem);
+	min-width: 31.8rem;
+	max-width: 77.8rem;
+	background-image: url("coui://gfx/ui/skin/pov_tactical_header_central.png");
+	background-position: center top;
+	background-repeat: no-repeat;
+	background-size: 77.8rem 8.2rem;
+}
+
+.pov-ui .tactical-screen .middle-module-container .topbar-round-information-module
+{
+	width: 31.8rem;
+}
+
+.pov-ui .ui-control.tactical-screen .right-module-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_tactical_header_right.png");
+}
+
+.pov-ui .ui-control.tactical-screen .turnsequencebar-module .bottom-shadow-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_tactical_turnbar.png");
+}
+
+.pov-ui .turnsequencebar-module .skills-container .l-skill,
+.pov-ui .turnsequencebar-module .buttons-container .l-button-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_tactical_skill_bg.png");
+}
+
+.pov-ui .turnsequencebar-module .left-container .stats-panel,
+.pov-ui .tactical-screen .new-log-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_tactical_character_background.png");
+}
+
+.pov-ui .tactical-combat-result-screen .statistics-panel .statistic-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_result_panel_01.png");
+}
+
+.pov-ui .tactical-combat-result-screen .statistics-panel .statistic-container.is-dead
+{
+	background-image: url("coui://gfx/ui/skin/pov_result_panel_02.png");
+}
+
+.pov-ui .tactical-combat-result-screen .statistics-panel .statistic-container.is-survivor
+{
+	background-image: url("coui://gfx/ui/skin/pov_result_panel_03.png");
+}
+
+.pov-ui .tactical-combat-result-screen .loot-panel .row .loot-all-button:hover,
+.pov-ui .tactical-combat-result-screen .loot-panel .row .loot-all-button.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_loot_all_hovered.png");
+}
+
+.pov-ui .tactical-combat-result-screen .loot-panel .row .loot-all-button,
+.pov-ui .tactical-combat-result-screen .loot-panel .row .loot-all-button.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_loot_all_default.png");
+}
+
+.pov-ui .ui-control.world-screen > .topbar-container .left-module-container
+{
+	/* Put the single-row artwork behind the resources and the double panel behind the ambition row. */
+	background-image: url("coui://gfx/ui/skin/pov_hud_panel_left.png"), url("coui://gfx/ui/skin/pov_hud_panel_left2.png");
+	background-position: left top;
+	background-repeat: no-repeat;
+	background-size: 44.6rem 4.8rem, 44.6rem 9.0rem;
+}
+
+.pov-ui .ui-control.world-screen > .topbar-container .right-module-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_hud_panel_right.png");
+}
+
+.pov-ui .ui-control.world-screen > .topbar-container .middle-module-container
+{
+	width: calc(100% - 90.4rem);
+	min-width: 12.8rem;
+	max-width: 27.8rem;
+	background-image: url("coui://gfx/ui/skin/pov_worldmap_time_panel.png");
+	background-position: center top;
+	background-repeat: no-repeat;
+	background-size: 27.8rem 4.8rem;
+	pointer-events: none;
+}
+
+.pov-ui .world-screen .middle-module-container .topbar-daytime-module
+{
+	width: 12.8rem;
+	pointer-events: auto;
+}
+
+.pov-ui .world-screen .topbar-daytime-module .ui-control.button-10
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_round_default.png");
+}
+
+.pov-ui .world-screen .topbar-daytime-module .ui-control.button-10:hover,
+.pov-ui .world-screen .topbar-daytime-module .ui-control.button-10.is-selected,
+.pov-ui .world-screen .topbar-daytime-module .ui-control.button-10.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_round_hovered.png");
+}
+
+.pov-ui .world-screen .topbar-daytime-module .ui-control.button-10[disabled]
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_round_inactive.png");
+}
+
+.pov-ui .ui-control.button-1
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_01_default.png");
+}
+
+.pov-ui .ui-control.button-1:hover,
+.pov-ui .ui-control.button-1.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_01_hovered.png");
+}
+
+.pov-ui .ui-control.button-1.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_01_pressed.png");
+}
+
+.pov-ui .ui-control.button-1[disabled],
+.pov-ui .ui-control.button-1[disabled]:hover,
+.pov-ui .ui-control.button-1[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_01_inactive.png");
+}
+
+.pov-ui .ui-control.button-2
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_02_default.png");
+}
+
+.pov-ui .ui-control.button-2:hover,
+.pov-ui .ui-control.button-2.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_02_hovered.png");
+}
+
+.pov-ui .ui-control.button-2.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_02_pressed.png");
+}
+
+.pov-ui .ui-control.button-2[disabled],
+.pov-ui .ui-control.button-2[disabled]:hover,
+.pov-ui .ui-control.button-2[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_02_inactive.png");
+}
+
+.pov-ui .ui-control.button-3
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_03_default.png");
+}
+
+.pov-ui .ui-control.button-3:hover,
+.pov-ui .ui-control.button-3.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_03_hovered.png");
+}
+
+.pov-ui .ui-control.button-3.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_03_pressed.png");
+}
+
+.pov-ui .ui-control.button-3[disabled],
+.pov-ui .ui-control.button-3[disabled]:hover,
+.pov-ui .ui-control.button-3[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_03_inactive.png");
+}
+
+.pov-ui .ui-control.button-4
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_04_default.png");
+}
+
+.pov-ui .ui-control.button-4:hover,
+.pov-ui .ui-control.button-4.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_04_hovered.png");
+}
+
+.pov-ui .ui-control.button-4.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_04_pressed.png");
+}
+
+.pov-ui .ui-control.button-4[disabled],
+.pov-ui .ui-control.button-4[disabled]:hover,
+.pov-ui .ui-control.button-4[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_04_inactive.png");
+}
+
+.pov-ui .ui-control.button-5
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_05_default.png");
+}
+
+.pov-ui .ui-control.button-5:hover,
+.pov-ui .ui-control.button-5.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_05_hovered.png");
+}
+
+.pov-ui .ui-control.button-5.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_05_pressed.png");
+}
+
+.pov-ui .ui-control.button-5[disabled],
+.pov-ui .ui-control.button-5[disabled]:hover,
+.pov-ui .ui-control.button-5[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_05_inactive.png");
+}
+
+.pov-ui .ui-control.button-6
+{
+	background-image: url("coui://gfx/ui/skin/pov_hud_button_01_default.png");
+}
+
+.pov-ui .ui-control.button-6:hover,
+.pov-ui .ui-control.button-6.is-selected,
+.pov-ui .ui-control.button-6.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_hud_button_01_hovered.png");
+}
+
+.pov-ui .ui-control.button-6[disabled],
+.pov-ui .ui-control.button-6[disabled]:hover,
+.pov-ui .ui-control.button-6[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_hud_button_01_inactive.png");
+}
+
+.pov-ui .ui-control.button-8
+{
+	background-image: url("coui://gfx/ui/skin/pov_lvl_up_button_default.png");
+}
+
+.pov-ui .ui-control.button-8:hover,
+.pov-ui .ui-control.button-8.is-selected,
+.pov-ui .ui-control.button-8.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_lvl_up_button_hovered.png");
+}
+
+.pov-ui .ui-control.button-8[disabled],
+.pov-ui .ui-control.button-8[disabled]:hover,
+.pov-ui .ui-control.button-8[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_lvl_up_button_inactive.png");
+}
+
+.pov-ui .ui-control.button-9
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_ambition_default.png");
+}
+
+.pov-ui .ui-control.button-9:hover,
+.pov-ui .ui-control.button-9.is-selected,
+.pov-ui .ui-control.button-9.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_ambition_hovered.png");
+}
+
+.pov-ui .ui-control.button-9[disabled],
+.pov-ui .ui-control.button-9[disabled]:hover,
+.pov-ui .ui-control.button-9[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_ambition_inactive.png");
+}
+
+.pov-ui .ui-control.button-11
+{
+	background-image: url("coui://gfx/ui/skin/pov_armor_button_default.png");
+}
+
+.pov-ui .ui-control.button-11:hover,
+.pov-ui .ui-control.button-11.is-selected,
+.pov-ui .ui-control.button-11.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_armor_button_hovered.png");
+}
+
+.pov-ui .ui-control.button-11[disabled],
+.pov-ui .ui-control.button-11[disabled]:hover,
+.pov-ui .ui-control.button-11[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_armor_button_inactive.png");
+}
+
+.pov-ui .armor_button_invisible
+{
+	background-image: url("coui://gfx/ui/skin/pov_armor_button_invisible.png") !important;
+}
+
+.pov-ui .ui-control input[type=text]
+{
+	background-image: url("coui://gfx/ui/skin/pov_text_input_300x40_default.png");
+}
+
+.pov-ui .ui-control input[type=text]:hover
+{
+	background-image: url("coui://gfx/ui/skin/pov_text_input_300x40_hovered.png");
+}
+
+.pov-ui .ui-control input[type=text]:focus
+{
+	background-image: url("coui://gfx/ui/skin/pov_text_input_300x40_selected.png");
+}
+
+.pov-ui .ui-control input[type=text][disabled]
+{
+	background-image: url("coui://gfx/ui/skin/pov_text_input_300x40_inactive.png");
+}
+
+/* Legends sets these input backgrounds inline. */
+.pov-ui input.pov-input-2
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_2_default.png") !important;
+}
+
+.pov-ui input.pov-input-2:hover
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_2_active.png") !important;
+}
+
+.pov-ui input.pov-input-3
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_3_default.png") !important;
+}
+
+.pov-ui input.pov-input-3:hover
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_3_active.png") !important;
+}
+
+.pov-ui input.pov-input-4
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_4_default.png") !important;
+}
+
+.pov-ui input.pov-input-4:hover
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_4_active.png") !important;
+}
+
+.pov-ui input.pov-input-5
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_5_default.png") !important;
+}
+
+.pov-ui input.pov-input-5:hover
+{
+	background-image: url("coui://gfx/ui/skin/pov_input_5_active.png") !important;
+}
+
+.pov-ui .ui-control.list .list-entry
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_01.png");
+}
+
+.pov-ui .ui-control.list .list-entry:hover,
+.pov-ui .ui-control.list .list-entry.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_01_hovered.png");
+}
+
+.pov-ui .ui-control.list .list-entry.is-disabled,
+.pov-ui .ui-control.list .list-entry[disabled]
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_01_inactive.png");
+}
+
+.pov-ui .ui-control.list .list-entry.is-disabled:hover,
+.pov-ui .ui-control.list .list-entry[disabled]:hover,
+.pov-ui .ui-control.list .list-entry.is-disabled:active,
+.pov-ui .ui-control.list .list-entry[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_01_hovered_inactive.png");
+}
+
+.pov-ui .ui-control.list .list-entry-small
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_02.png");
+}
+
+.pov-ui .ui-control.list .list-entry-small:hover,
+.pov-ui .ui-control.list .list-entry-small.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_02_hovered.png");
+}
+
+.pov-ui .ui-control.list .list-entry-small[disabled]
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_02_inactive.png");
+}
+
+.pov-ui .ui-control.list .list-entry-small[disabled]:hover,
+.pov-ui .ui-control.list .list-entry-small[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_02_hovered.png");
+}
+
+.pov-ui .ui-control.list .list-entry-big
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03.png");
+}
+
+.pov-ui .ui-control.list .list-entry-big:hover,
+.pov-ui .ui-control.list .list-entry-big.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03_hovered.png");
+}
+
+.pov-ui .ui-control.list .list-entry-big[disabled],
+.pov-ui .ui-control.list .list-entry-big[disabled]:hover
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03_inactive.png");
+}
+
+.pov-ui .ui-control.list .list-entry-big[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03_hovered.png");
+}
+
+.pov-ui .ui-control.campaign .inner-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03.png");
+}
+
+.pov-ui .ui-control.campaign:hover .inner-container,
+.pov-ui .ui-control.campaign.is-selected .inner-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03_hovered.png");
+}
+
+.pov-ui .ui-control.campaign.is-disabled .inner-container,
+.pov-ui .ui-control.campaign.is-disabled:hover .inner-container,
+.pov-ui .ui-control.campaign[disabled]:hover .inner-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_list_item_03_inactive.png");
+}
+
+.pov-ui .ui-control.button-7,
+.pov-ui .ui-control.button-75
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_tab_default.png");
+}
+
+.pov-ui .ui-control.button-7:hover,
+.pov-ui .ui-control.button-7.is-selected,
+.pov-ui .ui-control.button-7.is-active,
+.pov-ui .ui-control.button-75:hover,
+.pov-ui .ui-control.button-75.is-selected,
+.pov-ui .ui-control.button-75.is-active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_tab_hovered.png");
+}
+
+.pov-ui .ui-control.button-7[disabled],
+.pov-ui .ui-control.button-7[disabled]:hover,
+.pov-ui .ui-control.button-7[disabled]:active,
+.pov-ui .ui-control.button-75[disabled],
+.pov-ui .ui-control.button-75[disabled]:hover,
+.pov-ui .ui-control.button-75[disabled]:active
+{
+	background-image: url("coui://gfx/ui/skin/pov_button_tab_inactive.png");
+}
+
+.pov-ui .world-screen .active-contract-panel-module
+{
+	background-image: url("coui://gfx/ui/skin/pov_panel_quest4.png");
+}
+
+.pov-ui .world-screen .active-contract-panel-module .header-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_panel_quest_header2.png");
+}
+
+.pov-ui .tooltip-module
+{
+	background-image: url("coui://gfx/ui/skin/pov_mod_tooltip_extension_255_900_bottom.png");
+}
+
+.pov-ui .tooltip-module.is-full-width
+{
+	background-image: url("coui://gfx/ui/skin/pov_mod_tooltip_extension_315_900_bottom.png");
+}
+
+.pov-ui .tooltip-module .top-ornament
+{
+	background-image: url("coui://gfx/ui/skin/pov_tooltip_255_top.png");
+}
+
+.pov-ui .tooltip-module.is-full-width .top-ornament
+{
+	background-image: url("coui://gfx/ui/skin/pov_tooltip_315_top.png");
+}
+
+.pov-ui .camp-screen > .l-commander-dialog-container .content > .right-column > .bottom-row > .stats
+{
+	background-image: url("coui://gfx/ui/skin/pov_tooltip_255_bottom.png");
+}
+
+.pov-ui .tactical-screen .topbar-event-log-module .ui-control.list
+{
+	background-image: url("coui://gfx/ui/skin/pov_combat_log_bottom.png");
+	background-position: left bottom;
+}
+
+.pov-ui input[type=range]::-webkit-slider-runnable-track
+{
+	background-image: url("coui://gfx/ui/skin/pov_slider_bar.png");
+}
+
+.pov-ui input[type=range]::-webkit-slider-thumb
+{
+	background-image: url("coui://gfx/ui/skin/pov_slider_button.png");
+}
+
+.pov-ui .ui-control-stats-progressbar-container-relations
+{
+	background-image: url("coui://gfx/ui/skin/pov_relations_bar_empty.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.relations
+{
+	background-image: url("coui://gfx/ui/skin/pov_relations_bar_fill.png");
+}
+
+.pov-ui .ui-control-stats-progressbar-container
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_empty.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.armor-head,
+.pov-ui .ui-control-stats-progressbar-preview.armor-head,
+.pov-ui .ui-control-stats-progressbar.armor-body,
+.pov-ui .ui-control-stats-progressbar-preview.armor-body
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_armor.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.hitpoints,
+.pov-ui .ui-control-stats-progressbar-preview.hitpoints
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_health.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.action-points
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_action_preview.png");
+}
+
+.pov-ui .ui-control-stats-progressbar-preview.action-points
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_action.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.morale,
+.pov-ui .ui-control-stats-progressbar-preview.morale
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_morale.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.fatigue
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_fatigue_preview.png");
+}
+
+.pov-ui .ui-control-stats-progressbar-preview.fatigue
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_fatigue.png");
+}
+
+.pov-ui .ui-control-stats-progressbar-container-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_empty_196.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.armor-head-slim,
+.pov-ui .ui-control-stats-progressbar-preview.armor-head-slim,
+.pov-ui .ui-control-stats-progressbar.armor-body-slim,
+.pov-ui .ui-control-stats-progressbar-preview.armor-body-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_armor_196.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.hitpoints-slim,
+.pov-ui .ui-control-stats-progressbar-preview.hitpoints-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_health_196.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.morale-slim,
+.pov-ui .ui-control-stats-progressbar-preview.morale-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_morale_196.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.fatigue-slim,
+.pov-ui .ui-control-stats-progressbar-preview.fatigue-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_fatigue_196.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.neutral-slim,
+.pov-ui .ui-control-stats-progressbar-preview.neutral-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_neutral_196.png");
+}
+
+.pov-ui .ui-control-stats-progressbar.action-points-slim,
+.pov-ui .ui-control-stats-progressbar-preview.action-points-slim
+{
+	background-image: url("coui://gfx/ui/skin/pov_bar_fill_action_196.png");
+}
+
+.pov-ui .ui-control.progressbar.has-frame
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_empty_127.png");
+}
+
+.pov-ui .ui-control.progressbar.has-frame-xp
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_experience_empty.png");
+}
+
+.pov-ui .ui-control.progressbar.xp .normal-bar,
+.pov-ui .ui-control.progressbar.xp .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_experience_fill.png");
+}
+
+.pov-ui .ui-control.progressbar.xp-paragon .normal-bar,
+.pov-ui .ui-control.progressbar.xp-paragon .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_paragon_fill.png");
+}
+
+.pov-ui .ui-control.progressbar.armor-head .normal-bar,
+.pov-ui .ui-control.progressbar.armor-head .preview-bar,
+.pov-ui .ui-control.progressbar.armor-body .normal-bar,
+.pov-ui .ui-control.progressbar.armor-body .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_fill_armor_127.png");
+}
+
+.pov-ui .ui-control.progressbar.hitpoints .normal-bar,
+.pov-ui .ui-control.progressbar.hitpoints .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_fill_health_127.png");
+}
+
+.pov-ui .ui-control.progressbar.action-points .normal-bar,
+.pov-ui .ui-control.progressbar.action-points .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_fill_action_127.png");
+}
+
+.pov-ui .ui-control.progressbar.morale .normal-bar,
+.pov-ui .ui-control.progressbar.morale .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_fill_morale_127.png");
+}
+
+.pov-ui .ui-control.progressbar.fatigue .normal-bar,
+.pov-ui .ui-control.progressbar.fatigue .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_fill_fatigue_127.png");
+}
+
+.pov-ui .ui-control.progressbar.melee-skill .normal-bar,
+.pov-ui .ui-control.progressbar.melee-skill .preview-bar,
+.pov-ui .ui-control.progressbar.range-skill .normal-bar,
+.pov-ui .ui-control.progressbar.range-skill .preview-bar,
+.pov-ui .ui-control.progressbar.melee-defense .normal-bar,
+.pov-ui .ui-control.progressbar.melee-defense .preview-bar,
+.pov-ui .ui-control.progressbar.range-defense .normal-bar,
+.pov-ui .ui-control.progressbar.range-defense .preview-bar,
+.pov-ui .ui-control.progressbar.sight-distance .normal-bar,
+.pov-ui .ui-control.progressbar.sight-distance .preview-bar,
+.pov-ui .ui-control.progressbar.regular-damage .normal-bar,
+.pov-ui .ui-control.progressbar.regular-damage .preview-bar,
+.pov-ui .ui-control.progressbar.crushing-damage .normal-bar,
+.pov-ui .ui-control.progressbar.crushing-damage .preview-bar,
+.pov-ui .ui-control.progressbar.chance-to-hit-head .normal-bar,
+.pov-ui .ui-control.progressbar.chance-to-hit-head .preview-bar,
+.pov-ui .ui-control.progressbar.initiative .normal-bar,
+.pov-ui .ui-control.progressbar.initiative .preview-bar,
+.pov-ui .ui-control.progressbar.bravery .normal-bar,
+.pov-ui .ui-control.progressbar.bravery .preview-bar
+{
+	background-image: url("coui://gfx/ui/skin/pov_inventory_bar_fill_neutral_127.png");
+}
+
+.main-menu-module.pov-menu-logo
+{
+	background-image: url("coui://gfx/ui/skin/pov_main_menu_banner.png");
+}

@@ -35,7 +35,7 @@ this.pov_corpse_direwolf_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The direwolf is twice the size of an ordinary wolf.  They possesses a thick and durable hide, equivalent to hardened leather armor.  They are very intelligent and are completly loyal if tamed.\n\nSimilar to normal wolves, they hunt in packs and attempt overwhelm their prey with numbers."
+			text = "The direwolf is twice the size of an ordinary wolf.  They possesses a thick and durable hide, equivalent to hardened leather armor.  They are very intelligent and are completely loyal if tamed.\n\nSimilar to normal wolves, they hunt in packs and attempt overwhelm their prey with numbers."
 		});
 
 		result.push({

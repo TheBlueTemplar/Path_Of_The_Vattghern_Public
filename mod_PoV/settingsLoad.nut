@@ -26,10 +26,10 @@ page.addDivider("divider2");
 /*::TLW.EnableEnemyMutationID <- "EnableEnemyMutation"
 local settingEnableEnemyMutation = page.addBooleanSetting(::TLW.EnableEnemyMutationID, true, "Enemy Mutations", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Recommended to keep this on, as it is a core mechanic of PoV.[/color] \n\n All enemies may get various thematic and appropriate mutations, making them stronger and creating interesting adaptive gameplay.\n\n The enemies that get a mutation also have a very low chance to drop relevant mutagens.\n\n Also enables some events, items and traits related to mutated enemies. All chances scale with combat difficulty and enemy strength \n\n [color=" + this.Const.UI.Color.povPainEffect + "] DISABLING THIS WONT CHANGE ANYTHING CURRENTLY [/color] - Enemy mutations will appear normally.");*/
 ::TLW.EnemyMutationScalingID <- "EnemyMutationScaling";
-local settingEnemyMutationScaling = page.addBooleanSetting(::TLW.EnemyMutationScalingID, true, "Enemy Mutations Scaling", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Scales the Enemy Mutations based on passed ingame days. Recommended to keep on, unless you have many other mods making late game more difficult.[/color] \n\n An attempt at keeping the endgame challenging, but also tone down the very early stages of the game - Enemy Mutations will appear less often for the few first days, but then will appear more often, as the playthrough becomes longer. (increments start from -30% on day 5, to +75% on day 280) \n\n With chaos mode enabled, mutations will start appearing much less at the beginning, but over time their frequency will increase by a lot!");
+local settingEnemyMutationScaling = page.addBooleanSetting(::TLW.EnemyMutationScalingID, true, "Enemy Mutations Scaling", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Scales the Enemy Mutations based on elapsed in-game days. Recommended to keep on, unless you have many other mods making late game more difficult.[/color] \n\n An attempt at keeping the endgame challenging, but also tone down the very early stages of the game - Enemy Mutations will appear less often for the few first days, but then will appear more often, as the playthrough becomes longer. (increments start from -30% on day 5, to +75% on day 280) \n\n With chaos mode enabled, mutations will start appearing much less at the beginning, but over time their frequency will increase by a lot!");
 
 ::TLW.EnemyScalingID <- "EnemyScaling";
-local settingEnemyScaling = page.addBooleanSetting(::TLW.EnemyScalingID, false, "Enemy Scaling", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Scales the Enemy stats based on passed ingame days. Off by default. Recommended to turn on, unless playing with mods that also scale enemies, like Rotu, Fotn, or SSU[/color] \n\n An attempt at keeping the late game challenging and interesting. Every 50 days enemies will see their core stats buffed, and with each iteration buffs increase, with a softcap at day 300. This scaling is also affected by chosen combat difficulty. \n\n Can be disabled or enabled at any time you want.");
+local settingEnemyScaling = page.addBooleanSetting(::TLW.EnemyScalingID, false, "Enemy Scaling", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Scales the Enemy stats based on elapsed in-game days. Off by default. Recommended to turn on, unless playing with mods that also scale enemies, like Rotu, Fotn, or SSU[/color] \n\n An attempt at keeping the late game challenging and interesting. Every 50 days enemies will see their core stats buffed, and with each iteration buffs increase, with a softcap at day 300. This scaling is also affected by chosen combat difficulty. \n\n Can be disabled or enabled at any time.");
 
 ::TLW.ChaosID <- "ChaosMode";
 local settingChaos = page.addBooleanSetting(::TLW.ChaosID, false, "Chaos Mode", "[color=" + this.Const.UI.Color.povTooltipBlue + "]PoV is not balanced around this mode, it is only meant as a fun \"Challenge\". Off by default. [/color] \n\n All enemies can have multiple mutations, selected randomly from all of PoV\'s possible effects. Mutagen drop rates from enemy mutants will be lowered. \n\n Recommended to enable \"Enemy Mutations Scaling\" if you enable chaos mode.\n\n [b][color=" + this.Const.UI.Color.povPainEffect + "]MAY CHAOS TAKE THE WORLD![/color][/b]");
@@ -39,7 +39,7 @@ page.addTitle("title3", "Optional - QoL Stuff");
 page.addDivider("divider3");
 
 ::TLW.PovSituationID <- "PovSituation";
-local settingPovSituation = page.addBooleanSetting(::TLW.PovSituationID, true, "PoV Situation Tooltips", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Optional QoL addition for the settlement\'s situation tooltips.[/color] \n\n On by default. The settlements situatations will now display additional, detailed info about their current effect. (As an example, \"+ 20% Sale Prices\").\n\n As PoV is incompatible with other situation tooltips mods, this option is meant to provide that QoL instead.");
+local settingPovSituation = page.addBooleanSetting(::TLW.PovSituationID, true, "PoV Situation Tooltips", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Optional QoL addition for the settlement\'s situation tooltips.[/color] \n\n On by default. When enabled, situation effects are shown as detailed, dynamically calculated rows with PoV icons and colors. When disabled, the default Legends situation tooltip summaries are shown instead.");
 
 ::TLW.PovShowArmorID <- "PovShowArmor";
 local settingPovShowArmor = page.addBooleanSetting(::TLW.PovShowArmorID, true, "Display Armor Protection", "This option is present here in case you want to disable the appearance of the \"Armor Protection\" skill that appears on all allies and enemies, for debloating. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]On by default, and recommended to keep this way.[/color] \n\n This specific skill explains the Overhauled armor mechanics in PoV, and provides visual feedback in battle. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]Disabling it does NOT remove it from players or enemies, it just makes it invisible![/color]");
@@ -58,7 +58,7 @@ local settingFotnTweaks = page.addBooleanSetting(::TLW.FotnTweaksID, false, "Fot
 local settingSSUTweaks = page.addBooleanSetting(::TLW.SSUTweaksID, false, "SSU Tweaks", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Optional tweaks to the \"Sellswords Updated\" mod[/color] \n\n Secondary option, off by default. Enables minor tweaks for better balance between PoV and SSU. Removes sequences (drops,shop and effects) from players and enemies. Tones down the crazy lategame scaling. Also removes the \"Encumbrance\" effect from everyone, as pov has its own version of armor balance.\n\n Will only work with the SSU mod installed. Not recommended to turn on and off multiple times during a save. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]Only toggle in main menu before a new game --- Requires Restart![/color]");
 
 ::TLW.RotuTweaksID <- "RotuTweaks";
-local settingRotuTweaks = page.addBooleanSetting(::TLW.RotuTweaksID, false, "Rotu Tweaks", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Optional tweaks to the \"Rise of the Userper\" (Rotu) mod[/color] \n\n What are you looking for here? That mod is fine as it is :)");
+local settingRotuTweaks = page.addBooleanSetting(::TLW.RotuTweaksID, false, "Rotu Tweaks", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Optional tweaks to the \"Rise of the Usurper\" (Rotu) mod[/color] \n\n What are you looking for here? That mod is fine as it is :)");
 
 //Callbacks
 /*settingEnableEnemyMutation.addCallback(function(_newValue)
@@ -118,7 +118,10 @@ page.addSpacer("Spacer", "72rem", "1rem");
 local settingEnableMainMenuArt = page.addBooleanSetting(::TLW.EnableMainMenuArtID, true, "PoV Main Menu Art", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Toggle the display of PoV\'s main menu art.[/color] \n\n Disable this if you want another mod\'s or Vanilla art. Immediately works, no restart required.");
 
 ::TLW.EnableMainMenuLogoID <- "EnableMainMenuLogo"
-local settingEnableMainMenuLogo = page.addBooleanSetting(::TLW.EnableMainMenuLogoID, true, "PoV Logo", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Toggle the display of PoV\'s logo in various game menus.[/color] \n\n Disable this if you want another mod\'s or Vanilla art. Immediately works, no restart required.");
+local settingEnableMainMenuLogo = page.addBooleanSetting(::TLW.EnableMainMenuLogoID, true, "PoV Logo", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Use PoV\'s logo and banner in the main menu and pause menus.[/color] Disabling this restores the standard logo and banner immediately.");
+
+::TLW.EnablePovUIID <- "EnablePovUI";
+local settingEnablePovUI = page.addBooleanSetting(::TLW.EnablePovUIID, true, "PoV UI", "Use PoV\'s custom UI across much of the game interface, including some general improvements, and redone inventory panels, notifications, pop-up dialogs, buttons, health bars, etc. Disabling this restores vanilla-legends, or other modded artwork immediately.");
 
 ::TLW.EnablePovMainMusicID <- "EnablePovMainMusic"
 local settingEnablePovMainMusic = page.addBooleanSetting(::TLW.EnablePovMainMusicID, true, "PoV Main Menu Music", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Toggle PoV\'s main menu music.[/color] \n\n Disable this if you want another mod\'s or Vanilla music.\n\n All music used is legally obtained and licensed, credits at the mod\'s github page. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]Only toggle this while in the main menu screen.[/color]");
@@ -135,22 +138,39 @@ settingEnableMainMenuArt.addAfterChangeCallback(function(_oldValue)
     main_menu.m.JSHandle.asyncCall("updatePOVBackgroundImage", getValue());
 })
 
-settingEnableMainMenuLogo.addAfterChangeCallback(function(_oldValue)
+settingEnableMainMenuLogo.addAfterChangeCallback(function (_oldValue)
 {
-    if (_oldValue == getValue()) return;
+	if (_oldValue == this.getValue()) return;
 
-    local main_menu = ::MSU.Utils.getState("main_menu_state").m.MainMenuScreen;
-    if (::MSU.isNull(main_menu) || main_menu.m.JSHandle == null) return;
-    main_menu.m.JSHandle.asyncCall("updatePOVLogoImage", getValue());
+	foreach (entry in [["main_menu_state", "MainMenuScreen"], ["world_state", "WorldMenuScreen"], ["tactical_state", "TacticalMenuScreen"]])
+	{
+		if (!::MSU.Utils.hasState(entry[0])) continue;
 
-    local world_menu = ::MSU.Utils.getState("world_state").m.WorldMenuScreen;
-    if (::MSU.isNull(world_menu) || world_menu.m.JSHandle == null) return;
-    world_menu.m.JSHandle.asyncCall("updatePOVLogoImage", getValue());
+		local state = ::MSU.Utils.getState(entry[0]);
+		local screenName = entry[1];
+		if (screenName in state.m && !::MSU.isNull(state.m[screenName]))
+		{
+			state.m[screenName].updatePoVMenuLogo();
+		}
+	}
+});
 
-    local tactical_menu = ::MSU.Utils.getState("tactical_state").m.TacticalMenuScreen;
-    if (::MSU.isNull(tactical_menu) || tactical_menu.m.JSHandle == null) return;
-    tactical_menu.m.JSHandle.asyncCall("updatePOVLogoImage", getValue());
-})
+settingEnablePovUI.addAfterChangeCallback(function (_oldValue)
+{
+	if (_oldValue == this.getValue()) return;
+
+	foreach (entry in [["main_menu_state", "MainMenuScreen"], ["world_state", "CharacterScreen"], ["tactical_state", "CharacterScreen"]])
+	{
+		if (!::MSU.Utils.hasState(entry[0])) continue;
+
+		local state = ::MSU.Utils.getState(entry[0]);
+		local screenName = entry[1];
+		if (screenName in state.m && !::MSU.isNull(state.m[screenName]))
+		{
+			state.m[screenName].updatePoVUI();
+		}
+	}
+});
 
 settingEnablePovMainMusic.addBeforeChangeCallback(function(_newValue)
 {
@@ -221,8 +241,8 @@ page.addSpacer("ButtonSpacer", "24rem", "4rem");
 local githubWiki = page.addBooleanSetting(
         "githubWiki",
         true,
-        "Github Wiki",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "] There is a far larger and more complete Wiki in PoV\'s Github Page! [/color].\n\n The wiki you see here ingame is also up to date, but there is much more information in the github, in case you are looking for specific enemy and weapon values, in depth explanation of PoV\'s systems, reworks and such. \n\n [color=" + this.Const.UI.Color.povPainEffect + "] Currently, this Wiki is up-to-date with PoV Version: 2.2.4 [/color]"
+        "GitHub Wiki",
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "] There is a far larger and more complete Wiki in PoV\'s GitHub page![/color]\n\n The wiki you see here in-game is also up to date, but there is much more information on GitHub, in case you are looking for specific enemy and weapon values, in-depth explanations of PoV\'s systems, reworks and such. \n\n [color=" + this.Const.UI.Color.povPainEffect + "] Currently, this Wiki is up-to-date with PoV Version: 2.2.4 [/color]"
     );
 page.addSpacer("Spacer1", "72rem", "1rem");
 
@@ -230,28 +250,28 @@ local enemyMutationInfo = page.addBooleanSetting(
         "PovVision",
         true,
         "PoV\'s Wiki",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "]\"Path of the Vatt\'ghern\" (PoV)[/color], is a witcher-inspired legends submod, adding in a variety of new mechanics both related and unrelated to the witcher theme and universe. PoV also tweaks or reworks many vanilla/legends systems, like the injury system.\n\n Generally, the mod is designed to be intuitive, and most of its mechanics are explained ingame via various means. (item descriptions, events etc.) \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]This page here is meant to be a TLDR wiki of PoV, which you can access during gameplay to keep track of PoV\'s core mechanics. [/color]\n\n For more information, ask around in the PoV discord server, or check the Github Wiki."
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "]\"Path of the Vatt\'ghern\" (PoV)[/color] is a Witcher-inspired Legends submod, adding in a variety of new mechanics both related and unrelated to the witcher theme and universe. PoV also tweaks or reworks many vanilla/legends systems, like the injury system.\n\n Generally, the mod is designed to be intuitive, and most of its mechanics are explained in-game via item descriptions, events, and more. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]This page here is meant to be a TL;DR wiki of PoV, which you can access during gameplay to keep track of PoV\'s core mechanics.[/color]\n\n For more information, ask around in the PoV Discord server, or check the GitHub Wiki."
     );
 
 local DiffBasedMechanics = page.addBooleanSetting(
         "DiffBasedMechanics",
         true,
         "Game Difficulty",
-        "When starting a new game, selecting combat difficulty is crucial for PoV, as combat difficulty affects many of PoV\'s mechanics, like enemy mutants appearance rate, new enemies difficulty, corpse drops and so on.\n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]PoV is balanced around the expert difficulty[/color], with higher difficulties meant to be challenging, and lower ones much easier. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]Most new enemy buffs are not present on the easiest difficulty [/color]\n\n When starting a new game, hover over the difficulty options to see more details."
+        "When starting a new game, selecting combat difficulty is crucial for PoV, as combat difficulty affects many of PoV\'s mechanics, like how often enemy mutants appear, how difficult new enemies are, corpse drops and so on.\n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]PoV is balanced around the expert difficulty[/color], with higher difficulties meant to be challenging, and lower ones much easier. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]Most new enemy buffs are not present on the easiest difficulty [/color]\n\n When starting a new game, hover over the difficulty options to see more details."
     );
 
 local RecommendedPovSettings = page.addBooleanSetting(
         "RecommendedPovSettings",
         true,
         "Recommended PoV Settings",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "]It is recommended to keep all of PoV\'s core settings at their default values for the most pleasant experience.[/color] You can hover over each of PoV\'s options to see more details. \n\n PoV interacts with some other mods, and some of these interactions are optional (usually for better consistency or balance). Check these settings at the [color=" + this.Const.UI.Color.povPainEffect + "]\"Gameplay\"[/color],  page, at the [color=" + this.Const.UI.Color.povPainEffect + "]\"Customization - Tweaks\"[/color] section - they are all recommended to use, but off by default. \n\n In the same page, you can check chaos mode if you want the additional chaotic challenge. \n\n If you do not want to see PoV\'s main menu art, toggle it in the [color=" + this.Const.UI.Color.povPainEffect + "]\"Misc\"[/color] page, while at the main menu screen."
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "]It is recommended to keep all of PoV\'s core settings at their default values for the most pleasant experience.[/color] You can hover over each of PoV\'s options to see more details. \n\n PoV interacts with some other mods, and some of these interactions are optional (usually for better consistency or balance). Check these settings at the [color=" + this.Const.UI.Color.povPainEffect + "]\"Gameplay\"[/color] page, at the [color=" + this.Const.UI.Color.povPainEffect + "]\"Customization - Tweaks\"[/color] section - they are all recommended to use, but off by default. \n\n In the same page, you can check chaos mode if you want the additional chaotic challenge. \n\n If you do not want to see PoV\'s main menu art, toggle it in the [color=" + this.Const.UI.Color.povPainEffect + "]\"Misc\"[/color] page, while on the main menu."
     );
 
 local RecommendedModSettings = page.addBooleanSetting(
         "RecommendedModSettings",
         true,
         "Recommended Mods Settings",
-        "Many core mechanics of PoV heavily relate to crafting, and as such it is recommended to tweak visibility of crafting recipes for your ease, so you wont have to look at wikis all the time. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]In the Legends Mod Settings, in the Misc tab, change the \"show blueprints when\" to \"One Ingredient Available\"[/color]"
+        "Many core mechanics of PoV heavily relate to crafting, and as such it is recommended to tweak visibility of crafting recipes for your ease, so you won't have to look at wikis all the time. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]In the Legends Mod Settings, in the Misc tab, change the \"show blueprints when\" to \"One Ingredient Available\"[/color]"
     );
 
 page.addDivider("divider2");
@@ -268,7 +288,7 @@ local tog = page.addBooleanSetting(
         "tog",
         true,
         "How to get a Vatt\'ghern",
-        "To turn a character into a Vatt\'ghern, one needs the [color=" + this.Const.UI.Color.povPainEffect + "]\"Trial of the Grasses\" (ToG)[/color] - a very powerful and dangerous mutagen that must be crafted from various monster parts and items. \n\n The ingredients are: [color=" + this.Const.UI.Color.povPainEffect + "]third eye[/color] (alp), [color=" + this.Const.UI.Color.povPainEffect + "]sulfurous rocks[/color] (ifrit), [color=" + this.Const.UI.Color.povPainEffect + "]poison gland[/color] (spider), [color=" + this.Const.UI.Color.povPainEffect + "]unhold heart[/color] (unhold), [color=" + this.Const.UI.Color.povPainEffect + "]adrenaline gland[/color] (direwolf), [color=" + this.Const.UI.Color.povPainEffect + "]nahrezer brain[/color] (nahrezers) and a new craftable item: [color=" + this.Const.UI.Color.povPainEffect + "]distilled alcohol[/color] (crafted from any two alcololic items) \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]These items can be found by slaying monsters, dissecting corpses (see below), at some rare special events, and rarely sold at alchemists and black markets.[/color]"
+        "To turn a character into a Vatt\'ghern, one needs the [color=" + this.Const.UI.Color.povPainEffect + "]\"Trial of the Grasses\" (ToG)[/color] - a very powerful and dangerous mutagen that must be crafted from various monster parts and items. \n\n The ingredients are: [color=" + this.Const.UI.Color.povPainEffect + "]third eye[/color] (alp), [color=" + this.Const.UI.Color.povPainEffect + "]sulfurous rocks[/color] (ifrit), [color=" + this.Const.UI.Color.povPainEffect + "]poison gland[/color] (spider), [color=" + this.Const.UI.Color.povPainEffect + "]unhold heart[/color] (unhold), [color=" + this.Const.UI.Color.povPainEffect + "]adrenaline gland[/color] (direwolf), [color=" + this.Const.UI.Color.povPainEffect + "]nahrezer brain[/color] (nahrezers) and a new craftable item: [color=" + this.Const.UI.Color.povPainEffect + "]distilled alcohol[/color] (crafted from any two alcoholic items) \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]These items can be found by slaying monsters, dissecting corpses (see below), at some rare special events, and rarely sold at alchemists and black markets.[/color]"
     );
 
 local tog2 = page.addBooleanSetting(
@@ -282,7 +302,7 @@ local corpses = page.addBooleanSetting(
         "corpses",
         true,
         "Corpse Items",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "]Corpses are a new item type, added by PoV.[/color] These are randomly dropped by specific -usually nonhuman- enemies, like undead, orcs and beasts with drop rates being affected by games combat difficulty (higher = lower chance) and starting origin (some get a bonus). \n\n These corpses can by [color=" + this.Const.UI.Color.povPainEffect + "]\"dissected\"[/color] by characters with either the [color=" + this.Const.UI.Color.povPainEffect + "]\"Field Triage\"[/color] or the [color=" + this.Const.UI.Color.povPainEffect + "]\"Potion Brewer\"[/color] perks (depending on the corpse type). \n\n Dissecting them gives a chance to obtain different items that would be the loot of the respective enemy, but also unique drops that can only be obtained via dissection, like [color=" + this.Const.UI.Color.povPainEffect + "]mutagens[/color], and special loot.\n\n Corpses of more powerful enemies have better loot and rates. \n\n Corpses are dissected in the crafting tent, or for a price at a taxidermist. Corpses also expire after some days, and last for 10 days on average."
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "]Corpses are a new item type, added by PoV.[/color] These are randomly dropped by specific -usually nonhuman- enemies, like undead, orcs and beasts with drop rates being affected by the game's combat difficulty (higher = lower chance) and starting origin (some get a bonus). \n\n These corpses can be [color=" + this.Const.UI.Color.povPainEffect + "]\"dissected\"[/color] by characters with either the [color=" + this.Const.UI.Color.povPainEffect + "]\"Field Surgery\"[/color] or the [color=" + this.Const.UI.Color.povPainEffect + "]\"Alchemy\"[/color] professions (depending on the corpse type). \n\n Dissecting them gives a chance to obtain different items that would be the loot of the respective enemy, but also unique drops that can only be obtained via dissection, like [color=" + this.Const.UI.Color.povPainEffect + "]mutagens[/color], and special loot.\n\n Corpses of more powerful enemies have better loot and rates. \n\n Corpses are dissected in the crafting tent, or for a price at a taxidermist. Corpses also expire after some days, and last for 10 days on average."
     );
 
 local mutagens = page.addBooleanSetting(
@@ -310,7 +330,7 @@ local vattghernContracts = page.addBooleanSetting(
         "vattghernContracts",
         true,
         "Vatt\'ghern Contracts",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "]PoV also adds a new unlockable contract category, \"Vatt\'ghern Contracts\"[/color] \n\n These are fights that are against new, rare, unique and powerful enemies. They can appear like normal contracts, and pay pretty well. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]They can only appear if you have at least one Vatt\'ghern in your party, and at least 525 renown.[/color] Each town can have a maximum of 1 Vatt\'ghern contract. \n\n Having your only vattghern die means losing access to them, until you get a new one.)"
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "]PoV also adds a new unlockable contract category, \"Vatt\'ghern Contracts\"[/color] \n\n These are fights that are against new, rare, unique and powerful enemies. They can appear like normal contracts and pay pretty well. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]They can only appear if you have at least one Vatt\'ghern in your party, and at least 525 renown.[/color] Each town can have a maximum of 1 Vatt\'ghern contract. \n\n Having your only vattghern die means losing access to them, until you get a new one."
     );
 
 page.addDivider("divider3");
@@ -320,7 +340,7 @@ local mutEffects = page.addBooleanSetting(
         "mutEffects",
         true,
         "Mutation Effects",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "]Mutations are special effects, that can appear on both the player and the enemy.[/color] (see how below)\n\n Their effects are meant to grant specific buffs, but also specific weaknesses, in a thematic way and to encourage tactical gameplay. [color=" + this.Const.UI.Color.povPainEffect + "]All mutations also add at least one passive or active skill[/color] \n\n Example: orc mutation grants increased attack and damage and the charge skill, but reduced defences \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]The effects of mutations on players and enemies are very similar[/color], for consistency (so above example applies both to player and enemy). \n\n Check PoV discord, or mutagen items and traits for a more detailed list on their effects."
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "]Mutations are special effects that can appear on both the player and the enemy.[/color] (see how below)\n\n Their effects are meant to grant specific buffs, but also specific weaknesses, in a thematic way and to encourage tactical gameplay. [color=" + this.Const.UI.Color.povPainEffect + "]All mutations also add at least one passive or active skill[/color] \n\n Example: orc mutation grants increased attack and damage and the charge skill, but reduced defences \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]The effects of mutations on players and enemies are very similar[/color], for consistency (so above example applies both to player and enemy). \n\n Check PoV discord, or mutagen items and traits for a more detailed list on their effects."
     );
 
 local playerMuts = page.addBooleanSetting(
@@ -334,14 +354,14 @@ local enemyMuts = page.addBooleanSetting(
         "enemyMuts",
         true,
         "Enemy Mutations pt.1",
-        "A core mechanic of PoV...[color=" + this.Const.UI.Color.povTooltipBlue + "]Almost all enemies can get some semi-random, thematic mutations[/color] when fighting them, their effects very similar to the vattghern ones. \n\n This not only strenghtens enemies, but also adds opportunity for counterplay (eg: anti undead tools, work against one with the undead mutation). \n\n Enemy mutants can be told apart due to unique effects they get in battle, dynamic enemy names, and unique tooltip appearance. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]For enemy mutations to appear, the \"Enemy Mutations\" setting must be enabled (recommended, on by default).[/color]"
+        "A core mechanic of PoV...[color=" + this.Const.UI.Color.povTooltipBlue + "]Almost all enemies can get some semi-random, thematic mutations[/color] when fighting them, and their effects are very similar to the vattghern ones. \n\n This not only strengthens enemies, but also creates opportunities for counterplay (eg: anti undead tools, work against one with the undead mutation). \n\n Enemy mutants can be told apart due to unique effects they get in battle, dynamic enemy names, and unique tooltip appearance. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]For enemy mutations to appear, the \"Enemy Mutations\" setting must be enabled (recommended, on by default).[/color]"
     );
 
 local enemyMuts2 = page.addBooleanSetting(
         "enemyMuts2",
         true,
         "Enemy Mutations pt.2",
-        "[color=" + this.Const.UI.Color.povTooltipBlue + "]The appearance chance of enemy mutants heavily depends on combat difficulty [/color](harder = more). \n\n Optionally (on by default), enemy mutants appear more often as more ingame days pass, roughly every 70 days. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]Killed enemy mutants have a chance to drop their respective mutagen[/color] (so orc mutang would drop orc mutagen).\n\n These chances depend on Combat difficulty (higher diff = lower chance) and selected origion (some get a bonus)"
+        "[color=" + this.Const.UI.Color.povTooltipBlue + "]The appearance chance of enemy mutants heavily depends on combat difficulty [/color](harder = more). \n\n Optionally (on by default), enemy mutants appear more often as more ingame days pass, roughly every 70 days. \n\n [color=" + this.Const.UI.Color.povTooltipBlue + "]Killed enemy mutants have a chance to drop their respective mutagen[/color] (so orc mutant would drop orc mutagen).\n\n These chances depend on Combat difficulty (higher diff = lower chance) and selected origin (some get a bonus)"
     );
 
 page.addDivider("divider4");

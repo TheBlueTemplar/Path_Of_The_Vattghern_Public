@@ -4,9 +4,8 @@ this.pov_ghost_plates_blueprint <- this.inherit("scripts/crafting/blueprint", {
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_ghost_plates";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/armor_upgrades/pov_ghost_plates_upgrade");
-		this.m.Cost = 300;
+		this.m.Cost = 240;
 		local ingredients = [
 			{
 				Script = "scripts/items/trade/legend_iron_ingots_item",
@@ -18,14 +17,9 @@ this.pov_ghost_plates_blueprint <- this.inherit("scripts/crafting/blueprint", {
 			}
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/perks/perk_legend_potion_brewer"
-				]
-			}
-		];
-		this.initSkills(skills);
+		this.initSkills([
+			::Legends.Professions.new(::Legends.Profession.LegendAlchemy)
+		]);
 	}
 
 	function onCraft( _stash )

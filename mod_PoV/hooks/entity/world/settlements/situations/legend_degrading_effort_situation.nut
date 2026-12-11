@@ -24,6 +24,10 @@
 				text = "After some time, the settlement\'s level will be reduced"
 			});
 		}
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

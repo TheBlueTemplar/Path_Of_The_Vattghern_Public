@@ -66,6 +66,10 @@
 				});
 			}
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 

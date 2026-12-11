@@ -6,7 +6,7 @@ this.pov_enemy_mutation_goblin <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "effects.pov_enemy_mutation_goblin";
 		this.m.Name = "[color="+ ::Const.UI.Color.povEnemyMutation + "] Goblin\'s Cunning [/color]";
-		this.m.Description = "This enemy has some properties of a Goblin! They are much more proficient with using bows, but are more squisky in return, as well as hindered by armor more.";
+		this.m.Description = "This enemy has some properties of a Goblin! They are much more proficient with using bows, but are more squishy in return, as well as hindered by armor more.";
 		this.m.Icon = "skills/pov_goblin_mutant.png";
 		this.m.IconMini = "pov_mini_goblin_mutant";
 		this.m.Type = this.Const.SkillType.StatusEffect;
@@ -16,7 +16,7 @@ this.pov_enemy_mutation_goblin <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "They are much more proficient with using bows, but are more squisky in return, as well as hindered by armor more.";
+		return "They are much more proficient with using bows, but are more squishy in return, as well as hindered by armor more.";
 	}
 
 	function getPenalty()
@@ -30,8 +30,8 @@ this.pov_enemy_mutation_goblin <- this.inherit("scripts/skills/skill", {
 			return 0;
 		}
 	
-		local armorFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Body);
-		local helmetFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Head);
+		local armorFatPen = actor.getItems().getStaminaModifier([::Const.ItemSlot.Body]);
+		local helmetFatPen = actor.getItems().getStaminaModifier([::Const.ItemSlot.Head]);
 		local totalPen = armorFatPen + helmetFatPen;
 		local penalty = totalPen * 0.15;
 		return penalty;

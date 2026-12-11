@@ -3,7 +3,7 @@
 	q.create = @(__original) function ()
 	{
 		__original();
-		this.m.Description = "A flask filled with water blessed by a man of the gods. Can be thrown at short ranges. Damages , debuffs and disrupts special abilities of the undead. \n\n This item is refilled after each battle, consuming 20 ammunition per use.";
+		this.m.Description = "A flask filled with water blessed by a man of the gods. Can be thrown at short ranges. Damages, debuffs and disrupts special abilities of the undead. \n\n This item is refilled after each battle, consuming 20 ammunition per use.";
 	}
 
 	q.getTooltip = @(__original) function ()

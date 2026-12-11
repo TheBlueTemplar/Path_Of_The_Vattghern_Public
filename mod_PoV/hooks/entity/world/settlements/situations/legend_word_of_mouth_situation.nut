@@ -18,6 +18,10 @@
 				text = "Buying Prices reduced by [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color]"
 			});
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

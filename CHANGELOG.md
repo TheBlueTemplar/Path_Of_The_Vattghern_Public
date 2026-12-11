@@ -1,4 +1,246 @@
-# v4.1.0 "Special" Edition
+# v5.0.0 "Fk it we Ball" Edition
+
+## Changelog v5.0.0 "Fk it we Ball" Edition:
+*Here is another big update, after so many months of me (The Blue Templar) being away. Huge thanks to Celestial for maintaining my mod during my absence! This update's purpose is to ensure that PoV as it is works with new Legends, along with some fixes, improvements and tweaks. (Yeah....in the end it did not stay there and I did lots more stuff XD) Due to the scale of the Legends V20 update, there might be many bugs, and balance will most likely be off and need more tweaking. Expect a few follow up patches and enjoy!*
+
+### NEW FEATURES
+
+* **Brand New PoV UI!!!** 
+   * PoV now has its own full UI. From small things like buttons to larger elements like event boxes and the inventory menu
+   * The general design idea was to maintain the general colour palette of Vanilla, but with increased saturation and contrast. Details have been added to many menus, and status bars etc. Many elements of the UI like buttons also received a "texture" makeover, mostly with the rustic style of wood and some stonework.
+   * The in battle combat log was made to have much higher resolution, so it looks much less blurry. This is confirmed to work with Celestial's Better Tooltips mod
+   * Best part of all, you can toggle that entire UI In PoV Mod Options -> Misc. Toggling it off immediately reverts the UI to Vanilla-Legends, or whatever mod you might be using. (Keep in mind that the main menu logo, and background remain as separate options.....idk why I just felt like it)
+* **XMAS!:** PoV's festive decoration is back at the main menu! This time, PoV's logo and some minor UI elements also gets a small festive makeover, and all origins start with a few christmas hats! (vanity layer). These can also be sold on marketplaces
+* **Company Origins:** Added a dedicated PoV category with the Vatt'ghern icon. Removed the "(PoV)" suffixes from the menu, renamed the tweaked vanilla start to "A New Company (Tweaked)", and placed it directly below the Testing Scenario.
+* **Historian:** Gains +5% XP from the background. Each Skill Book or scroll read grants +2 Resolve and +3% XP gain, up to five reads. The background tooltip tracks progress and shows the current bonuses.
+* **Enemy Mutations:** Extended coverage to ranged mercenaries, northern slaves, Bandit Executioners and their higher rank, Bandit Outriders and Veterans, Barbarian Marauders, Armed Infected Peasants, and Veteran Noble Footmen.
+* **Fear of Mutants** can now be overcome. A mutant kill by the affected character has a 4% chance on Easy, 3% on Normal, 2% on Hard, or 1% on Legendary to permanently remove the trait. Killing any Forsaken instead gives a 5% chance on every difficulty.
+* **Compatibility:** Major attempt at maintaining compatibility with SSU, Rotu, MC and Fotn. Needs playtesting and I need your feedback
+
+### OVERHAUL
+
+* **Shield Bash and Buckler Bash**
+   * The Shield Bash perk adds 15% of maximum shield durability to base damage, rounded down and capped at +20. Both bashes deal 10% more damage with the perk and have 115% armor effectiveness and 25% armor penetration.
+   * Shield Bash deals 25% more damage against netted, rooted, or webbed enemies. Shield Mastery gives both bashes +10% damage alongside its accuracy and Fatigue benefits.
+   * Ambidextrous grants one free Buckler Bash follow-up after an eligible attack if the target is still adjacent.
+   * Base bash damage is 5-15 for the regular Buckler, 10-20 for both PoV Steel Bucklers, 15-30 for Schrat shields, 10-35 for tower shields, and 20-40 for the Orc Heavy Shield.
+   * The Named Steel Buckler rolls its damage from the same 10-20 base range. Its separate +30% Buckler Bash multiplier was removed.
+* **Double Grip and Duelist**
+   * Double Grip grants armor penetration equal to one eighth of current Melee Skill, capped at 20% at 160 Melee Skill.
+   * Duelist grants half of Double Grip's bonuses with an eligible buckler or light shield, including both PoV Steel Bucklers. That is +12.5% melee damage and damage to shields, plus one sixteenth of Melee Skill as armor penetration, capped at 10%.
+* **Pugilist:** Punch! deals +40% damage. Kick deals 5-10 base damage at 80% armor effectiveness and adds 10% of current body armor at 50 armor or higher. That contribution caps at +50 damage, giving a maximum base range of 55-60 at 500 armor. Updated both tooltips.
+* **Bows:** Removed Full Draw. Volley deals 38% weapon damage per shot, and Aimed Shot deals 15% more regular damage.
+* **Settlement Situation Tooltips:** PoV now generates its tooltips dynamically with its own icons and colors. Disabling the setting restores the Legends tooltips.
+* **Economy:** Minor tweaks to how the chosen economic difficulty affects various things like sell prices, repair rate etc. (PoV already overhauled those, they just got a revisit now). An important detail now is that equipped stuff will be repaired slower outside of camp, more noticable in higher economic difficulties
+
+### BALANCE
+
+* **Crafting:** Reduced PoV recipe work costs by 20%, rounding down to the nearest 10.
+* **Mutagen Research Tools:** Now cost 7,500 crowns and are available in the shared Camping Tools list without story or roster requirements. Existing purchases carry over by ID.
+* **Camping Tools:** Choose up to seven upgrades, including the Mutagen Research Tools. This was done to encourage careful choice between them, and not just blindly buy whatever is available.
+   * Retinue prices scale with economic difficulty: 80% on Beginner, 100% on Veteran, 115% on Expert, and 140% on Depression.
+* **Professions:** 
+   * Now most of PoV crafting is unlocked by professions instead of the Field Triage and Potion Brewer perks. The professions unlocking them are Field Surgery and Alchemy.
+   * The initial professions leading to those two were marked accordingly
+   * Vala and Druid can now reach Field Surgery through Bandage Bales. Added tooltip notes showing which early professions lead to Alchemy and Field Surgery and what each unlocks for autopsies.
+   * Similarly, PoV's Silver ingot smelting now needs the Metalworking profession
+* **Favored Enemies**
+   * Vatt'ghern get every Favored Enemy profession except Outlaws and Civilization.
+   * Mutants get one random Favored Enemy profession. Forsaken get Civilization plus one random Favored Enemy profession.
+   * Seers get Occult and Caravan Guards get Outlaws.
+   * A purchased Favored Enemy profession refunds its profession point when its bonus reaches +20 (15,000 XP against that enemy category). The character keeps the profession and its progress. The tooltip shows the threshold and confirms the refund. (like pov did with past Favorite enemy Perks)
+* **Backgrounds:** Reduced Mutant base wages from 23 to 17 crowns per day. Wardens deal +10% damage with ranged weapon attacks and qualify for Watcher's Totem. (Similar bonus to the rangers, yet wardens did not get any). Historians get a Resolve and XP bonus for each book they read.
+* **Dual Wielding:** The offhand weapon's weight counts as 2 higher when calculating the penalty.
+* **Starting Stat Rolls:** Newly generated humans use PoV's shared base ranges before their background modifiers apply.
+   * Hitpoints 55-65, Resolve 35-40, and Fatigue 95-105.
+   * Melee Skill 45-55 and Ranged Skill 35-45.
+   * Melee and Ranged Defense -1 to 5, and Initiative 90-110.
+* **Rotten Flesh Ammo:** Reduced the ranged damage penalty from 12% to 10% and the armor effectiveness penalty from 25% to 15%. Also reduced the resolve penalty from 8 to 5.
+* **Flesh Golems** now receive half their previous PoV Melee Skill bonus, and their bonus HP from PoV was greatly reduced. Greater Flesh Golems also get reduced Melee Skill, and their PoV HP bonus was removed. Both take 30% more fire damage.
+* **Legendary Beasts:** The Ijirok takes 40% more fire damage. The Kraken's main body takes 50% less fire damage.
+* **Mutations and Resistances**
+   * Alp: Standard mutation XP penalty reduced to 20%. Standard and upgraded Alp mutations now have 75% and 90% miasma resistance, respectively. Weak Alp and Iron Lungs grant 50% miasma resistance.
+   * Basilisk: General damage penalty reduced to 10% and head damage bonus set to 12%.
+   * Schrat: Standard and upgraded player mutations spawn a sapling at the start of combat if a tile is available. The standard mutation can also spawn one after a hit that deals at least 15% of max HP. The enemy mutation grants +40% damage with shield attacks.
+   * Spider: The standard mutation's damage penalty against non-poisoned targets is now 10%. The upgraded mutation deals +20% damage against poisoned targets.
+* **Vatt'ghern Lightning:** Geists and Banshees have a 15% base chance to be destroyed on hit, plus 1 percentage point per point of Sign Intensity.
+
+### IMPROVEMENTS
+
+* Major sweep of all the Text that pov has (in events, tooltips, ingame wiki etc.), fixed many typos, and lots of improvements to PoV's wording and grammar. (200+ fixes in total, across 140 different files...)
+* Enlarged the Company Origin heading.
+* Added a separate "PoV" Origin category in origin selection, with its own icon. A smaller version of the icon was also added to the right of the PoV mod settings label (cause why not).
+* Updated Vatt'ghern contract actions for Legends v20 and restored the Path of the Vatt'ghern origin's intended starting business reputation of -200.
+   * Vatt'ghern contracts become eligible at 525 renown with a Vatt'ghern in the company. Individual contracts also have their own spawn conditions.
+* Added "Furry of the South" to the champion hyena name pool (hoho).
+
+### FIXES
+
+* All previous fixes done by Celestial included in this version, also updated the changelog to include all these entries (from version 4.1.0 until this one)
+* Updated all of PoV's crafting blueprints (70+) to the new Legends model
+* PoV's past barter modifiers moved to the new haggle stuff
+* Updated PoV's custom scenarios and backgrounds
+* Minor adjustments to PoV's Book reading overhaul so it still works.
+* Fixed missing PoV notes in the Legends v20 profession tooltips, including the paths to Alchemy and Field Surgery. Updated the in-game autopsy guide to name those professions.
+* Updated compatibility for Legends v20.0.4+, including specialist perks, background hooks, and PoV's global balance settings for passive repairs on equipped and stashed items.
+* Fixed a settlement entry error and updated the PoV Dev origin's startup setup.
+* Fixed duplicate Halfsword entries on swords. Applicable weapons now use PoV's version.
+* Restored PoV's Throw Backup Axe and Throw Backup Knife changes and removed the Throw Backup Spear action from eligible equipment.
+* Removed Strafing Run from crossbows and Line Them Up from handgonnes, including named variants.
+* Restored the armor piercing ammo injury bonus and kept special arrows and bolts from modifying melee strikes. Corrected the Broadhead Bolts tooltip.
+* Restored six-tile range on standard named crossbows, named crossbow Improvised Strike damage, and the penetration penalties on named goblin crossbows and named staff slings. Extended the sling balance changes to the named hand sling. Named handgonnes now receive the same weight increase as regular ones.
+* Special sling stones keep their effects on the last shot. Empty pouches fall back to regular stones, and effects from Pumice and Ifrit stones only apply when those stones were fired.
+* Fixed Shield Bash's damage calculation and prevented Buckler Bash from triggering twice from one attack.
+* Fixed PoV miasma so moving through multiple affected tiles cannot damage a character more than once per turn.
+* Added the Vatt'ghern Longsword to Reaver's specialist weapon list.
+* Fixed PoV's changing of the fog of war and sea colors.
+
+### KNOWN ISSUES
+
+* The github wiki is currently super outdated :)
+* My cat is hungry
+
+## Changelog v4.2.13:
+
+
+### Fixes
+
+* Corrected how scaling is initialized for Fallen Heroes (thanks The J Man).
+
+## Changelog v4.2.12:
+
+
+### Fixes
+
+* Corrected specialist perk bonus calculations and their tooltips (thanks NSilver).
+* Restricted Bombardier's bonuses to firearms.
+* Restricted Reaper's bonuses to scythes and restored its AP discount for Sickle Slash (thanks NSilver).
+* Prevented armor effects from producing negative armor damage (thanks FH).
+* Corrected the extra ammunition shown in spear tooltips and fixed the Impatient tooltip (thanks NSilver).
+
+## Changelog v4.2.11:
+
+### Fixes
+
+* Assigned a weapon type to the Legends Military Warscythe.
+* Corrected Miner and Poacher damage calculations and the multipliers for Shepherd and Spearfisher.
+* Made Reaper recognize all scythes (thanks JIIJI).
+
+## Changelog v4.2.10:
+
+
+### Fixes
+
+* Corrected the crafting recipes for Vatt'ghern swords.
+
+## Changelog v4.2.9:
+
+
+### Fixes
+
+* Restored the use of weapons that stopped working when paired with a sling in a dual wield setup (thanks fondofwisdom).
+
+## Changelog v4.2.8:
+
+### Fixes
+
+* Corrected AI target selection when attacking uphill (thanks Javes).
+* Aligned Resolve tooltips with the base game (thanks Jackal).
+
+## Changelog v4.2.7:
+
+
+### Fixes
+
+* Kept a PoV event eligible after upgrading the Spider mutation.
+* Restored the ability to craft Vatt'ghern poison flasks after upgrading the Spider mutation (thanks wacster).
+
+## Changelog v4.2.6:
+
+
+### Fixes
+
+* Stopped the Rock Unhold racial ability from granting unlimited armor in combination with the Ifrit mutation.
+* Corrected the results returned by Headbutt and Kick.
+
+## Changelog v4.2.5:
+
+
+### Fixes
+
+* Restored the hostile southern city at the start of the Mutants origin and corrected the Forsaken background tooltip (thanks FH).
+* Fixed a missing or invalid mortar brush reference (thanks Pilda).
+
+## Changelog v4.2.4:
+
+
+### Fixes
+
+* Corrected the AP and Fatigue costs of thrust attacks (thanks Pilda).
+
+## Changelog v4.2.3:
+
+
+### Fixes
+
+* Corrected the battle standard and shield images used with PoV banners.
+* Fixed Bront when aimed at a tile instead of an actor.
+* Added a tentative fix for crashes to desktop when a fleeing character dies.
+* Addressed a possible crash when entering a Fantasy Bros town.
+
+## Changelog v4.2.2:
+
+
+### Fixes
+
+* Corrected a typo that blocked Mutants from using mutagens (thanks FH).
+
+## Changelog v4.2.1:
+
+
+### Fixes
+
+* Restored the effect of Legends' Summon Storm on its second cast.
+* Applied the intended AP and Fatigue discounts to Legends' Root.
+
+## Changelog v4.2.0:
+
+
+### Compatibility
+
+* Updated PoV for Battle Brothers 1.5.2.x and Legends 19.4.x.
+
+## Changelog v4.1.4:
+
+### Fixes
+
+* Attempted to correct Weak Thrust and Strong Thrust when dual wielding spears (thanks Frozen).
+
+## Changelog v4.1.3:
+
+
+### Fixes
+
+* Corrected the Chain and Mail and Swan Pauldron armor upgrade tooltips (thanks Evilhobolord).
+* Corrected the Gathering modifier from the Herborist perk (thanks Darkhellthepro).
+* Declared an incompatibility with `craftable_anatomist_potions_legends` (thanks Kek).
+
+## Changelog v4.1.2:
+
+
+### Fixes
+
+* Prevented certain Vatt'ghern events from firing when the company has no Vatt'ghern (thanks Evilhobolord).
+* Fixed an ammunition check on a hammer active skill (thanks Evilhobolord).
+
+## Changelog v4.1.1:
+
+
+### Fixes
+
+* Fixed a crash caused by unavailable custom sprites (thanks yakucca).
+* Restored the +4 damage bonus from Steady Hands (thanks Frozen).
+* Corrected initialization of the Vatt'ghern contract category (thanks Marader66).
 
 ## Changelog v4.1.0 "Special" Edition:
 *Just some fixes, did not have time for much else. Once more, im departing for my duty and this time ill be likely away for much longer, enjoy everyone!*
@@ -853,7 +1095,7 @@
 * A new retinue/follower was added, **Mutagen Research Tools**
    * It increases corpse and mutagen drop rates by 20%, and makes enemy mutants take 10% more damage. 
    * It also increases the appearance rate of enemy mutants by 15%
-   * To unlock, it requires: having obtained at least on mutagen, have in your party one of the following: Alchemist, Taxidermist, Anatomist, Inventor, Druid, Vattghern (background, not trait), and also 4750 gold to buy it.
+   * At release, it cost 4,750 crowns and required a mutagen discovery and an eligible background. See v5.0.0 for the updated purchase rules.
 * **Sling Ammunition**
    * Sling ammunition can be used with slings, consuming ammo upon use. But, if this ammo runs out, people can still use slings with normal stones!
    * There are 4 new sling ammunition options, 3 can be found in fletchers, and 1 is craftable, here are their names and what they do:

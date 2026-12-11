@@ -11,7 +11,7 @@
 	"Sentinel\'s End",
 	"Deadwatch",
 	"Grimwall",
-	"Templar\'s Basedment",
+	"Templar\'s Basement",
 	"Broken Promise Fort",
 	"Humanity\'s End",
 	"Mutant\'s Respite",

@@ -4,8 +4,8 @@ this.pov_corpse_mummy_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 	{
 		this.pov_corpse_item.create();
 		this.m.ID = "supplies.pov_corpse_mummy";
-		this.m.Name = "Enbalmed Corpse";
-		this.m.Description = "The head of this embalmed appears to be partially intact.  The rest of the body crumbled to dust.\n\nWhile there is no danger of this corpse decomposing, the residual energies left by the curse that animated it will soon dissipate.  Someone knowledgable in arcane arts (potion brewing) might be able to figure out how this curse worked.";
+		this.m.Name = "Embalmed Corpse";
+		this.m.Description = "The head of this embalmed appears to be partially intact.  The rest of the body crumbled to dust.\n\nWhile there is no danger of this corpse decomposing, the residual energies left by the curse that animated it will soon dissipate.  Someone knowledgeable in arcane arts (potion brewing) might be able to figure out how this curse worked.";
 		this.m.Icon = "consumables/pov_corpse_mummy.png";
 		this.m.GoodForDays = 20;
 	}
@@ -35,7 +35,7 @@ this.pov_corpse_mummy_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The enbalmed skeletons wrapped in dessicated flesh and ancient cloth in some kind of a bizzare ceremonial process.  There is no fluid left in the body, so it is likely animated by the same curse as the skeleton legions, though in this case, this bizzare magic seems to be more potent in them, retaining more of their past combat skill.\n\n Interestingly, they seem to be far more deadly and efficient against those who slay lots of their kind, making their curse deadly for everyone involved \n\nAs it fell to the ground, most of the body disintigrated into dust."
+			text = "The embalmed skeletons wrapped in desiccated flesh and ancient cloth in some kind of a bizarre ceremonial process.  There is no fluid left in the body, so it is likely animated by the same curse as the skeleton legions, though in this case, this bizarre magic seems to be more potent in them, retaining more of their past combat skill.\n\n Interestingly, they seem to be far more deadly and efficient against those who slay lots of their kind, making their curse deadly for everyone involved \n\nAs it fell to the ground, most of the body disintegrated into dust."
 		});
 		result.push({
 			id = 67,

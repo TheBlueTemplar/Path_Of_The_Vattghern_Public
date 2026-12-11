@@ -35,7 +35,7 @@ this.pov_corpse_goblin1_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "Goblins are small humanoids that are very agressive and have a primitive, tribal culture.  In comparisson to a human, they are very agile and have superior eyesight.  They excel at ranged combat and prefer ambush tactics.\n\nLegends say that, long ago,the goblins were a highly advanced and peaceful race."
+			text = "Goblins are small humanoids that are very aggressive and have a primitive, tribal culture.  In comparison to a human, they are very agile and have superior eyesight.  They excel at ranged combat and prefer ambush tactics.\n\nLegends say that, long ago,the goblins were a highly advanced and peaceful race."
 		});
 		result.push({
 			id = 67,

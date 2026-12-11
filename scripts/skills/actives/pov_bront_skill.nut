@@ -81,7 +81,18 @@ this.pov_bront_skill <- this.inherit("scripts/skills/skill", {
 			icon = "ui/icons/vision.png",
 			text = "Can chain-hit up to " + (this.m.LightningBounceNum + 1) + " targets. (2 + 1 for every 15 Intensity)."
 		});
+		ret.push({
+			id = 8,
+			type = "text",
+			icon = "ui/icons/pov_intensity.png",
+			text = "Each Geist or Banshee struck has a [color=" + this.Const.UI.Color.PositiveValue + "]" + this.getSpiritKillChance(actor) + "%[/color] chance to be destroyed (15% + 1 percentage point per point of Sign Intensity)."
+		});
 		return ret;
+	}
+
+	function getSpiritKillChance( _user )
+	{
+		return this.Math.max(0, this.Math.min(100, 15 + this.Math.round(100 * _user.getCurrentProperties().SignIntensity)));
 	}
 
 	function onUpdate( _properties )
@@ -245,6 +256,16 @@ this.pov_bront_skill <- this.inherit("scripts/skills/skill", {
 
 			if (_tag.Target == null || !_tag.Target.isAlive())
 				return;
+
+			if (::MSU.isKindOf(_tag.Target, "ghost") || ::MSU.isKindOf(_tag.Target, "legend_banshee"))
+			{
+				// Skip regular damage so the target can only die if the roll succeeds.
+				if (::Math.rand(1, 100) <= _tag.Skill.getSpiritKillChance(_tag.User))
+				{
+					_tag.Target.kill(_tag.User, _tag.Skill);
+				}
+				return;
+			}
 
 			_tag.Skill.attackEntity(_tag.User, _tag.Target);
 		}.bindenv(this), _data);

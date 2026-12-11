@@ -11,7 +11,7 @@ this.pov_named_bone_platings_upgrade <- ::inherit("scripts/items/armor_upgrades/
 		this.m.SuffixList = [""];
 		//this.m.DefaultName = "Bone Plating";
 		this.m.Type = this.Const.Items.ArmorUpgrades.Attachment;
-		this.m.Description = "Crafted from strong but surprisingly light bones, these ornate platings make for an ablative armor to be worn ontop of regular armor.";
+		this.m.Description = "Crafted from strong but surprisingly light bones, these ornate platings make for an ablative armor to be worn on top of regular armor.";
 		this.m.ArmorDescription = "A layer of ornate bone plates is attached to this armor.";
 		this.m.Icon = "armor_upgrades/pov_named_upgrade_bone.png";
 		this.m.IconLarge = this.m.Icon;

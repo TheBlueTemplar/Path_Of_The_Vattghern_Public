@@ -1,9 +1,0 @@
-<brush name="gfx/pov_helmets.png" version="17">
-  <!-- Vanity Layer -->
-  <sprite id="xmas_hat_01" offsetY="35" ic="FF1A292E" width="104" height="142" img="vanity\xmas_hat_01.png" left="-29" right="31" top="-32" bottom="50" />
-  <sprite id="xmas_hat_01_damaged" offsetY="35" ic="FF1A282D" width="104" height="142" img="vanity\xmas_hat_01_damaged.png" left="-29" right="31" top="-32" bottom="50" />
-  <sprite id="xmas_hat_01_dead" offsetX="6" offsetY="10" f="64F0" f1="-15" f2="-15" ic="FF162327" width="131" height="125" img="vanity\xmas_hat_01_dead.png" left="-49" right="25" top="-63" bottom="5" />
-  <sprite id="xmas_hat_02" offsetY="35" ic="FF1A292E" width="104" height="142" img="vanity\xmas_hat_02.png" left="-29" right="31" top="-32" bottom="50" />
-  <sprite id="xmas_hat_02_damaged" offsetY="35" ic="FF1A282D" width="104" height="142" img="vanity\xmas_hat_02_damaged.png" left="-29" right="31" top="-32" bottom="50" />
-  <sprite id="xmas_hat_02_dead" offsetX="6" offsetY="10" f="64F0" f1="-15" f2="-15" ic="FF162327" width="131" height="125" img="vanity\xmas_hat_02_dead.png" left="-49" right="25" top="-63" bottom="5" />
-</brush>

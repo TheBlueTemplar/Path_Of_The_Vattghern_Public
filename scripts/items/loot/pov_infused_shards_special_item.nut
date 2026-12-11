@@ -5,7 +5,7 @@ this.pov_infused_shards_special_item <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.pov_infused_shards_special_item";
 		this.m.Name = "[color="+ ::Const.UI.Color.povSpecialItem + "]Infused Shards[/color]";
-		this.m.Description = "Shards splintered from the blade of a Swertgeist, each fragment still hrumming with the unique essence of its former master. They whisper faintly when held too long, as if longing to be made whole again.\n\n Though fragile in form, their cursed energy makes them a prized trophy for those daring enough to pry them from a wraith\'s fading weapon. Additionally, some creative individuals could find use for them... \n\n WIP ITEM, CANNOT CRAFT ANYTHING FROM IT NOW - SELL IT INSTEAD";
+		this.m.Description = "Shards splintered from the blade of a Swertgeist, each fragment still humming with the unique essence of its former master. They whisper faintly when held too long, as if longing to be made whole again.\n\n Though fragile in form, their cursed energy makes them a prized trophy for those daring enough to pry them from a wraith\'s fading weapon. Additionally, some creative individuals could find use for them... \n\n WIP ITEM, CANNOT CRAFT ANYTHING FROM IT NOW - SELL IT INSTEAD";
 		this.m.Icon = "loot/pov_inventory_special_infused_shards.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Misc | this.Const.Items.ItemType.Loot | this.Const.Items.ItemType.Crafting;

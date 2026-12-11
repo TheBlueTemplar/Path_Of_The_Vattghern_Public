@@ -52,7 +52,7 @@ this.pov_company_leader <- this.inherit("scripts/entity/tactical/human", {
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendLastStand);
 		::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 		::Legends.Actives.grant(this, ::Legends.Active.RallyTheTroops);
-		::Legends.Perks.grant(this, ::Legends.Perk.LegendComposure);
+		::Legends.Perks.grant(this, ::Legends.Perk.LegendMindOverBody);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendFeint);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendBackToBasics);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendImmovableObject);
@@ -246,8 +246,8 @@ this.pov_company_leader <- this.inherit("scripts/entity/tactical/human", {
 
 		local r = this.Math.rand(0, equipmentSets.len() - 1);
 		local selectedSet = equipmentSets[r];
-		this.m.Items.equip(this.Const.World.Common.pickArmor([[ 1, selectedSet.armor ]]));
-		this.m.Items.equip(this.Const.World.Common.pickHelmet([[ 1, selectedSet.helmet ]]));
+		this.m.Items.equip(::Legends.Items.pickArmor([[ 1, selectedSet.armor ]]));
+		this.m.Items.equip(::Legends.Items.pickHelmet([[ 1, selectedSet.helmet ]]));
 	}
 
 	function makeMiniboss()
@@ -259,13 +259,13 @@ this.pov_company_leader <- this.inherit("scripts/entity/tactical/human", {
 
 		this.getSprite("miniboss").setBrush("bust_miniboss");	
 
-		this.m.Items.equip(this.Const.World.Common.pickArmor([
+		this.m.Items.equip(::Legends.Items.pickArmor([
 			[3, ::Legends.Armor.Named.brown_coat_of_plates_armor],
 			[3, ::Legends.Armor.Named.golden_scale_armor],
 			[3, ::Legends.Armor.Named.green_coat_of_plates_armor],
 			[3, ::Legends.Armor.Named.heraldic_mail_armor],
 		]));
-		this.m.Items.equip(this.Const.World.Common.pickHelmet([
+		this.m.Items.equip(::Legends.Items.pickHelmet([
 			[3, ::Legends.Helmet.Named.legend_frogmouth_helm_crested_painted],
 			[3, ::Legends.Helmet.Named.bascinet_named],
 			[3, ::Legends.Helmet.Named.deep_cervelliere_named],

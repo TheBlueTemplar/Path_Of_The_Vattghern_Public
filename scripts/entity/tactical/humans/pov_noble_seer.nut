@@ -36,18 +36,18 @@ this.pov_noble_seer <- this.inherit("scripts/entity/tactical/human", {
 
 		// Actives
 		::Legends.Actives.grant(this, ::Legends.Active.LegendMagicMissile);
-		::Legends.Actives.grant(this, ::Legends.Active.LegendMagicDaze);
-		::Legends.Actives.grant(this, ::Legends.Active.LegendStun);
+		::Legends.Actives.grant(this, ::Legends.Active.LegendStupefy);
+		::Legends.Actives.grant(this, ::Legends.Active.LegendParalyze);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendChainLightning);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendRevolt);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendEntice);
 		// Base skills/traits/perks.
 		::Legends.Perks.grant(this, ::Legends.Perk.Recover);
 		::Legends.Perks.grant(this, ::Legends.Perk.Nimble);
-		::Legends.Perks.grant(this, ::Legends.Perk.LegendSpecStaffStun);
-		::Legends.Perks.grant(this, ::Legends.Perk.LegendSpecialistSelfdefense);
+		::Legends.Perks.grant(this, ::Legends.Perk.LegendStaffSpins);
+		::Legends.Perks.grant(this, ::Legends.Perk.LegendDeflection);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendMagicMissileFocus);
-		::Legends.Perks.grant(this, ::Legends.Perk.LegendMagicMissileMastery);
+		::Legends.Perks.grant(this, ::Legends.Perk.LegendMasteryMagicMissile);
 		::Legends.Perks.grant(this, ::Legends.Perk.Overwhelm);
 
 		// Scaling stats and skills
@@ -217,8 +217,8 @@ this.pov_noble_seer <- this.inherit("scripts/entity/tactical/human", {
 
 		local r = this.Math.rand(0, equipmentSets.len() - 1);
 		local selectedSet = equipmentSets[r];
-		this.m.Items.equip(this.Const.World.Common.pickArmor([[ 1, selectedSet.armor ]]));
-		this.m.Items.equip(this.Const.World.Common.pickHelmet([[ 1, selectedSet.helmet ]]));
+		this.m.Items.equip(::Legends.Items.pickArmor([[ 1, selectedSet.armor ]]));
+		this.m.Items.equip(::Legends.Items.pickHelmet([[ 1, selectedSet.helmet ]]));
 	}
 
 	function makeMiniboss()

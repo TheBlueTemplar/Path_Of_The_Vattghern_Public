@@ -1,5 +1,7 @@
 ::TLW.HooksMod.hook("scripts/skills/actives/throw_javelin", function ( q ) {
 
+	q.m.IsBackupSpear <- false;
+
 	q.onUpdate = @(__original) function(_properties)
 	{
 		__original(_properties);

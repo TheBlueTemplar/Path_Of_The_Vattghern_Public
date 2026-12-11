@@ -4,9 +4,8 @@ this.pov_autopsy_ghost2_blueprint <- this.inherit("scripts/crafting/blueprint", 
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_autopsy_ghost2";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/autopsy/pov_autopsy_ghost2_item");
-		this.m.Cost = 120;
+		this.m.Cost = 90;
 		local ingredients = [
 			{
 				Script = "scripts/items/misc/corpse/pov_corpse_ghost2_item",
@@ -14,14 +13,9 @@ this.pov_autopsy_ghost2_blueprint <- this.inherit("scripts/crafting/blueprint", 
 			},
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/perks/perk_legend_potion_brewer"
-				]
-			}
-		];
-		this.initSkills(skills);
+		this.initSkills([
+			::Legends.Professions.new(::Legends.Profession.LegendAlchemy)
+		]);
 	}
 
 	function onCraft( _stash )
@@ -31,13 +25,13 @@ this.pov_autopsy_ghost2_blueprint <- this.inherit("scripts/crafting/blueprint", 
 			{
 				item = this.new("scripts/items/misc/anatomist/pov_ghost_mutagen_item");
 				_stash.add(item);
-				if (this.World.Assets.isCamping()){this.World.Camp.getBuildingByID(this.Const.World.CampBuildings.Crafting).addCraftedItem(item);}
+				if (this.World.Assets.isCamping()){this.World.Camp.getBuildingByID(::Legends.Camp.CampBuildings.Crafting).addCraftedItem(item);}
 			}
 		if (this.Math.rand(1, 100) <= 40)
 			{
 				item = this.new("scripts/items/misc/legend_banshee_essence_item");
 				_stash.add(item);
-				if (this.World.Assets.isCamping()){this.World.Camp.getBuildingByID(this.Const.World.CampBuildings.Crafting).addCraftedItem(item);}
+				if (this.World.Assets.isCamping()){this.World.Camp.getBuildingByID(::Legends.Camp.CampBuildings.Crafting).addCraftedItem(item);}
 			}
 	}
 

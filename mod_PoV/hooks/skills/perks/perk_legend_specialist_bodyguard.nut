@@ -1,5 +1,6 @@
 ::TLW.HooksMod.hook("scripts/skills/perks/perk_legend_specialist_bodyguard", function ( q ) {
 
+	q.m.SpecialistWeaponIds.push("weapon.pov_vattghern_longsword");
 	q.m.BonusMelee = 12;
 	q.m.BonusDamage = 10;
 

@@ -206,7 +206,7 @@
 	::TLW.Corpse.SkeletonBoss <- 
 	{
 		Flag = "pov_corpse_skeleton_boss",
-		Script = "scripts/items/misc/corpse/pov_skeleton_boss",
+		Script = "scripts/items/misc/corpse/pov_corpse_skeleton3_item",
 		BaseDropChance = 100.0
 	};
 

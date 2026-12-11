@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/items/weapons/legend_dilapitated_sling", function (q) {
+::TLW.HooksMod.hook("scripts/items/weapons/legend_dilapidated_sling", function (q) {
 	
 	q.create = @(__original) function ()
 	{

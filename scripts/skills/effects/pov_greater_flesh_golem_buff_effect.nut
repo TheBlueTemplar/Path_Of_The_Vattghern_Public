@@ -37,25 +37,19 @@ this.pov_greater_flesh_golem_buff_effect <- this.inherit("scripts/skills/skill",
 				id = 11,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] hitpoint bonus."
-			},
-			{
-				id = 11,
-				type = "text",
-				icon = "ui/icons/melee_skill.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+5[/color] melee attack."
+				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+2[/color] melee attack."
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] damage resistance."
+				text = "Takes [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color] less regular damage from non-fire hits."
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/pov_fire.png",
-				text = "Takes [color=" + this.Const.UI.Color.NegativeValue + "]+80%[/color] more fire damage."
+				text = "Takes [color=" + this.Const.UI.Color.NegativeValue + "]30%[/color] more fire damage."
 			}
 
 		];
@@ -70,24 +64,19 @@ this.pov_greater_flesh_golem_buff_effect <- this.inherit("scripts/skills/skill",
 	function onUpdate( _properties )
 	{
 		// Buffs
-		_properties.HitpointsMult *= 1.10;
-		_properties.MeleeSkill += 4;
+		_properties.MeleeSkill += 2;
 		_properties.Threat += 6;
 		// Debuffs
 		_properties.MeleeDefense -= 6;
 		_properties.RangedDefense -= 12;
 		_properties.Initiative -= 15;
-		// Takes more fire dmg
 	}
 
 	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )
 	{
-		_properties.DamageReceivedRegularMult *= 0.90;
-
-		// Fire Damage Taken Debuff
-		if (_hitInfo.DamageType == this.Const.Damage.DamageType.Burning)
+		if (_hitInfo.DamageType != this.Const.Damage.DamageType.Burning)
 		{
-			_properties.DamageReceivedRegularMult *= 1.30;
+			_properties.DamageReceivedRegularMult *= 0.90;
 		}
 	}
 

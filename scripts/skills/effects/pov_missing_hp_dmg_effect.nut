@@ -16,7 +16,7 @@ this.pov_missing_hp_dmg_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "The Vatt\'ghern\'s unhold mutation affects their damage potential. While at max Hp, they have a [color=" + this.Const.UI.Color.PositiveValue + "]damage bonus %[/color] equal to 8% of their max hp (caps at 20% Bonus). Damage bonus scales down until current Hp is 75% of max.\n\n While under 75% of max HP, the vattghern deals [color=" + this.Const.UI.Color.NegativeValue + "]less[/color] damage, scaling linearly with missing HP. (-15% Damage, for each 25% missing HP below the 75% mark). \n\n This affects only weapons that require muscle work to effectively use, similarly to the mascularity perk (so crossbows are unaffected for example)";
+		return "The Vatt\'ghern\'s unhold mutation affects their damage potential. While at max Hp, they have a [color=" + this.Const.UI.Color.PositiveValue + "]damage bonus %[/color] equal to 8% of their max hp (caps at 20% Bonus). Damage bonus scales down until current Hp is 75% of max.\n\n While under 75% of max HP, the vattghern deals [color=" + this.Const.UI.Color.NegativeValue + "]less[/color] damage, scaling linearly with missing HP. (-15% Damage, for each 25% missing HP below the 75% mark). \n\n This affects only weapons that require muscle work to effectively use, similarly to the muscularity perk (so crossbows are unaffected for example)";
 	}
 
 	function getTooltip()

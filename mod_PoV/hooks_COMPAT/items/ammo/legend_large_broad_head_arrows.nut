@@ -8,7 +8,8 @@
 
 	q.onAnySkillUsed = @(__original) function (_skill, _targetEntity, _properties)
 	{
-		//__original(_skill, _targetEntity, _properties);
+		if (_skill == null || !_skill.isRanged()) return;
+
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(this.Const.Items.ItemType.Weapon) && item.isWeaponType(this.Const.Items.WeaponType.Bow))
 		{

@@ -13,7 +13,7 @@ this.pov_named_feuerbuchse <- this.inherit("scripts/items/weapons/named/named_we
 		this.m.NameList = this.Const.Strings.PovGunNames;
 		//this.m.PrefixList = this.Const.Strings.SouthernPrefix;
 		//this.m.SuffixList = this.Const.Strings.SouthernSuffix;
-		this.m.Description = "A usually rough weapon, refined and decorated, built to perfection by a very capable craftsman. It can rain fiery sharpnel upon the enemy, and while heavier than its southern counterpart, its design is meant to maximise overall disruption rather than direct lethality. Can not be used while engaged in melee.";
+		this.m.Description = "A usually rough weapon, refined and decorated, built to perfection by a very capable craftsman. It can rain fiery shrapnel upon the enemy, and while heavier than its southern counterpart, its design is meant to maximise overall disruption rather than direct lethality. Can not be used while engaged in melee.";
 		this.m.Categories = "Firearm, Two-Handed";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;

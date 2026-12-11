@@ -16,7 +16,7 @@ this.pov_lindwurm_weak_mutagen_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Acidic blood[/color]: This character\'s blood is highly pressurized and burns upon prolonged exposure to air. Attackers who break skin will find themselves unpleasantly surprised by the resultant spray. This same acid slighlty reduces healing speed.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Acidic Reinforcement[/color]: By slightly infusing their weapons with their own acid, the Vatt\'ghern does extra damage to enemy armor. During combat, they can also strengthen this infusion. \n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Draconic Cockiness[/color]: The Vatt\'ghern is full of himself with an unnatural assurance and ego, disregarding his own defense, and demanding even more pay than usual.";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Acidic blood[/color]: This character\'s blood is highly pressurized and burns upon prolonged exposure to air. Attackers who break skin will find themselves unpleasantly surprised by the resultant spray. This same acid slightly reduces healing speed.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Acidic Reinforcement[/color]: By slightly infusing their weapons with their own acid, the Vatt\'ghern does extra damage to enemy armor. During combat, they can also strengthen this infusion. \n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Draconic Cockiness[/color]: The Vatt\'ghern is full of himself with an unnatural assurance and ego, disregarding his own defense, and demanding even more pay than usual.";
 	}
 
 	function getTooltip()

@@ -4,7 +4,7 @@ this.pov_rain_special <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "special.pov_rain";
 		this.m.Name = "Harsh Weather";
-		this.m.Description = "The current weather conditions obscure vision and make most actions more cubersome, but can protect against fire";
+		this.m.Description = "The current weather conditions obscure vision and make most actions more cumbersome, but can protect against fire";
 		this.m.Icon = "skills/pov_rain_effect.png";
 		this.m.IconMini = "status_effect_35_mini";
 		this.m.Type = this.Const.SkillType.StatusEffect | this.Const.SkillType.Special;

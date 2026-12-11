@@ -12,42 +12,32 @@
 		this.getSkills().add(this.new("scripts/skills/special/pov_rain_special"));
 	}
 	
-    q.getBarterModifier = @() function()
-    {
-        local bg = this.getBackground();
-        if (bg == null)
-        {
-            return 0;
-        }
+	q.getHaggleModifier = @(__original) function()
+	{
+		local mod = __original();
+		local skills = [
+			"effects.pov_hexe_mutagen",
+			"effects.pov_hexe_mutagen_upgraded",
+			"trait.pov_seductive"
+		];
 
-        local mod = this.getBackground().getModifiers().Barter;
-        local skills = [
-            "perk.legend_barter_trustworthy",
-            "perk.legend_barter_convincing",
-            "perk.legends.legend_off_book_deal",
-            "trait.legend_seductive",
-            "effects.pov_hexe_mutagen",
-            "effects.pov_hexe_mutagen_upgraded",
-            "trait.pov_seductive"
-        ];
+		foreach( s in skills )
+		{
+			local skill = this.getSkills().getSkillByID(s);
 
-        foreach( s in skills )
-        {
-            local skill = this.getSkills().getSkillByID(s);
+			if (skill != null)
+			{
+				mod += skill.getModifier();
+			}
+		}
 
-            if (skill != null)
-            {
-                mod += skill.getModifier();
-            }
-        }
-
-        // barter 10% weaker on legendary, 5% weaker on expert
-        // Econ Diff Modifier
+		// barter 10% weaker on legendary, 5% weaker on expert
+		// Econ Diff Modifier
 		local difficultyModifier = [1.00, 1.00, 0.95, 0.90][::World.Assets.getEconomicDifficulty()];
 		mod *= difficultyModifier;
 
-        return mod;
-    }
+		return mod;
+	}
 
 	q.getTryoutCost = @(__original) function()
 	{

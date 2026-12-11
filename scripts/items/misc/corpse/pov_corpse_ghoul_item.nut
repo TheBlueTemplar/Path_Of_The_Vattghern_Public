@@ -35,7 +35,7 @@ this.pov_corpse_ghoul_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The nachzehrer congragate near graveyards or battlefields and feast on the corpses.  They are a creature with an amazingly fast metabolism, able to regenerate wounds almost instantly if able to ingest enough biomass.\n\nThey possess a large, highly developed, brain compared to a human.  If they were not driven to insanity by an insatiable appetite, even consuming their own kind if given the chance, they might easily surpass humans in intelligence."
+			text = "The nachzehrer congregate near graveyards or battlefields and feast on the corpses.  They are a creature with an amazingly fast metabolism, able to regenerate wounds almost instantly if able to ingest enough biomass.\n\nThey possess a large, highly developed, brain compared to a human.  If they were not driven to insanity by an insatiable appetite, even consuming their own kind if given the chance, they might easily surpass humans in intelligence."
 		});
 
 		result.push({

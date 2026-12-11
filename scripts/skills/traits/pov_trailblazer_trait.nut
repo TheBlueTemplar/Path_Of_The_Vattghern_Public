@@ -52,28 +52,15 @@ this.pov_trailblazer_trait <- this.inherit("scripts/skills/traits/character_trai
 		];
 	}
 
-	function onAdded()
-	{
-		// Actual edit of value in character_background.nut hook
-		// Yes, its super hacky, ik
-		if(::World.State.getPlayer() != null)
-		{
-			// +2%
-			local actor = this.getContainer().getActor();
-			if(actor.getFaction() == this.Const.Faction.Player)
-			{
-				actor.getBackground().m.Modifiers.Terrain[4] += 0.0200;
-				actor.getBackground().m.Modifiers.Terrain[5] += 0.0200;
-				actor.getBackground().m.Modifiers.Terrain[6] += 0.0200;
-				actor.getBackground().m.Modifiers.Terrain[7] += 0.0200;
-				actor.getBackground().m.Modifiers.Terrain[8] += 0.0200;
-				actor.getBackground().m.Modifiers.Terrain[9] += 0.0200;
-			}
-		}
-	}
-
 	function onUpdate( _properties )
 	{
+		_properties.Modifiers.Terrain.Hills += 0.0200;
+		_properties.Modifiers.Terrain.Forest += 0.0200;
+		_properties.Modifiers.Terrain.SnowyForest += 0.0200;
+		_properties.Modifiers.Terrain.LeaveForest += 0.0200;
+		_properties.Modifiers.Terrain.AutumnForest += 0.0200;
+		_properties.Modifiers.Terrain.Mountains += 0.0200;
+
 		if (!this.getContainer().getActor().isPlacedOnMap())
 		{
 			// If not in battle, then this should be a trait and not a status effect

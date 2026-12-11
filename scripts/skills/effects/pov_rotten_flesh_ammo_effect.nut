@@ -21,7 +21,7 @@ this.pov_rotten_flesh_ammo_effect <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Does the thing, dont ask how"
+				text = "Does the thing. Don't ask how."
 			}
 		]);
 		return ret;
@@ -42,8 +42,8 @@ this.pov_rotten_flesh_ammo_effect <- this.inherit("scripts/skills/skill", {
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(this.Const.Items.ItemType.Weapon) && item.isWeaponType(this.Const.Items.WeaponType.Firearm))
 		{
-			_properties.DamageArmorMult *= 0.75;
-			_properties.RangedDamageMult *= 0.88;
+			_properties.DamageArmorMult *= 0.85;
+			_properties.RangedDamageMult *= 0.90;
 		}
 	}
 
@@ -69,7 +69,7 @@ this.pov_rotten_flesh_ammo_effect <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate(_properties)
 	{
-		_properties.Bravery -= 8;
+		_properties.Bravery -= 5;
 	}
 
 });

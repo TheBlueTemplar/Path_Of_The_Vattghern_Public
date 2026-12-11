@@ -1,19 +1,7 @@
-::TLW.HooksMod.hook("scripts/entity/tactical/humans/legend_peasant_armed_infected", function ( q ) {
-
-	q.onInit = @(__original) function()
-	{
-		__original()
-
-		// Enemy Mutation System
-		// Second arg (int) reference in Enemy_Mutations.nut, lines 22+
-		// Third arg (array) reference in Enemy_Mutation_Arrays.nut, in afterhooks (rest in prev file, bottom)
-		::TLW.MutateEntity.mutate_entity(this.actor,::TLW.EnemyMutChance.VHigh,::TLW.EnemyMut.Swarm,false);
-
-
-		// Chaos Mutation
-		::TLW.Chaos.add_mutation_all(this.actor, false)
-
-
+::TLW.HooksMod.hook("scripts/entity/tactical/humans/legend_peasant_armed_infected", function (q) {
+	q.onInit = @(__original) function () {
+		__original();
+		::TLW.MutateEntity.mutate_entity(this.actor, ::TLW.EnemyMutChance.Low, ::TLW.EnemyMut.Swarm, false);
+		::TLW.Chaos.add_mutation_all(this.actor, false);
 	}
-
 });

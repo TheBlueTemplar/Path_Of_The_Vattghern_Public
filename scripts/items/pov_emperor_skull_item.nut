@@ -71,10 +71,6 @@ function playInventorySound( _eventType )
 	function onEquip()
 	{
 		this.accessory.onEquip();
-		local skill = this.new("scripts/skills/effects/pov_emperor_effect");
-		skill.setItem(this);
-		this.addSkill(skill);
-
 	}
 
 	function onUpdateProperties( _properties )

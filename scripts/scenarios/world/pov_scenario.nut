@@ -49,7 +49,7 @@ this.pov_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", {
 		bros[0].setStartValuesEx([
 			"pov_vattghern_background"
 		]);
-		bros[0].getBackground().m.RawDescription = "%name% is an old Vatt'ghern hailing from faraway lands. Despite their apparent age, their unquenchd ambitious glare instills a grave sense of supernatural danger";
+		bros[0].getBackground().m.RawDescription = "%name% is an old Vatt'ghern hailing from faraway lands. Despite their apparent age, their unquenched ambitious glare instills a grave sense of supernatural danger";
 		//bros[0].setName("Vesemir");
 		bros[0].setTitle("The Vatt'ghern");
 		bros[0].setPlaceInFormation(4);
@@ -57,8 +57,8 @@ this.pov_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", {
 		//bros[0].getFlags().increment("pov_ActiveMutations");
 		bros[0].getSkills().add(this.new("scripts/skills/traits/pov_old_vattghern_trait"));
 		bros[0].getSkills().add(this.new("scripts/skills/traits/player_character_trait"));
-		this.addScenarioPerk(bros[0].getBackground(), this.Const.Perks.PerkDefs.LegendPotionBrewer);
-		this.addScenarioPerk(bros[0].getBackground(), this.Const.Perks.PerkDefs.LegendFieldTriage);
+		::Legends.Professions.grant(bros[0], ::Legends.Profession.LegendAlchemy);
+		::Legends.Professions.grant(bros[0], ::Legends.Profession.LegendFieldSurgery);
 		bros[0].m.PerkPoints = 4;
 		bros[0].m.LevelUps = 4;
 		bros[0].m.Level = 5;
@@ -80,7 +80,7 @@ this.pov_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", {
 		bros[1].getBaseProperties().RangedDefense += 4;
 		bros[1].getBaseProperties().MeleeDefense += 4;
 		bros[1].getSkills().add(this.new("scripts/skills/traits/hate_beasts_trait"));
-		bros[1].getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+		::Legends.Professions.Branches.addFavouredEnemy(bros[1]);
 		bros[1].addLightInjury();
 		bros[1].addInjury(this.Const.Injury.Brawl);
 		bros[1].m.PerkPoints = 2;
@@ -129,6 +129,7 @@ this.pov_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", {
 
 		// Reputation and Legends flags
 		this.World.Assets.addBusinessReputation(this.m.StartingBusinessReputation);
+		this.World.Assets.m.BusinessReputation = this.m.StartingBusinessReputation;
 		this.World.Flags.set("HasLegendCampCrafting", true);
 		// Starting Supplies
 		this.World.Assets.getStash().add(this.new("scripts/items/supplies/ground_grains_item"));
@@ -220,17 +221,17 @@ this.pov_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.75);
 			bro.getBaseProperties().DailyWageMult *= 0.75;
 			bro.getSprite("socket").setBrush("bust_base_beasthunters");
-			bro.getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Found the right band to join!");
 		} else if (bro.getBackground().getID() == "background.legend_druid") {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.0);
 			bro.getBaseProperties().DailyWageMult *= 0.3;
-			bro.getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Feels at one with nature");
 		} else if (bro.getBackground().getID() == "background.legend_vala") {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.0);
 			bro.getBaseProperties().DailyWageMult *= 0.3;
-			bro.getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Feels at one with nature");
 		} else if (r == 0 || r == 1 || bro.getSkills().hasSkill("trait.hate_beasts")) {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.8);

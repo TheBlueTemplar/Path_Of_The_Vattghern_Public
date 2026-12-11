@@ -61,7 +61,7 @@ this.pov_seductive_trait <- this.inherit("scripts/skills/traits/character_trait"
 			return;
 		}
 
-		this.World.State.getPlayer().calculateBarterMult();
+		this.World.State.getPlayer().calculateHaggleMult();
 	}
 
 	function onRemoved()
@@ -71,7 +71,7 @@ this.pov_seductive_trait <- this.inherit("scripts/skills/traits/character_trait"
 			return;
 		}
 
-		this.World.State.getPlayer().calculateBarterMult();
+		this.World.State.getPlayer().calculateHaggleMult();
 	}	
 
 });

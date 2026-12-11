@@ -16,7 +16,7 @@ this.pov_enemy_mutation_unhold <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This eneny has some properties of an unhold! This restricts their damage output, if their hp is lower than maximum.";
+		return "This enemy has some properties of an unhold! This restricts their damage output, if their hp is lower than maximum.";
 	}
 
 	function getTooltip()

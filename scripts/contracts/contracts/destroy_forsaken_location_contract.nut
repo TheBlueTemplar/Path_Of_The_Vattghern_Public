@@ -17,7 +17,7 @@ this.destroy_forsaken_location_contract <- this.inherit("scripts/contracts/contr
 			"Patrols have been lost, and no vengeance has been dealt. Someone must deal with these forsaken.",
 			"Forsaken by life itself, they must be put to rest. It\'s but a mercy",
 			"A task worthy of a vatt\'ghern - a ruin filled with the forsaken!",
-			"Locals dissapearing, terror spreading - someone must put a stop to this",
+			"Locals are disappearing, and terror is spreading. Someone must put a stop to this.",
 			"The people here would sure pay lots to rid themselves of this forsaken plague.",
 			"The mutants have found a strong leader...it must be put down!",
 			"People terrified and lost - and the source is known...it must be purged!",
@@ -317,7 +317,7 @@ this.destroy_forsaken_location_contract <- this.inherit("scripts/contracts/contr
 
 				},
 				{
-					Text = "Apoligies, but no.",
+					Text = "Apologies, but no.",
 					function getResult()
 					{
 						return "Volunteer3";
@@ -360,7 +360,7 @@ this.destroy_forsaken_location_contract <- this.inherit("scripts/contracts/contr
 		this.m.Screens.push({
 			ID = "Volunteer2",
 			Title = "After the battle...",
-			Text = "[img]gfx/ui/events/pov_killed_mutant.png[/img]{The man joins your ranks without hesitation, slipping into the crowd of brothers who accept him readily enough for a band of paid killers. He says he\'s been soldiering most of his life and waits for your orders with a stiff nod. You find no reason to doubt him. | The survivor breaks into a wide grin as you wave him over. A few brothers glance at his warped flesh but say nothing. Someone asks what weapon he should be given. You shrug - you\'ll decide that yourself soon enough. | He accepts eagerly, falling into formation as if he\'d never left it. Whatever the forsaken did to him, it didn\'t break his spirit. Still, there\'s something burning behind his eyes, despie what he went through. | Upon your acceptance, the man mutters about having lost his weapon in the chaos. You clap him on the shoulder.%SPEECH_ON%Not to worry. We\'ll find something that fits your hands. And if not… you\'ve got to put these mutated hands to work.%SPEECH_OFF% He blinks, unsure whether you\'re joking. Truth be told, you are not so sure either.}",
+			Text = "[img]gfx/ui/events/pov_killed_mutant.png[/img]{The man joins your ranks without hesitation, slipping into the crowd of brothers who accept him readily enough for a band of paid killers. He says he\'s been soldiering most of his life and waits for your orders with a stiff nod. You find no reason to doubt him. | The survivor breaks into a wide grin as you wave him over. A few brothers glance at his warped flesh but say nothing. Someone asks what weapon he should be given. You shrug - you\'ll decide that yourself soon enough. | He accepts eagerly, falling into formation as if he\'d never left it. Whatever the forsaken did to him, it didn\'t break his spirit. Still, there\'s something burning behind his eyes, despite what he went through. | Upon your acceptance, the man mutters about having lost his weapon in the chaos. You clap him on the shoulder.%SPEECH_ON%Not to worry. We\'ll find something that fits your hands. And if not… you\'ve got to put these mutated hands to work.%SPEECH_OFF% He blinks, unsure whether you\'re joking. Truth be told, you are not so sure either.}",
 			Image = "",
 			Characters = [],
 			List = [],

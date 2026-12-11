@@ -1,5 +1,20 @@
 ::TLW.HooksMod.hook("scripts/skills/actives/legend_kick_skill", function ( q ) {
 
+	q.getTooltip = @(__original) function ()
+	{
+		local ret = __original();
+		if (::Legends.Perks.has(this, ::Legends.Perk.LegendPugilist))
+		{
+			ret.push({
+				id = 10,
+				type = "text",
+				icon = "ui/icons/armor_damage.png",
+				text = "Deals damage with [color=%positive%]80%[/color] effectiveness against armor"
+			});
+		}
+		return ret;
+	};
+
 	q.onAnySkillUsed = @(__original) function( _skill, _targetEntity, _properties )
 	{	
 		if (_skill == this)
@@ -19,27 +34,10 @@
 			if (::Legends.Perks.has(this, ::Legends.Perk.LegendPugilist))
 			{
 				local actor = this.getContainer().getActor();
-				local p = actor.getCurrentProperties();
-				local mult = p.DamageTotalMult;
 				local armor = actor.getArmor(this.Const.BodyPart.Body);
-				local modifier = armor * 0.1; // +10 dmg per 100 current armor
-				local damageMin = 5;
-				local damageMax = 10;
-
-				// Example: on 300 Armor: damage = 35 - 40 (26 - 30 on armor)
-				if (modifier >= 5)
-				{
-					damageMin += modifier;
-					damageMax += modifier;
-				}
-
-				// Hardcap on 600 Armor.
-				if (damageMin > 65) {damageMin = 65;}
-				if (damageMax > 70) {damageMax = 70;}
-
-				_properties.DamageRegularMin = this.Math.floor(damageMin);
-				_properties.DamageRegularMax = this.Math.floor(damageMax);
-				//_properties.HitChance[this.Const.BodyPart.Head] += 15.0;
+				local armorBonus = armor >= 50 ? this.Math.min(50, this.Math.floor(armor * 0.1)) : 0;
+				_properties.DamageRegularMin = 5 + armorBonus;
+				_properties.DamageRegularMax = 10 + armorBonus;
 				_properties.DamageArmorMult = 0.80;
 			}
 		}

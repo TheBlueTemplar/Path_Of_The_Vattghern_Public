@@ -1,3 +1,35 @@
+::TLW.Reading <- {
+	getLiteracyError = function (_actor)
+	{
+		local skills = _actor.getSkills();
+		local background = _actor.getBackground().getID();
+		if (skills.hasTrait(::Legends.Trait.Dumb) || skills.hasSkill("injury.brain_damage")
+			|| background == "background.wildman" || background == "background.legend_berserker"
+			|| background == "background.legend_commander_berserker")
+		{
+			return "It is impossible for this character to read, and hopeless to try teaching them!";
+		}
+
+		local flags = _actor.getFlags();
+		if (!flags.has("PovCanRead") || flags.has("PovCannotRead"))
+		{
+			return "Failed to use this item as the user [color=" + ::Const.UI.Color.NegativeValue + "]cannot read![/color]";
+		}
+		return null;
+	},
+
+	getBookLimit = function (_actor)
+	{
+		local skills = _actor.getSkills();
+		local limit = 1;
+		if (_actor.getFlags().has("PovReadLimitEducated")) ++limit;
+		if (skills.hasPerk(::Legends.Perk.Student)) ++limit;
+		if (skills.hasTrait(::Legends.Trait.Bright)) ++limit;
+		if (::Legends.Professions.has(_actor, ::Legends.Profession.LegendScholar)) limit += 92;
+		return limit;
+	}
+};
+
 ::TLW.HooksMod.hook("scripts/items/misc/legend_skill_book", function (q) {
 	
 	// This hook heavily overwrites and reworks the Legends Skill Books!
@@ -110,43 +142,17 @@
 
 	q.isAbleToUseScroll = @(__original) function (_actor)
 	{
-		local effect = ::Legends.Effects.get(_actor, ::Legends.Effect.LegendIrritable);
-		local injury = ::Legends.Effects.get(_actor, ::Legends.Effect.LegendHeadache);
-		local limit = 1; // default book read limit
-
-		if (_actor.getFlags().has("PovReadLimitEducated"))
-		{
-			limit += 1;
-		}
-
-		if (_actor.getSkills().hasPerk(::Legends.Perk.Student))
-		{
-			limit += 1;
-		}
-		
-		if (_actor.getSkills().hasTrait(::Legends.Trait.Bright))
-		{
-			limit += 1;
-		}
-
-		if (_actor.getSkills().hasPerk(::Legends.Perk.LegendScholar))
-		{
-			limit += 92;
-		}
-
-		// Cant read if you are Dumb/Brain Damaged/Wildman
-		if (_actor.getSkills().hasTrait(::Legends.Trait.Dumb) || _actor.getSkills().hasSkill("injury.brain_damage") || _actor.getBackground().getID() == "background.wildman" || _actor.getBackground().getID() == "background.legend_berserker" || _actor.getBackground().getID() == "background.legend_commander_berserker")
-			return "It is impossible for this character to read, and hopeless to try teaching them!";
-
-		// Cant read if....well....cant read! (PovCannotRead flag currently unused)
-		if (!_actor.getFlags().has("PovCanRead") || _actor.getFlags().has("PovCannotRead"))
-			return "Failed to use this item as the user [color=" + ::Const.UI.Color.NegativeValue + "]cannot read![/color]";
+		local literacyError = ::TLW.Reading.getLiteracyError(_actor);
+		if (literacyError != null) return literacyError;
 
 		// Book limit
+		local limit = ::TLW.Reading.getBookLimit(_actor);
 		if (_actor.getFlags().getAsInt("PovSkillBookCount") >= limit)
 			return "This character cannot read any more Skill Books (Limit of " + limit +" reached)";
 
 		// cant read if has recently read another book
+		local injury = ::Legends.Effects.get(_actor, ::Legends.Effect.LegendHeadache);
+		local effect = ::Legends.Effects.get(_actor, ::Legends.Effect.LegendIrritable);
 		if (injury != null)
 			return "Failed to use this item as the user will be recovering from the last reading for another [color=" + ::Const.UI.Color.NegativeValue + "]" + injury.m.HealingTimeMin + "-" + injury.m.HealingTimeMax +"[/color] days.";
 		if (effect != null)
@@ -196,13 +202,16 @@
 			cooldown = 30;
 		}
 
-		if (_actor.getSkills().hasPerk(::Legends.Perk.LegendScholar))
+		if (::Legends.Professions.has(_actor, ::Legends.Profession.LegendScholar))
 		{
 			cooldown = 15;
 		}
 
-		//_actor.getFlags().increment("LegendsScrollCount"); why have that here..?
 		_actor.getFlags().increment("PovSkillBookCount");
+		if (this.getID() == "misc.legend_ancient_scroll")
+		{
+			_actor.getFlags().increment("PovAncientScrollCount");
+		}
 		::Legends.Effects.grant(_actor, ::Legends.Effect.LegendHeadache, function (_effect) {
 			_effect.m.IrritableHealingTime = cooldown;
 		}.bindenv(this));

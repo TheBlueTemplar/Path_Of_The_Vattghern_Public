@@ -1,13 +1,5 @@
 ::TLW.HooksMod.hook("scripts/skills/backgrounds/converted_cultist_background", function(q)
 {
-	q.create = @(__original) function()
-	{
-		__original();
-		this.m.PerkTreeDynamic.Class.extend([
-			::Const.Perks.CultistClassTree,
-		]);
-	}
-
 	q.getTooltip = @(__original) function()
 	{
 		local ret = __original();

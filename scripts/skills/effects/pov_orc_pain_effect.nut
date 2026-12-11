@@ -16,7 +16,7 @@ this.pov_orc_pain_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getDescription() {
-		return "This character gets a surge of strength and rage when injured, boosting their agressiveness, but their freshly received injury still slows them down. Stacking. \n\n Will wear off in [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
+		return "This character gets a surge of strength and rage when injured, boosting their aggressiveness, but their freshly received injury still slows them down. Stacking. \n\n Will wear off in [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
 	}
 
 	function getTooltip() {

@@ -19,6 +19,10 @@
 				text = "Food Availability increased by [color=" + this.Const.UI.Color.PositiveValue + "]35%[/color]"
 			});
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 

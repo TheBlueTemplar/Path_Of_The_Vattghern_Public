@@ -2,7 +2,7 @@
 
 	q.create = @(__original) function () {
 		__original();
-		this.m.DirectDamageMult = ::Math.maxf(0.0, this.m.DirectDamageMult - 0.15);
+		this.m.DirectDamageAdd -= 0.15;
 		this.m.ArmorDamageMult += 0.20;
 	}
 
@@ -19,19 +19,8 @@
 
 	q.onAnySkillUsed = @(__original) function (_skill, _targetEntity, _properties) {
 		__original(_skill, _targetEntity, _properties);
-		if (_skill != null && _skill.getID() == "actives.knock_out") {
+		if (_skill != null && _skill.getItem() == this && _skill.getID() == ::Legends.Actives.getID(::Legends.Active.LegendImprovisedStrike)) {
 			_properties.DamageTotalMult *= 1.20;
-		}
-	}
-
-	q.onEquip = @(__original) function () {
-		__original();
-		local actor = this.getContainer().getActor();
-		local skill;
-		if (actor != null && actor.getSkills().hasSkill("actives.legend_sprint")) {
-			skill = actor.getSkills().getSkillByID("actives.legend_sprint");
-			actor.getSkills().remove(skill);
-			// The getTooltip() function in fire_handgonne_skill has logic to display this bonus
 		}
 	}
 

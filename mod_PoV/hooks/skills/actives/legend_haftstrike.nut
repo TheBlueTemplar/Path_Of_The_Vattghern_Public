@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/skills/actives/legend_haftstrike", function ( q ) {
+::TLW.HooksMod.hook("scripts/skills/actives/legend_haftstrike_skill", function ( q ) {
 
 	q.create = @(__original) function()
 	{

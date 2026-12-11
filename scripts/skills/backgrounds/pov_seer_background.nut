@@ -5,7 +5,7 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.character_background.create();
 		this.m.Name = "Old Seer";
 		this.m.ID = "background.pov_seer";
-		this.m.Icon = "ui/backgrounds/seer_02.png";
+		this.m.Icon = "ui/backgrounds/legend_seer.png";
 		this.m.HiringCost = 2250;
 		this.m.DailyCost = 35;
 		this.m.Excluded = [
@@ -50,11 +50,6 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.AlignmentMin = this.Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = this.Const.LegendMod.Alignment.Good;
 		this.m.Level = 3;
-		this.m.Modifiers.Meds = this.Const.LegendMod.ResourceModifiers.Meds[2];
-		this.m.Modifiers.Stash = this.Const.LegendMod.ResourceModifiers.Stash[2];
-		this.m.Modifiers.Healing = this.Const.LegendMod.ResourceModifiers.Healing[2];
-		this.m.Modifiers.Injury = this.Const.LegendMod.ResourceModifiers.Injury[2];
-		this.m.Modifiers.MedConsumption = this.Const.LegendMod.ResourceModifiers.MedConsumption[2];
 		this.m.PerkTreeDynamic = {
 			Weapon = [
 				::Const.Perks.PolearmTree
@@ -70,14 +65,8 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 				::Const.Perks.CalmTree,
 				::Const.Perks.IndestructibleTree
 			],
-			Enemy = [
-				this.Const.Perks.OccultTree
-			],
 			Class = [
 				::Const.Perks.ScytheClassTree
-			],
-			Profession = [
-				::Const.Perks.HealerProfessionTree,
 			],
 			Magic = [
 				::Const.Perks.SeerMagicTree,
@@ -88,7 +77,7 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 		this.m.CustomPerkTree = [
 			[
-				::Legends.Perk.LegendSummonCat,
+				::Legends.Perk.LegendSummonFamiliar,
 				::Legends.Perk.CripplingStrikes,
 				::Legends.Perk.Recover
 			],
@@ -136,17 +125,18 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 	function onChangeAttributes()
 	{
-		/* Base values are:
-		Hp 		50 - 60
-		Res 	30 - 40
-		Fat 	90 - 100
-		Msk 	47 - 57
-		Rsk 	32 - 42
-		Mdf 	0  - 5
-		Rdf 	0  - 5
-		Ini 	100 - 110 
+		/* PoV-modified default human stat ranges (Legends.Backgrounds.BaseAttr.Default).
+		Hitpoints = 55 - 65
+		Resolve = 35 - 40
+		Fatigue = 95 - 105
+		Melee Skill = 45 - 55
+		Ranged Skill = 35 - 45
+		Melee Defense = -1 - 5
+		Ranged Defense = -1 - 5
+		Initiative = 90 - 110
 
-		Values below are additions/substractions
+		The values below adjust these ranges before Legends rolls starting stats.
+		With Gender Stat Difference enabled, female characters also get -10 HP and +10 Fatigue.
 		*/
 		local c = {
 			Hitpoints = [
@@ -188,6 +178,8 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function onAdded()
 	{
 		this.character_background.onAdded();
+		local actor = this.getContainer().getActor();
+		actor.getBackground().addProfession(::Legends.Profession.LegendFavouredEnemyOccult);
 		//traits
 		::Legends.Traits.grant(this, ::Legends.Trait.Bright);
 		::Legends.Traits.grant(this, ::Legends.Trait.Old);	
@@ -204,10 +196,10 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 		//talents[this.Const.Attributes.Fatigue] = 1;
 		//this.getContainer().getActor().fillTalentValues(2, true);
 		local items = this.getContainer().getActor().getItems();
-		items.equip(this.Const.World.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, ::Legends.Armor.Standard.legend_seer_robes]
 		]));
-		items.equip(this.Const.World.Common.pickHelmet([
+		items.equip(::Legends.Items.pickHelmet([
 			[1, ::Legends.Helmet.Standard.legend_seer_hat]
 		]));
 		items.equip(this.new("scripts/items/weapons/legend_mystic_staff"));
@@ -217,5 +209,10 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	{
 		this.character_background.onUpdate(_properties);
 		_properties.XPGainMult *= 1.08;
+		_properties.Modifiers.Meds += this.Const.LegendMod.ResourceModifiers.Meds[2];
+		_properties.Modifiers.Stash += this.Const.LegendMod.ResourceModifiers.Stash[2];
+		_properties.Modifiers.Healing += this.Const.LegendMod.ResourceModifiers.Healing[2];
+		_properties.Modifiers.Injury += this.Const.LegendMod.ResourceModifiers.Injury[2];
+		_properties.Modifiers.MedConsumption += this.Const.LegendMod.ResourceModifiers.MedConsumption[2];
 	}
 });

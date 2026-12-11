@@ -38,7 +38,7 @@ this.kill_rogue_vattghern_action <- this.inherit("scripts/factions/faction_actio
 
 		foreach( bro in brothers )
 		{
-			if (bro.getSkills().hasSkill("trait.pov_witcher"))
+			if (bro.getSkills().hasSkill("trait.pov_witcher") || bro.getSkills().hasSkill("trait.pov_old_vattghern"))
 			{
 				vattghern_candidates.push(bro);
 			}
@@ -66,6 +66,7 @@ this.kill_rogue_vattghern_action <- this.inherit("scripts/factions/faction_actio
 	{
 		local contract = this.new("scripts/contracts/contracts/kill_rogue_vattghern_contract");
 		contract.setFaction(_faction.getID());
+		contract.setHome(_faction.getSettlements()[0]);
 		contract.setEmployerID(_faction.getRandomCharacter().getID());
 		this.World.Contracts.addContract(contract);
 	}

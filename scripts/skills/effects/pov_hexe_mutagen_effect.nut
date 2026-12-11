@@ -149,7 +149,7 @@ this.pov_hexe_mutagen_effect <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		this.World.State.getPlayer().calculateBarterMult();
+		this.World.State.getPlayer().calculateHaggleMult();
 	}
 
 	function onRemoved()
@@ -159,7 +159,7 @@ this.pov_hexe_mutagen_effect <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		this.World.State.getPlayer().calculateBarterMult();
+		this.World.State.getPlayer().calculateHaggleMult();
 	}
 
 });

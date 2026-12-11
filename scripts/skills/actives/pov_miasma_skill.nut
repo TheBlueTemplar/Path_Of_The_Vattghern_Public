@@ -6,7 +6,7 @@ this.pov_miasma_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.pov_miasma";
 		this.m.Name = "Disturbing Miasma";
-		this.m.Description = "Cast a cursed, foul miasma upon your living enemies, reducing their ranged capabilities and harming them. 2 Turns Cooldown.";
+		this.m.Description = "Cast a cursed, foul miasma that harms living enemies and reduces their ranged capabilities when they end their turn in the cloud. 2 Turns Cooldown.";
 		this.m.Icon = "skills/pov_active_miasma.png";
 		this.m.IconDisabled = "skills/pov_active_miasma_sw.png";
 		this.m.Overlay = "pov_active_miasma";
@@ -139,12 +139,12 @@ this.pov_miasma_skill <- this.inherit("scripts/skills/skill", {
 
 		local p = {
 			Type = "miasma",
-			Tooltip = "Miasma lingers here, harmful to any living being, and reducing their ranged capabilities.",
+			Tooltip = "Living beings that end their turn here take damage and suffer reduced ranged capabilities.",
 			IsPositive = false,
 			IsAppliedAtRoundStart = false,
 			IsAppliedAtTurnEnd = true,
 			IsAppliedOnMovement = false,
-			IsAppliedOnEnter = true,
+			IsAppliedOnEnter = false,
 			IsByPlayer = false,
 			Timeout = this.Time.getRound() + 3,
 			Callback = this.Const.Tactical.Common.onApplyPovMiasma,
@@ -177,10 +177,6 @@ this.pov_miasma_skill <- this.inherit("scripts/skills/skill", {
 				}
 
 				this.Tactical.Entities.addTileEffect(tile, tile.Properties.Effect, particles);
-				if (tile.IsOccupiedByActor)
-				{
-					this.Const.Tactical.Common.onApplyPovMiasma(tile, tile.getEntity());
-				}
 			}
 		}
 

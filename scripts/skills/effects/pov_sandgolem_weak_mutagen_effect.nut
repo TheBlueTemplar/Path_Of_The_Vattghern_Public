@@ -21,7 +21,7 @@ this.pov_sandgolem_weak_mutagen_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Stone Skin[/color]: This character\'s skin has mutated and now forms hard, rock-like patches that are much hardier and difficult to puncture. The now sandy pores of the skin allow the character to propel some sand into enemy eyes, to disorient them.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Uncomfortable [/color]: The changes on this character\'s skin make the skin itchy, heavier and harder to sweat, causing problems with the caracter\'s speed and stamina.";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Stone Skin[/color]: This character\'s skin has mutated and now forms hard, rock-like patches that are much hardier and difficult to puncture. The now sandy pores of the skin allow the character to propel some sand into enemy eyes, to disorient them.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Uncomfortable [/color]: The changes on this character\'s skin make the skin itchy, heavier and harder to sweat, causing problems with the character\'s speed and stamina.";
 	}
 
 	function getTooltip()

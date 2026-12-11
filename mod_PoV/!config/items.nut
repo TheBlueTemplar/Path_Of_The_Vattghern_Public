@@ -1,6 +1,32 @@
 // Item Types Extensions
 this.Const.Items.AmmoType.SlingStones <- 1410;
 
+::TLW.isPoVSlingShot <- function (_skill)
+{
+	if (_skill == null) return false;
+
+	local id = _skill.getID();
+	return id == ::Legends.Actives.getID(::Legends.Active.SlingStone)
+		|| id == ::Legends.Actives.getID(::Legends.Active.LegendSlingHeavyStone);
+};
+
+::TLW.didUsePoVSlingAmmo <- function (_skill, _ammo)
+{
+	return ::TLW.isPoVSlingShot(_skill) && "PoVSlingShotAmmo" in _skill.m && _skill.m.PoVSlingShotAmmo == _ammo;
+};
+
+::TLW.appliesPoVSlingAmmo <- function (_skill, _ammo)
+{
+	if (!::TLW.isPoVSlingShot(_skill)) return false;
+
+	if ("PoVResolvingSlingShot" in _skill.m && _skill.m.PoVResolvingSlingShot)
+	{
+		return ::TLW.didUsePoVSlingAmmo(_skill, _ammo);
+	}
+
+	return _ammo.getAmmo() > 0;
+};
+
 // Named Items Arrays Extensions
 
 // Named Melee Weapons

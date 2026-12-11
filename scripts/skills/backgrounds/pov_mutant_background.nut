@@ -13,7 +13,7 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.GoodEnding = "Given purpose and structure within %companyname%, %name% learns to wield %their% mutations with discipline rather than fear. Surrounded by those who judge %them% by action instead of appearance, the burden of instability slowly lessens. In time, %name% becomes not only a reliable mercenary, but proof that even a cursed origin can lead to something earned, steady, and whole. Heck, %they% only refer to %their% mutations as blessings now...";
 		this.m.BadEnding = "Without restraint or understanding, %name% pushes %their% mutations beyond what body and mind can bear. What once made %them% valuable to %companyname% becomes unpredictable and dangerous. Eventually, control gives way to collapse—whether through exile, betrayal, or self-destruction—and %name% is remembered not as a mercenary who endured, but as a warning of power left unchecked - a \"forsaken\" -";
 		this.m.HiringCost = 200;
-		this.m.DailyCost = 23;
+		this.m.DailyCost = 17;
 		this.m.Excluded = [
 			::Legends.Traits.getID(::Legends.Trait.Weasel),
 			::Legends.Traits.getID(::Legends.Trait.FearUndead),
@@ -29,7 +29,7 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 			// Removed in 19.3
 			// ::Legends.Traits.getID(::Legends.Trait.LegendFrail),
 			::Legends.Traits.getID(::Legends.Trait.LegendSeductive),
-			::Legends.Traits.getID(::Legends.Trait.Hesistant),
+			::Legends.Traits.getID(::Legends.Trait.Hesitant),
 			"trait.pov_fear_mutants",
 			"trait.pov_hate_mutants",
 			"trait.pov_nyctophobia"
@@ -59,36 +59,6 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Level = this.Math.rand(1, 3);
 		this.m.BackgroundType = this.Const.BackgroundType.Combat | this.Const.BackgroundType.Lowborn;
 
-		this.m.Modifiers.Scout = this.Const.LegendMod.ResourceModifiers.Scout[1];
-		//this.m.Modifiers.Repair = this.Const.LegendMod.ResourceModifiers.Repair[1];
-		this.m.Modifiers.Healing = this.Const.LegendMod.ResourceModifiers.Healing[1];
-		//this.m.Modifiers.Injury = this.Const.LegendMod.ResourceModifiers.Injury[1];
-		//this.m.Modifiers.Crafting = this.Const.LegendMod.ResourceModifiers.Crafting[1];
-		this.m.Modifiers.Gathering = this.Const.LegendMod.ResourceModifiers.Gather[1];
-		this.m.Modifiers.Training = this.Const.LegendMod.ResourceModifiers.Training[2];
-		//this.m.Modifiers.Fletching = this.Const.LegendMod.ResourceModifiers.Fletching[1];
-		//this.m.Modifiers.Hunting = this.Const.LegendMod.ResourceModifiers.Hunting[3];
-		this.m.Modifiers.Terrain = [
-			0.0, // ?
-			0.0, //ocean
-			0.005, //plains
-			0.030, //swamp
-			0.000, //hills
-			0.010, //forest
-			0.010, //forest
-			0.010, //forest_leaves
-			0.010, //autumn_forest
-			0.000, //mountains
-			0.0, // ?
-			0.00, //farmland
-			0.000, // snow
-			0.000, // badlands
-			0.000, //highlands
-			0.000, //stepps
-			0.0, //ocean
-			0.005, //desert
-			0.0 //oasis
-		];
 		this.m.PerkTreeDynamicMins.Defense = 2;
 		this.m.PerkTreeDynamic = {
 			Weapon = [
@@ -108,9 +78,6 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 				this.Const.Perks.MartyrTree,
 				this.Const.Perks.FitTree,
 				this.Const.Perks.SturdyTree
-			],
-			Enemy = [
-				::Const.Perks.CivilizationTree
 			],
 			Class = [], // maybe add "mutant" class, with bonuses here and there?
 			Magic = []
@@ -135,9 +102,7 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 	//Default Male
 	function setGender(_gender = -1) {
 		if (_gender == -1) {
-			_gender = ::Legends.Mod.ModSettings.getSetting("GenderEquality").getValue() == "Disabled"
-				? 0
-				: ::Math.rand(0, 1);
+			_gender = this.randomizeHumanGender();
 		}
 
 		if (_gender != 1) {
@@ -157,16 +122,18 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 	}
 
 	function onChangeAttributes() {
-		/* Base values are:
-		Hp 		50 - 60
-		Res 	30 - 40
-		Fat 	90 - 100
-		Msk 	47 - 57
-		Rsk 	32 - 42
-		Mdf 	0  - 5
-		Rdf 	0  - 5
-		Ini 	100 - 110
-		Values below are additions/substractions
+		/* PoV-modified default human stat ranges (Legends.Backgrounds.BaseAttr.Default).
+		Hitpoints = 55 - 65
+		Resolve = 35 - 40
+		Fatigue = 95 - 105
+		Melee Skill = 45 - 55
+		Ranged Skill = 35 - 45
+		Melee Defense = -1 - 5
+		Ranged Defense = -1 - 5
+		Initiative = 90 - 110
+
+		The values below adjust these ranges before Legends rolls starting stats.
+		With Gender Stat Difference enabled, female characters also get -10 HP and +10 Fatigue.
 		*/
 		local c = {
 			Hitpoints = [
@@ -208,6 +175,7 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 	function onAdded() {
 		this.character_background.onAdded();
 		local actor = this.getContainer().getActor();
+		::Legends.Professions.Branches.addFavouredEnemy(actor);
 
 		// for possible combat interactions
 		if (!actor.getFlags().has("mutant")) {
@@ -307,15 +275,15 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 
 		local r = this.Math.rand(0, equipmentSets.len() - 1);
 		local selectedSet = equipmentSets[r];
-		items.equip(this.Const.World.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, selectedSet.armor]
 		]));
-		items.equip(this.Const.World.Common.pickHelmet([
+		items.equip(::Legends.Items.pickHelmet([
 			[1, selectedSet.helmet]
 		]));
 
-		//items.equip(this.Const.World.Common.pickArmor([[ 1, "vattghern_armor_01" ]]));
-		//items.equip(this.Const.World.Common.pickHelmet([[ 1, "vattghern_helmet_01" ]]));
+		//items.equip(::Legends.Items.pickArmor([[ 1, "vattghern_armor_01" ]]));
+		//items.equip(::Legends.Items.pickHelmet([[ 1, "vattghern_helmet_01" ]]));
 	}
 
 	function getTooltip() {
@@ -336,7 +304,7 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 			id = 13,
 			type = "text",
 			icon = "ui/icons/pov_mutagen_shard_icon.png",
-			text = "Gets the [color=" + this.Const.UI.Color.povPerkPurple + "]Unstable Mutant[/color] trait, granting some unique penalties, but also limited access to more mutations.."
+			text = "Gets the [color=" + this.Const.UI.Color.povPerkPurple + "]Unstable Mutant[/color] trait, granting some unique penalties, but also limited access to more mutations."
 		});
 		return ret;
 	}
@@ -344,6 +312,17 @@ this.pov_mutant_background <- this.inherit("scripts/skills/backgrounds/character
 	function onUpdate(_properties) {
 		this.character_background.onUpdate(_properties);
 		_properties.Threat += 6;
+		_properties.Modifiers.Scout += this.Const.LegendMod.ResourceModifiers.Scout[1];
+		_properties.Modifiers.Healing += this.Const.LegendMod.ResourceModifiers.Healing[1];
+		_properties.Modifiers.Gathering += this.Const.LegendMod.ResourceModifiers.Gather[1];
+		_properties.Modifiers.Training += this.Const.LegendMod.ResourceModifiers.Training[2];
+		_properties.Modifiers.Terrain.Plains += 0.005;
+		_properties.Modifiers.Terrain.Swamp += 0.030;
+		_properties.Modifiers.Terrain.Forest += 0.010;
+		_properties.Modifiers.Terrain.SnowyForest += 0.010;
+		_properties.Modifiers.Terrain.LeaveForest += 0.010;
+		_properties.Modifiers.Terrain.AutumnForest += 0.010;
+		_properties.Modifiers.Terrain.Desert += 0.005;
 	}
 
 	function onSerialize(_out) {

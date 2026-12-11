@@ -42,6 +42,10 @@
 				text = "After some time, a new settlement location will be constructed on the map"
 			});
 		}
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

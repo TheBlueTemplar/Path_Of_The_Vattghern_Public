@@ -48,13 +48,25 @@
 		0.80, 	// 1.00
 		0.60, 	// 0.66
 		0.25, 	// 0.33
-		0.1   	// 0.10
+		0.10   	// 0.10
 	],
-	RepairMult = [ // Repairs rate outside of camp
+	RepairMult = [ // Repairs rate of camp building
 		0.80, 	// 1.00
 		0.60, 	// 0.66
 		0.25, 	// 0.33
-		0.1   	// 0.10
+		0.10   	// 0.10
+	],
+	PassiveRepairMult = [ // Passive repair rate of equipped items
+		1.1, 	// 1.00
+		0.85, 	// 1.00
+		0.70, 	// 1.00
+		0.40  	// 1.00
+	],
+	PassiveStashRepairMult = [ // Passive repair rate of stashed items
+		1.1,  	// 1.00
+		0.75, 	// 0.66
+		0.40, 	// 0.33
+		0.15   	// 0.10
 	],
 	RetreatDefenseBonus = [ // Defense Bonus vs AOO granted when retreating
 		25, 	// 30
@@ -136,13 +148,13 @@
 // Only light Nerfs here on easier diffs
 ::Const.LegendMod.StartResources = [
 	{
-		Money = 1750,		// 2000 -250
-		Ammo = 80,			// 100  -20
+		Money = 1700,		// 2000 -300
+		Ammo = 75,			// 100  -25
 		Medicine = 40,		// 50   -10
 		ArmorParts = 40		// 50   -10
 	},
 	{
-		Money = 1000,		// 1000 ---
+		Money = 900,		// 1000 -100
 		Ammo = 40,			// 50   -10
 		Medicine = 20,		// 25   -5
 		ArmorParts = 20     // 25   -5
@@ -154,10 +166,10 @@
 		ArmorParts = 10 	// 10  ---
 	},
 	{
-		Money = 0,
-		Ammo = 0,
-		Medicine = 0,
-		ArmorParts = 0
+		Money = 0,			// unchanged
+		Ammo = 0,			// unchanged
+		Medicine = 0,		// unchanged
+		ArmorParts = 0		// unchanged
 	}
 ];
 

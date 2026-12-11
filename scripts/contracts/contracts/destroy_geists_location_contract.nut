@@ -11,16 +11,16 @@ this.destroy_geists_location_contract <- this.inherit("scripts/contracts/contrac
 		this.m.Type = "contract.destroy_geists_location";
 		this.m.Name = "Purge Possessed Location";
 		this.m.DescriptionTemplates = [
-			"A deprectated place is nearby, attracting all manner of unnatural beings, spirits, and maybe worse.",
+			"A desecrated place is nearby, attracting all manner of unnatural beings, spirits, and maybe worse.",
 			"A ruin nearby festers with unquiet spirits, their whispers carried by the wind.",
 			"Patrols have been lost, and no vengeance has been dealt. Someone must deal with these spirits.",
-			"These spirits cannot be tamed by the average company, it needs a specialist.",
+			"These spirits cannot be tamed by the average company. This job needs a specialist.",
 			"A task worthy of a vatt\'ghern - a ruin filled with vengeful spirits.",
-			"Locals dissapearing, terror spreading - someone must put a stop to this",
+			"Locals are disappearing, and terror is spreading. Someone must put a stop to this.",
 			"Ruins filled with dangerous spirits. Good opportunity for crowns, for one with your unique skillset.",
 			"A place cursed by the aetherium. A curse that has to be snuffed out one way or another",
 			"People terrified and lost - and the source is known...it must be purged!",
-			"Spiteful geists terrorise the surrounding area. There will surely be people who will pay well to rid of them."
+			"Spiteful geists terrorise the surrounding area. There will surely be people who will pay well to get rid of them."
 		];
 		this.m.TimeOut = this.Time.getVirtualTimeF() + this.World.getTime().SecondsPerDay * 7.0;
 	}
@@ -513,7 +513,7 @@ this.destroy_geists_location_contract <- this.inherit("scripts/contracts/contrac
 		this.m.Screens.push({
 			ID = "Volunteer1",
 			Title = "After the battle...",
-			Text = "[img]gfx/ui/events/pov_crusader_vs_figure.png[/img]{Just as the battle ends and things begin to quiet, you hear a man shouting. You move toward the noise to find a lone soldier, hiding in the ruins. He\'s not eaten for a fiew days, and barely has water with him. After he\'s given some minimal amount of food, he meekly asks if maybe he could join your outfit, not willing to go back home. | You find a soldier near the ruins, half dead. After helping him up, he explains that he is from %randomtown%, and was sent along a few other soldiers to clear this place of bandits. He never expected the threat that was here. He asks if maybe he could join your band of mercenaries, as he has nothing left at home. | Rummaging what\'s left of the ruins, you discover a soldier, strangely alive. Freeing him, the man sits up and explains that he was sent here to clear the location of monsters, and he has no idea why he was kept alive. He is from %randomtown%. You wonder if maybe he could work for you instead... | One of the possessed men you previously attack has survived, and is not thanking you of freeing him from his torment. Despire being a soldier, he knows that noone will be looking for him, and he has nothing keeping him home. He wants to join your company, confident in his skill.}",
+			Text = "[img]gfx/ui/events/pov_crusader_vs_figure.png[/img]{Just as the battle ends and things begin to quiet, you hear a man shouting. You move toward the noise to find a lone soldier, hiding in the ruins. He\'s not eaten for a few days, and barely has water with him. After he\'s given some minimal amount of food, he meekly asks if maybe he could join your outfit, not willing to go back home. | You find a soldier near the ruins, half dead. After helping him up, he explains that he is from %randomtown%, and was sent along with a few other soldiers to clear this place of bandits. He never expected the threat that was here. He asks if maybe he could join your band of mercenaries, as he has nothing left at home. | Rummaging what\'s left of the ruins, you discover a soldier, strangely alive. Freeing him, the man sits up and explains that he was sent here to clear the location of monsters, and he has no idea why he was kept alive. He is from %randomtown%. You wonder if maybe he could work for you instead... | One of the possessed men you previously attack has survived, and is not thanking you of freeing him from his torment. Despite being a soldier, he knows that no one will be looking for him, and he has nothing keeping him home. He wants to join your company, confident in his skill.}",
 			Image = "",
 			Characters = [],
 			List = [],
@@ -596,7 +596,7 @@ this.destroy_geists_location_contract <- this.inherit("scripts/contracts/contrac
 		this.m.Screens.push({
 			ID = "Volunteer3",
 			Title = "After the battle...",
-			Text = "[img]gfx/ui/events/pov_crusader_vs_figure.png[/img]{You shake your head no. The man frowns.%SPEECH_ON%Are you sure? I\'m pretty good with...%SPEECH_OFF%You cut him off.%SPEECH_ON%I\'m sure. You would be wise to return to your service, soldier.%SPEECH_OFF% | You appraise the man and figure he\'s not fit for your company.%SPEECH_ON%We appreciate the offer, stranger, but we are not looking for one of your skillset. Too...reginented. Enjoy your freedom.%SPEECH_OFF% | You\'ve enough men to see you through, although you find yourself tempted to replace %randombrother% just to see the man\'s reaction to a demotion. Instead, you offer the prisoner a handshake and send him on his way. Although disappointed, he does thank you for freeing him.}",
+			Text = "[img]gfx/ui/events/pov_crusader_vs_figure.png[/img]{You shake your head no. The man frowns.%SPEECH_ON%Are you sure? I\'m pretty good with...%SPEECH_OFF%You cut him off.%SPEECH_ON%I\'m sure. You would be wise to return to your service, soldier.%SPEECH_OFF% | You appraise the man and figure he\'s not fit for your company.%SPEECH_ON%We appreciate the offer, stranger, but we are not looking for one of your skillset. Too...regimented. Enjoy your freedom.%SPEECH_OFF% | You\'ve enough men to see you through, although you find yourself tempted to replace %randombrother% just to see the man\'s reaction to a demotion. Instead, you offer the prisoner a handshake and send him on his way. Although disappointed, he does thank you for freeing him.}",
 			Image = "",
 			Characters = [],
 			List = [],

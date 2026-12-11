@@ -19,7 +19,7 @@ this.pov_learning_to_read_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character is in the process of [color=" + this.Const.UI.Color.povPerkBlue + "]Learning to Read[/color]: Studying like that can take a mental toll, especially when being a practically illiterrate mercenary, and usually leaves one tired and frustrated.\n\n After a few days they will have a decent grasp of reading, and will be able to benefit from skill books.";
+		return "This character is in the process of [color=" + this.Const.UI.Color.povPerkBlue + "]Learning to Read[/color]: Studying like that can take a mental toll, especially when being a practically illiterate mercenary, and usually leaves one tired and frustrated.\n\n After a few days they will have a decent grasp of reading, and will be able to benefit from skill books.";
 	}
 
 	function getTooltip()

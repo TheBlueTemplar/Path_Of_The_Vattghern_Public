@@ -4,7 +4,7 @@
 	{
 		__original();
 		// SEASONAL ITEMS - Remember to remove them after xmas time!
-		/*	
+		
 		local xmasHat1 = this.new("scripts/items/legend_helmets/vanity/pov_helmet_xmas_hat");
 		xmasHat1.setVariant(1);
 		xmasHat1.updateVariant();
@@ -13,7 +13,7 @@
 		xmasHat2.setVariant(2);
 		xmasHat2.updateVariant();
 		this.World.Assets.getStash().add(xmasHat2);
-		*/	
+		
 	}
 
 	

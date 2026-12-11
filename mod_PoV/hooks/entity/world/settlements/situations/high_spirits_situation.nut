@@ -24,6 +24,10 @@
 				text = "Available Items for sale increased by [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color]"
 			});
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

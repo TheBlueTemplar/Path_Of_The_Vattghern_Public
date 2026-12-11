@@ -128,7 +128,7 @@ this.pov_headhunter <- this.inherit("scripts/entity/tactical/human", {
 			::Legends.Perks.grant(this, ::Legends.Perk.NineLives);
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
 			::Legends.Perks.grant(this, ::Legends.Perk.LoneWolf);
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendLookout);
+			::Legends.Perks.grant(this, ::Legends.Perk.LegendAlert);
 			::Legends.Perks.grant(this, ::Legends.Perk.Berserk);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendPointBlank);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendClarity);
@@ -248,8 +248,8 @@ this.pov_headhunter <- this.inherit("scripts/entity/tactical/human", {
 
 		local r = this.Math.rand(0, equipmentSets.len() - 1);
 		local selectedSet = equipmentSets[r];
-		this.m.Items.equip(this.Const.World.Common.pickArmor([[ 1, selectedSet.armor ]]));
-		this.m.Items.equip(this.Const.World.Common.pickHelmet([[ 1, selectedSet.helmet ]]));
+		this.m.Items.equip(::Legends.Items.pickArmor([[ 1, selectedSet.armor ]]));
+		this.m.Items.equip(::Legends.Items.pickHelmet([[ 1, selectedSet.helmet ]]));
 	}
 
 	function makeMiniboss()

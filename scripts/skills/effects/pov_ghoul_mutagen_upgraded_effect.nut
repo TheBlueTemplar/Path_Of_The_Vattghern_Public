@@ -15,7 +15,7 @@ this.pov_ghoul_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getDescription() {
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Hyperactive Tissue Growth[/color]: This character\'s body has mutated to regrow skin and muscle tissue at an unnatural pace, vastly increasing regeneration. This, without any serious strain to the user\'s body.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Frenzied Attacks[/color]: The more entities die in a battle, this character\'s movements become increasingly eratic and blidingly fast, vastly increasing ther combat capabilities. This also renders the user almost unable to properly use ranged weapons though, while also slightly lowering their damage output.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Horrifying Presence[/color]: Gets the ability to consume corpses for recovery, to the horror of their company. Only the bravest can stand against this character\'s terror.";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Hyperactive Tissue Growth[/color]: This character\'s body has mutated to regrow skin and muscle tissue at an unnatural pace, vastly increasing regeneration. This, without any serious strain to the user\'s body.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Frenzied Attacks[/color]: The more entities die in a battle, this character\'s movements become increasingly erratic and blindingly fast, vastly increasing their combat capabilities. This also renders the user almost unable to properly use ranged weapons though, while also slightly lowering their damage output.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Horrifying Presence[/color]: Gets the ability to consume corpses for recovery, to the horror of their company. Only the bravest can stand against this character\'s terror.";
 	}
 
 	function getTooltip() {
@@ -34,7 +34,7 @@ this.pov_ghoul_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Gain a stacking [color=" + this.Const.UI.Color.PositiveValue + "]buff[/color] which increases as more enttities die in a battle, in addition to [color=" + this.Const.UI.Color.PositiveValue + "]+5[/color] Melee Skill, Defense and Initiative"
+				text = "Gain a stacking [color=" + this.Const.UI.Color.PositiveValue + "]buff[/color] which increases as more entities die in a battle, in addition to [color=" + this.Const.UI.Color.PositiveValue + "]+5[/color] Melee Skill, Defense and Initiative"
 			},
 			{
 				id = 11,

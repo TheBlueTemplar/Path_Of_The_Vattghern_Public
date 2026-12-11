@@ -5,7 +5,7 @@ this.pov_ghost_plates_special_item <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.pov_ghost_plates_special_item";
 		this.m.Name = "[color="+ ::Const.UI.Color.povSpecialItem + "]Ghost Plates[/color]";
-		this.m.Description = "A few pieces from the armor of a banished rustungghest, each fragment still hrumming with faint traces from the unique essence of their former master.\n\n Though they might appear useless at a first glance, but they could be used to reinforce existing armor with their unique properties - or just polished and sold for a decent amount.";
+		this.m.Description = "A few pieces from the armor of a banished rustungghest, each fragment still humming with faint traces from the unique essence of their former master.\n\n Though they might appear useless at a first glance, but they could be used to reinforce existing armor with their unique properties - or just polished and sold for a decent amount.";
 		this.m.Icon = "loot/pov_inventory_special_ghost_plates.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Misc | this.Const.Items.ItemType.Loot | this.Const.Items.ItemType.Crafting;

@@ -17,6 +17,6 @@
 	q.onUpdate = @(__original) function( _properties )
 	{
 		__original(_properties);
-		_properties.IsResistantToMiasma = true;
+		_properties.DamageReceivedMiasmaMult = ::Math.minf(_properties.DamageReceivedMiasmaMult, 0.5);
 	}
 })

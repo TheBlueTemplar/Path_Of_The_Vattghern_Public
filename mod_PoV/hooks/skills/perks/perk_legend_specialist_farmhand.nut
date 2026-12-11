@@ -12,20 +12,10 @@
 		this.m.IconDisabled = "ui/perks/pov_perk_spec_bitchfork_bw.png";
 	}
 
-	q.onAdded = @(__original) function()
+	q.onUpdate = @(__original) function(_properties)
 	{
-		__original();
-		// Actual edit of value in character_background.nut hook
-		// Yes, its super hacky, ik
-		if(::World.State.getPlayer() != null)
-		{
-			// +1%
-			local actor = this.getContainer().getActor();
-			if(actor.getFaction() == this.Const.Faction.Player)
-			{
-				actor.getBackground().m.Modifiers.Terrain[11] += 0.0100;
-			}
-		}
+		__original(_properties);
+		_properties.Modifiers.Terrain.Farmland += 0.0100;
 	}
 
 	q.onAnySkillUsed = @(__original) function(_skill, _targetEntity, _properties)

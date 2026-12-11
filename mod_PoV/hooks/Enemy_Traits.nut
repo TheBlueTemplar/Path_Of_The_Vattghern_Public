@@ -13,7 +13,7 @@
 			return;
 		}
 
-		local possiblePositiveTraits = [ // List of all possible Positive Traits (18)
+		local possiblePositiveTraits = [ // List of all possible Positive Traits (17)
 			"pov_pluviophile_trait",
 			"strong_trait",
 			"tough_trait",
@@ -26,7 +26,6 @@
 			"weasel_trait",
 			"huge_trait",
 			"legend_aggressive_trait",
-			"legend_heavy_trait",
 			"legend_martial_trait",
 			"legend_unpredictable_trait",
 			"legend_pragmatic_trait",

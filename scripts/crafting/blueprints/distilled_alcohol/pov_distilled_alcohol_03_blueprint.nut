@@ -5,9 +5,8 @@ this.pov_distilled_alcohol_03_blueprint <- this.inherit("scripts/crafting/bluepr
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_distilled_alcohol_03";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/misc/pov_distilled_alcohol_item");
-		this.m.Cost = 140;
+		this.m.Cost = 110;
 		local ingredients = [
 			{ 
 				Script = "scripts/items/supplies/mead_item", 

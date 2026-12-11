@@ -35,7 +35,7 @@ this.pov_corpse_orc3_item <- this.inherit("scripts/items/misc/corpse/pov_corpse_
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = " The orc elder is a giant even among other orcs.  Unlike humans, who get frail with advanced age, orcs just continue to get larger and stronger.  However, due to their agressive nature, very few live long enough to reach this size, as they are just as likely to kill each other and be killed in battle.\n\nOrcs of this size have eithr earned the title of warlord or behemoth."
+			text = " The orc elder is a giant even among other orcs.  Unlike humans, who get frail with advanced age, orcs just continue to get larger and stronger.  However, due to their aggressive nature, very few live long enough to reach this size, as they are just as likely to kill each other and be killed in battle.\n\nOrcs of this size have either earned the title of warlord or behemoth."
 		});
 		result.push({
 			id = 67,

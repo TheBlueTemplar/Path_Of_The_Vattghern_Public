@@ -4,9 +4,8 @@ this.pov_ifrit_rocks_blueprint <- this.inherit("scripts/crafting/blueprint", {
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_ifrit_rocks";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/ammo/pov_sling_ifrit_rocks");
-		this.m.Cost = 200;
+		this.m.Cost = 160;
 		local ingredients = [
 			{
 				Script = "scripts/items/misc/sulfurous_rocks_item",

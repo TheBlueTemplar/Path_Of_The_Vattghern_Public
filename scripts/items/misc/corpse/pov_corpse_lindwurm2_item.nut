@@ -35,7 +35,7 @@ this.pov_corpse_lindwurm2_item <- this.inherit("scripts/items/misc/corpse/pov_co
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The legendary stollwurm is a even more powerful variant of the lindwurm dragon.  There are no known accounts of one being defeated, as this gigantic wurm can easily defeat entire armies.\n\nIt is darker in color and has a great afinity for the earth.  If you feel an earthquake, it might be that a stollwurm is near.  It has the ability to pass through the ground as quickly as if were on land."
+			text = "The legendary stollwurm is a even more powerful variant of the lindwurm dragon.  There are no known accounts of one being defeated, as this gigantic wurm can easily defeat entire armies.\n\nIt is darker in color and has a great affinity for the earth.  If you feel an earthquake, it might be that a stollwurm is near.  It has the ability to pass through the ground as quickly as if were on land."
 		});
 
 		result.push({

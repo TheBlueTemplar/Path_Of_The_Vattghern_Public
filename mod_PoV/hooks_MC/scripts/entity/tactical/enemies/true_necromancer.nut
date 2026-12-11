@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/entity/tactical/enemies/true_necromancer", function ( q )
+::TLW.HooksMod.hook("scripts/entity/tactical/enemies/nggh_mod_true_necromancer", function ( q )
 {
 
 	q.onInit = @(__original) function()

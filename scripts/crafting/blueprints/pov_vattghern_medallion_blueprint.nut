@@ -4,9 +4,8 @@ this.pov_vattghern_medallion_blueprint <- this.inherit("scripts/crafting/bluepri
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_vattghern_medallion";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/accessory/pov_vattghern_medallion_item");
-		this.m.Cost = 240;
+		this.m.Cost = 190;
 		local ingredients = [
 			{
 				Script = "scripts/items/trade/pov_silver_ingots_item",

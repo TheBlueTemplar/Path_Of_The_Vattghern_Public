@@ -1,8 +1,0 @@
-<brush name="gfx/pov_object_01.png" version="17">
-	<sprite id="rotu_stakes_01" offsetX="40" offsetY="20" ic="FF2E5061" img="rotu_stakes_01.png" />
-	<sprite id="rotu_stakes_02" offsetX="40" offsetY="20" ic="FF2E5061" img="rotu_stakes_02.png" />
-	<sprite id="rotu_stakes_03" offsetX="40" offsetY="20" ic="FF2E5061" img="rotu_stakes_03.png" />
-	<!-- Ground Effects -->
-	<sprite id="rotu_seal_01" f="643E" ic="FF334D72" img="rotu_seal_01.png" top="-50" bottom="50" />
-	<sprite id="pov_yrden_floor" f="643E" ic="FF334D72" img="pov_yrden_floor.png" top="-50" bottom="50" />
-</brush>

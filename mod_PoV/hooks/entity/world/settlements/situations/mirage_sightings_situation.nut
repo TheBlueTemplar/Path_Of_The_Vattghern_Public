@@ -18,6 +18,10 @@
 				text = "Settlement\'s economy slightly reduced, will increase back up when this situation is resolved"
 			});
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 

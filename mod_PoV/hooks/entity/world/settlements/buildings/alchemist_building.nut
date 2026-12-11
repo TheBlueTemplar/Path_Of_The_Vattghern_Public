@@ -153,7 +153,7 @@
 			// Remove uneeded items (more simple, blunt method)
 			for (local i = _list.len() - 1; i >= 0; i--) 
 			{
-			    if (_list[i].S == "misc/anatomist/alp_sequence_item" || _list[i].S == "misc/anatomist/direwolf_sequence_item" || _list[i].S == "misc/anatomist/goblin_sequence_item" || _list[i].S == "misc/anatomist/nachzehrer_sequence_item" || _list[i].S == "misc/anatomist/orc_sequence_item" || _list[i].S == "misc/anatomist/serpent_sequence_item" || _list[i].S == "misc/anatomist/unhold_sequence_item" || _list[i].S == "misc/anatomist/webknecht_sequence_item")
+			    if (_list[i].S == "misc/anatomist/ssu_alp_sequence_item" || _list[i].S == "misc/anatomist/ssu_direwolf_sequence_item" || _list[i].S == "misc/anatomist/ssu_goblin_sequence_item" || _list[i].S == "misc/anatomist/ssu_nachzehrer_sequence_item" || _list[i].S == "misc/anatomist/ssu_orc_sequence_item" || _list[i].S == "misc/anatomist/ssu_serpent_sequence_item" || _list[i].S == "misc/anatomist/ssu_unhold_sequence_item" || _list[i].S == "misc/anatomist/ssu_webknecht_sequence_item")
 			    {
 			        _list.remove(i);
 			    }

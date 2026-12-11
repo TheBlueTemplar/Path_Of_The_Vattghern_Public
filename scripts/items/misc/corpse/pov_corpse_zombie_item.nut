@@ -5,7 +5,7 @@ this.pov_corpse_zombie_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.pov_corpse_item.create();
 		this.m.ID = "supplies.pov_corpse_zombie";
 		this.m.Name = "Wiederganger Corpse";
-		this.m.Description = "It is rare to find a wiederganger corpse in a useable condition.  Many fall to pieces or are mosly piles of rotten flesh filled with worms.\n\nA skilled medicus may be able to extract useful materials from it.  However, already mostly decayed, it will not last much longer.";
+		this.m.Description = "It is rare to find a wiederganger corpse in a useable condition.  Many fall to pieces or are mostly piles of rotten flesh filled with worms.\n\nA skilled medicus may be able to extract useful materials from it.  However, already mostly decayed, it will not last much longer.";
 		this.m.Icon = "consumables/pov_corpse_zombie.png";
 		this.m.Value = 20;
 		this.m.GoodForDays = 7;

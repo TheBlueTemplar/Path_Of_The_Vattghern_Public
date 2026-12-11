@@ -14,12 +14,13 @@
 			"Prevents sickness and accidents due to terrain"
 		];
 
-		this.addSkillRequirement("Have at least one of the following backgrounds: Wildman/Wildwoman, Hunter, Lumberjack, Ranger, Master Archer, Vattghern (trait)", [
+		this.addSkillRequirement("Have at least one of the following backgrounds: Wildman/Wildwoman, Hunter, Lumberjack, Ranger, Warden, Master Archer, Vattghern (trait)", [
 			"background.wildman",
 			"background.hunter",
 			"background.lumberjack",
 			"background.legend_ranger",
 			"background.legend_commander_ranger",
+			"background.legend_warden",
 			"background.legend_master_archer",
 			"background.legend_companion_melee",
 			"background.legend_companion_ranged",

@@ -7,7 +7,7 @@ this.pov_reading_notes <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "special.pov_reading_notes";
 		this.m.Name = "Reading Notes";
-		this.m.Description = "Notes on spare paper. Contain simple letters, tied to sketches of objects, some simple words, simple grammar rules and even some exercises. With the help of an educated fellow, and some spare time, one could learn to read using this, though the process wouldnt necessarily be pleasant.";
+		this.m.Description = "Notes on spare paper. Contain simple letters, tied to sketches of objects, some simple words, simple grammar rules and even some exercises. With the help of an educated fellow, and some spare time, one could learn to read using this, though the process wouldn't necessarily be pleasant.";
 		this.m.Icon = "special/pov_reading_notes.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -51,7 +51,7 @@ this.pov_reading_notes <- this.inherit("scripts/items/item", {
         if (educated.len() == 0)
         {
         	::Sound.play("sounds/scribble.wav", ::Const.Sound.Volume.Inventory);
-        	::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::Legends.tooltip("There is noone to teach this character to read."));
+        	::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::Legends.tooltip("There is no one to teach this character to read."));
         	return false;
         }
 

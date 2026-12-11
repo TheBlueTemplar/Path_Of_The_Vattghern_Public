@@ -7,7 +7,7 @@ this.pov_steel_buckler_shield <- this.inherit("scripts/items/shields/shield", {
 		this.shield.create();
 		this.m.ID = "shield.pov_steel_buckler";
 		this.m.Name = "Steel Buckler";
-		this.m.Description = "A small shield, made primarily of steel. Despire the material, it remains relatively light due to its small size, and can be very useful with parrying attacks while able to take a beating. Can also be used as a blunt instrument.";
+		this.m.Description = "A small shield, made primarily of steel. Despite the material, it remains relatively light due to its small size, and can be very useful with parrying attacks while able to take a beating. Can also be used as a blunt instrument.";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variants = [
@@ -57,11 +57,8 @@ this.pov_steel_buckler_shield <- this.inherit("scripts/items/shields/shield", {
 			this.m.PrimaryOffhandAttack = ::MSU.asWeakTableRef(_skill);
 		}.bindenv(this));
 
-		::Legends.Effects.grant(this, ::Legends.Effect.LegendBuckler, function(_effect) {
-			_effect.m.Order = this.Const.SkillOrder.UtilityTargeted + 1;
-			_effect.m.DefenseSingleEnemy = 15; // 3 increase
-			_effect.m.DefenseTwoEnemies = 8; // 2 increase
-			_effect.m.DefenseThreeEnemies = 5; // 1 increase
+		::Legends.Effects.grant(this, ::Legends.Effect.LegendBucklerDefense, function(_effect) {
+			_effect.m.Bonus = 7;
 			_effect.setItem(this);
 			this.m.SkillPtrs.push(_effect);
 		}.bindenv(this));

@@ -88,13 +88,13 @@ this.pov_rotten_flesh_bag <- this.inherit("scripts/items/ammo/ammo", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "User has [color=" + this.Const.UI.Color.NegativeValue + "]-8[/color] Resolve, due to the ammo\'s sickening stench."
+			text = "User has [color=" + this.Const.UI.Color.NegativeValue + "]-5[/color] Resolve, due to the ammo\'s sickening stench."
 		});
 		result.push({
 			id = 7,
 			type = "text",
 			icon = "ui/icons/ranged_skill.png",
-			text = "Deals [color=" + this.Const.UI.Color.NegativeValue + "]-12%[/color] Ranged Damage, with [color=" + this.Const.UI.Color.NegativeValue + "]-25%[/color] Effectiveness against armor"
+			text = "Deals [color=" + this.Const.UI.Color.NegativeValue + "]-10%[/color] Ranged Damage, with [color=" + this.Const.UI.Color.NegativeValue + "]-15%[/color] Effectiveness against armor"
 		});
 
 		return result;

@@ -4,6 +4,7 @@
 		__original();
 		this.m.Condition -= 10.0;
 		this.m.ConditionMax -= 10.0;
+		this.m.StaminaModifier -= 2;
 		this.m.ArmorDamageMult += 0.10;
 	}
 
@@ -28,7 +29,7 @@
 
 	q.onAnySkillUsed = @(__original) function (_skill, _targetEntity, _properties) {
 		__original(_skill, _targetEntity, _properties);
-		if (_skill != null && _skill.getID() == "actives.knock_out") {
+		if (_skill != null && _skill.getItem() == this && _skill.getID() == "actives.knock_out") {
 			_properties.DamageTotalMult *= 1.20;
 		}
 	}

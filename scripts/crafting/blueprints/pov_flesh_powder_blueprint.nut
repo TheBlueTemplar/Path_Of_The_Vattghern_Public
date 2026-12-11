@@ -4,9 +4,8 @@ this.pov_flesh_powder_blueprint <- this.inherit("scripts/crafting/blueprint", {
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_flesh_powder";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/ammo/pov_rotten_flesh_bag");
-		this.m.Cost = 200;
+		this.m.Cost = 160;
 		local ingredients = [
 			{
 				Script = "scripts/items/ammo/powder_bag",
@@ -22,14 +21,9 @@ this.pov_flesh_powder_blueprint <- this.inherit("scripts/crafting/blueprint", {
 			}
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/perks/perk_legend_potion_brewer"
-				]
-			}
-		];
-		this.initSkills(skills);
+		this.initSkills([
+			::Legends.Professions.new(::Legends.Profession.LegendAlchemy)
+		]);
 	}
 
 	function onCraft( _stash )

@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/skills/actives/legend_holyflame_skill", function ( q ) {
+::TLW.HooksMod.hook("scripts/skills/actives/legend_holy_flame_skill", function ( q ) {
 
 	q.create = @(__original) function()
 	{

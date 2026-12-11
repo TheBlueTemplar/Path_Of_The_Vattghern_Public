@@ -5,7 +5,7 @@ this.pov_autopsy_mummy_item <- this.inherit("scripts/items/misc/anatomist/anatom
 		this.anatomist_potion_item.create();
 		this.m.ID = "misc.pov_autopsy_mummy_item";
 		this.m.Name = "Embalmed Experiment";
-		this.m.Description = "An anatomist or an alchemist can attempt to recreate part of the curse that animated this enbalmed.";
+		this.m.Description = "An anatomist or an alchemist can attempt to recreate part of the curse that animated this embalmed corpse.";
 		this.m.IconLarge = "";
 		this.m.Icon = "consumables/pov_autopsy_mummy.png";
 		this.m.Value = 300;

@@ -5,7 +5,7 @@ this.pov_corpse_necro_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		this.pov_corpse_item.create();
 		this.m.ID = "supplies.pov_corpse_necro";
 		this.m.Name = "Necromancer Corpse";
-		this.m.Description = "Upon close examination, it is revealed that this human is actually infliced with the same plague as the wiederganger.  Other than the pale, waxy skin, it is in relatively good condition, and appears like it can last unnaturally long without rotting.\n\nOn the inside, this corpse is almost completely filled with worms.  There appears to be a larger red worm among them. A skilled medicus may be able to extract it.";
+		this.m.Description = "Upon close examination, it is revealed that this human is actually afflicted with the same plague as the wiederganger.  Other than the pale, waxy skin, it is in relatively good condition, and appears like it can last unnaturally long without rotting.\n\nOn the inside, this corpse is almost completely filled with worms.  There appears to be a larger red worm among them. A skilled medicus may be able to extract it.";
 		this.m.Icon = "consumables/pov_corpse_necro.png";
 		this.m.GoodForDays = 30;
 	}
@@ -34,7 +34,7 @@ this.pov_corpse_necro_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		result.push({
 			id = 11,
 			type = "text",
-			text = "This necromancer appears human, but he is not anymore.  Likely they fell victim to one of their own bizzare experiments and wicked magic.\n\nIt is mostly undecayed and possesses an extreme intelligence, able to control and strengthen the lesser wiederganger around it and endlessly reanimate them after they have fallen. \n\n Other weidergangers are naturally drawn to it, trying to shield it from any threat, and curiously, the source of the weiderganger curse seems much more dominant in them."
+			text = "This necromancer appears human, but he is not anymore.  Likely they fell victim to one of their own bizarre experiments and wicked magic.\n\nIt is mostly undecayed and possesses an extreme intelligence, able to control and strengthen the lesser wiederganger around it and endlessly reanimate them after they have fallen. \n\n Other weidergangers are naturally drawn to it, trying to shield it from any threat, and curiously, the source of the weiderganger curse seems much more dominant in them."
 		});
 		result.push({
 			id = 67,

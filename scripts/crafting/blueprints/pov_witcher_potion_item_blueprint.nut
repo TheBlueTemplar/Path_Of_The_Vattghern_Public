@@ -4,9 +4,8 @@ this.pov_witcher_potion_item_blueprint <- this.inherit("scripts/crafting/bluepri
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_witcher_potion_item";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/misc/anatomist/pov_witcher_potion_item_preview");
-		this.m.Cost = 450;
+		this.m.Cost = 360;
 		local ingredients = [
 			{
 				Script = "scripts/items/misc/pov_distilled_alcohol_item",//craftable from 2 alcoholic items

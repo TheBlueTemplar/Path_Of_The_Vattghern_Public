@@ -5,8 +5,8 @@ this.pov_enemy_mutation_orc <- this.inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.pov_enemy_mutation_orc";
-		this.m.Name = "[color="+ ::Const.UI.Color.povEnemyMutation + "] Orcish Agression [/color]";
-		this.m.Description = "This enemy has some properties of an Orc! They are much more agressive, and deal more damage, at the cost of their defences.";
+		this.m.Name = "[color="+ ::Const.UI.Color.povEnemyMutation + "] Orcish Aggression [/color]";
+		this.m.Description = "This enemy has some properties of an Orc! They are much more aggressive and deal more damage, at the cost of their defences.";
 		this.m.Icon = "skills/pov_orcber_mutant.png";
 		this.m.IconMini = "pov_mini_orcber_mutant";
 		this.m.Type = this.Const.SkillType.StatusEffect;
@@ -16,7 +16,7 @@ this.pov_enemy_mutation_orc <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "They are much more agressive, and deal more damage, at the cost of their defences.";
+		return "They are much more aggressive and deal more damage, at the cost of their defences.";
 	}
 
 	function getTooltip()

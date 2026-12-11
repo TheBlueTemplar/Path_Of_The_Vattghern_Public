@@ -5,7 +5,7 @@ this.pov_silver_ingots_item <- this.inherit("scripts/items/trade/trading_good_it
 		this.trading_good_item.create();
 		this.m.ID = "misc.pov_silver_ingots";
 		this.m.Name = "Silver Ingots";
-		this.m.Description = "Silver smolten and cast into ingots for easy transportation. Traders will pay good coin for this.";
+		this.m.Description = "Silver molten and cast into ingots for easy transportation. Traders will pay good coin for this.";
 		this.m.Icon = "trade/pov_inventory_trade_silver_bars.png";
 		this.m.Culture = this.Const.World.Culture.Neutral;
 		this.m.ProducingBuildings = [

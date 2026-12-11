@@ -125,7 +125,6 @@ this.pov_raise_banner <- this.inherit("scripts/skills/skill", {
 			{
 				::Legends.Effects.remove(a, ::Legends.Effect.Sleeping);
 				::Legends.Effects.remove(a, ::Legends.Effect.Charmed);
-				::Legends.Effects.remove(a, ::Legends.Effect.LegendIntenselyCharmed);
 			}
 
 			// Distance-scaled moraleCheck value: -5 per tile

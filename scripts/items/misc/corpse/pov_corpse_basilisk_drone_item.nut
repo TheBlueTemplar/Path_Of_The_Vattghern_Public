@@ -36,7 +36,7 @@ this.pov_corpse_basilisk_drone_item <- this.inherit("scripts/items/misc/corpse/p
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The Basilisk is a cruel joke of nature, a beast that mocks the world with the shape not much different from a chicken but the malice of something far worse.\n\n Its feathers are as hard as lamellar, its eyes gleam with vile cunning, and its jagged beak strikes with the precision of a huntsman’s arrow on the poor pray's head.\n\n While not as big and intimindating as larger basilisk, its lethality should never be underestimated. "
+			text = "The Basilisk is a cruel joke of nature, a beast that mocks the world with the shape not much different from a chicken but the malice of something far worse.\n\n Its feathers are as hard as lamellar, its eyes gleam with vile cunning, and its jagged beak strikes with the precision of a huntsman’s arrow on the poor pray's head.\n\n While not as big and intimidating as larger basilisk, its lethality should never be underestimated. "
 		});
 
 		result.push({

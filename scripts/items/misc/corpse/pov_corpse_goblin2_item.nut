@@ -35,7 +35,7 @@ this.pov_corpse_goblin2_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "The Shaman are rare, highly intelligent goblins.  They rule goblin society alongside of the overseers.\n\nShaman have an affinity for nature magic.  They can call forth vines to entagle their foes or summon swarms of bees to attack them."
+			text = "The Shaman are rare, highly intelligent goblins.  They rule goblin society alongside of the overseers.\n\nShaman have an affinity for nature magic.  They can call forth vines to entangle their foes or summon swarms of bees to attack them."
 		});
 		
 		result.push({

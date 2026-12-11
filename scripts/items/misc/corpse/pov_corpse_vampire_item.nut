@@ -35,7 +35,7 @@ this.pov_corpse_vampire_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The necrosavant is an entity that preys upon the living, drinking their blood, to sustain themselves.  As long as they can feed, they are essentially immortal.\n\nTheir appearance can vary, passing as human when fully fed, to a dessicated corpse when starved."
+			text = "The necrosavant is an entity that preys upon the living, drinking their blood, to sustain themselves.  As long as they can feed, they are essentially immortal.\n\nTheir appearance can vary, passing as human when fully fed, to a desiccated corpse when starved."
 		});
 		
 		result.push({

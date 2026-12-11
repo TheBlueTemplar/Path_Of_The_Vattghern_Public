@@ -37,25 +37,25 @@ this.pov_flesh_golem_buff_effect <- this.inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] hitpoint bonus."
+				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+15%[/color] hitpoint bonus."
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+10[/color] melee attack."
+				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+4[/color] melee attack."
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] damage resistance."
+				text = "Takes [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color] less regular damage from non-fire hits."
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/pov_fire.png",
-				text = "Takes [color=" + this.Const.UI.Color.NegativeValue + "]+65%[/color] more fire damage."
+				text = "Takes [color=" + this.Const.UI.Color.NegativeValue + "]30%[/color] more fire damage."
 			}
 
 		];
@@ -70,24 +70,20 @@ this.pov_flesh_golem_buff_effect <- this.inherit("scripts/skills/skill", {
 	function onUpdate( _properties )
 	{
 		// Buffs
-		_properties.HitpointsMult *= 1.35;
-		_properties.MeleeSkill += 8;
+		_properties.HitpointsMult *= 1.15;
+		_properties.MeleeSkill += 4;
 		_properties.Threat += 3;
 		// Debuffs
 		_properties.MeleeDefense -= 5;
 		_properties.RangedDefense -= 8;
 		_properties.Initiative -= 10;
-		// Takes more fire dmg
 	}
 
 	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )
 	{
-		_properties.DamageReceivedRegularMult *= 0.90;
-
-		// Fire Damage Taken Debuff
-		if (_hitInfo.DamageType == this.Const.Damage.DamageType.Burning)
+		if (_hitInfo.DamageType != this.Const.Damage.DamageType.Burning)
 		{
-			_properties.DamageReceivedRegularMult *= 1.65;
+			_properties.DamageReceivedRegularMult *= 0.90;
 		}
 	}
 

@@ -52,26 +52,13 @@ this.pov_extremophile_trait <- this.inherit("scripts/skills/traits/character_tra
 		];
 	}
 
-	function onAdded()
-	{
-		// Actual edit of value in character_background.nut hook
-		// Yes, its super hacky, ik
-		if(::World.State.getPlayer() != null)
-		{
-			// +2%
-			local actor = this.getContainer().getActor();
-			if(actor.getFaction() == this.Const.Faction.Player)
-			{
-				actor.getBackground().m.Modifiers.Terrain[12] += 0.0150;
-				actor.getBackground().m.Modifiers.Terrain[14] += 0.0150;
-				actor.getBackground().m.Modifiers.Terrain[17] += 0.0150;
-				actor.getBackground().m.Modifiers.Terrain[18] += 0.0150;
-			}
-		}
-	}
-
 	function onUpdate( _properties )
 	{
+		_properties.Modifiers.Terrain.Snow += 0.0150;
+		_properties.Modifiers.Terrain.Tundra += 0.0150;
+		_properties.Modifiers.Terrain.Desert += 0.0150;
+		_properties.Modifiers.Terrain.Oasis += 0.0150;
+
 		if (!this.getContainer().getActor().isPlacedOnMap())
 		{
 			// If not in battle, then this should be a trait and not a status effect

@@ -23,9 +23,9 @@
 				this.m.IconDisabled = "skills/pov_active_silver_mordhau_sw.png";
 				this.m.Overlay = "pov_active_silver_mordhau";
 			} else {
-				this.m.Icon = "skills/active_mordhau.png";
-				this.m.IconDisabled = "skills/active_mordhau_bw.png";
-				this.m.Overlay = "active_mordhau";
+				this.m.Icon = "skills/legend_mordhau.png";
+				this.m.IconDisabled = "skills/legend_mordhau_bw.png";
+				this.m.Overlay = "legend_mordhau";
 			}
 		}
 	}

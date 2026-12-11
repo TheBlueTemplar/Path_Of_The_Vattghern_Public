@@ -62,7 +62,7 @@ this.pov_spider_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 				id = 11,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = "Attacks with any weapon deal [color=" + this.Const.UI.Color.PositiveValue + "]+16%[/color] damage to a poisoned enemy, but [color=" + this.Const.UI.Color.NegativeValue + "]-5%[/color] damage to an enemy that is not poisoned."
+				text = "Attacks with any weapon deal [color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] damage to a poisoned enemy, but [color=" + this.Const.UI.Color.NegativeValue + "]-5%[/color] damage to an enemy that is not poisoned."
 			},
 		];
 		return ret;
@@ -110,7 +110,7 @@ this.pov_spider_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 
 		if (_targetEntity.getSkills().getSkillByID("effects.pov_mutant_poison") != null || _targetEntity.getSkills().getSkillByID("effects.pov_vattghern_poison") != null || _targetEntity.getSkills().getSkillByID("effects.spider_poison") != null || _targetEntity.getSkills().getSkillByID("effects.goblin_poison") != null || _targetEntity.getSkills().getSkillByID("effects.legend_basilisk_poison") != null || _targetEntity.getSkills().getSkillByID("effects.pov_vattghern_upgraded_poison") != null || _targetEntity.getSkills().getSkillByID("effects.pov_stench") != null || _targetEntity.getSkills().getSkillByID("effects.pov_weak_stench") != null)
 		{
-			_properties.DamageRegularMult *= 1.16;
+			_properties.DamageRegularMult *= 1.20;
 		}else{
 			_properties.DamageRegularMult *= 0.95;
 		}

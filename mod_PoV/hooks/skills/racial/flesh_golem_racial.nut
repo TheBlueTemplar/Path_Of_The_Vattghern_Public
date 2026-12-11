@@ -6,7 +6,7 @@
 
 		if (_hitInfo.DamageType == this.Const.Damage.DamageType.Burning)
 		{
-			_properties.DamageReceivedRegularMult *= 1.30;
+			_properties.DamageReceivedTotalMult *= 1.30;
 		}
 	}
 });

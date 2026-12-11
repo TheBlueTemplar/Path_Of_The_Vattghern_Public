@@ -30,8 +30,8 @@ this.pov_enemy_mutation_direwolf <- this.inherit("scripts/skills/skill", {
 			return 0;
 		}
 
-		local armorFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Body);
-		local helmetFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Head);
+		local armorFatPen = actor.getItems().getStaminaModifier([::Const.ItemSlot.Body]);
+		local helmetFatPen = actor.getItems().getStaminaModifier([::Const.ItemSlot.Head]);
 		local totalPen = armorFatPen + helmetFatPen;
 		local penalty = totalPen * 0.30;
 		return penalty;

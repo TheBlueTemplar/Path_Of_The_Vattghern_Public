@@ -16,7 +16,7 @@ this.pov_alp_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Unnatural Vision[/color]: This character\'s eyes have mutated to respond faster and more drastically to low light environments. As a result, they have night vision nearly on par with their sight during the day.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Hardened Skin[/color]: This character appears to have increased resistance against ranged weapon attacks.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Third Eye[/color]: This character has developed the ability to percieve their surroundings. While the character can now peek into the uknown, they suddenly show a struggle to recall some of their memory. \n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Mutated Lungs[/color]: This character\'s lungs have mutated to assist in filtering contaminants in harmful environments. This filtering process stresses the lungs ever so slightly though.";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Unnatural Vision[/color]: This character\'s eyes have mutated to respond faster and more drastically to low light environments. As a result, they have night vision nearly on par with their sight during the day.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Hardened Skin[/color]: This character appears to have increased resistance against ranged weapon attacks.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Third Eye[/color]: This character has developed the ability to perceive their surroundings. While the character can now peek into the unknown, they suddenly show a struggle to recall some of their memory. \n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Mutated Lungs[/color]: This character\'s lungs have mutated to assist in filtering contaminants in harmful environments. This filtering process stresses the lungs ever so slightly though.";
 	}
 
 	function getTooltip()
@@ -54,7 +54,7 @@ this.pov_alp_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Only take [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color] of damage inflicted by harmful miasmas"
+				text = "Only take [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color] of damage inflicted by harmful miasmas"
 			},
 			{
 				id = 11,
@@ -138,7 +138,7 @@ this.pov_alp_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 		// Buffs
 		_properties.IsAffectedByRain = false;
 		_properties.IsAffectedByNight = false;
-		_properties.IsResistantToMiasma = true;
+		_properties.DamageReceivedMiasmaMult *= 0.10;
 		_properties.Vision += 2;
 		// Debuffs
 		_properties.XPGainMult *= 0.90;

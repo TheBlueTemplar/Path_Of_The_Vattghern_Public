@@ -1,4 +1,25 @@
 ::mods_hookNewObject("ui/screens/tooltip/tooltip_events", function(o){
+	local appendCampUpgradeWarning = function (_tooltip)
+	{
+		if (_tooltip == null) return _tooltip;
+
+		foreach (row in _tooltip)
+		{
+			if (row.type != "description") continue;
+
+			row.text += "\n\n[color=" + ::Const.UI.Color.povTooltipRed + "]You can choose up to " + ::TLW.CampUpgradePurchaseLimit + " camping upgrades. Decisions made are final, you have to be selective about what upgrades you want.[/color]";
+			break;
+		}
+		return _tooltip;
+	};
+
+	local onQueryFollowerTooltipData = o.onQueryFollowerTooltipData;
+	o.onQueryFollowerTooltipData = function (_followerID)
+	{
+		local tooltip = onQueryFollowerTooltipData(_followerID);
+		return typeof _followerID == "integer" ? appendCampUpgradeWarning(tooltip) : tooltip;
+	};
+
 	
     local pov_general_queryUIElementTooltipData = o.general_queryUIElementTooltipData;
     o.general_queryUIElementTooltipData = function (_entityId, _elementId, _elementOwner)
@@ -6,6 +27,28 @@
 		
         switch (_elementId)
         {
+			case "world-town-screen.hire-dialog-module.PurchaseCampToolsButton":
+				return appendCampUpgradeWarning(pov_general_queryUIElementTooltipData(_entityId, _elementId, _elementOwner));
+
+            case "character-screen.right-panel-header-module.PerkPlanScreenBooks":
+            case "character-screen.right-panel-header-module.PerkPlanScreenScrolls":
+            {
+                local tooltip = pov_general_queryUIElementTooltipData(_entityId, _elementId, _elementOwner);
+                if (!::TLW.hasFOTN && tooltip != null)
+                {
+                    foreach (row in tooltip)
+                    {
+                        if (row.type == "description")
+                        {
+                            row.text = _elementId == "character-screen.right-panel-header-module.PerkPlanScreenBooks"
+                                ? "This character's PoV Skill Book limit and how much of it has been used. Ancient Scrolls also count toward this limit."
+                                : "Number of Ancient Scrolls and other scrolls read by this character. Older PoV saves record Ancient Scrolls in the book count.";
+                        }
+                    }
+                }
+                return tooltip;
+            }
+
             // Combat Difficulties
             case "menu-screen.new-campaign.EasyDifficulty":
             return [
@@ -17,7 +60,7 @@
                 {
                     id = 2,
                     type = "description", //Enemy scaling is same as normal, but 25% easier per bro.
-                    text = "We all start somewhere.\n\n Enemy scaling rarely matches your own company strength one-to-one, often giving you an innate advantage in battles. Your fighters will gain bonus experience and retreating from battle is easier and less risky. You have a slight base positive hitchance modifier while your enemies have a negative one.\n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Combat difficulty affects most mechanics of PoV. On beginner difficulty, most effects buffing enemies will not appear, while enemy mutations will be very rare. Coprse and mutagen drop rates are also increased. It is earier to make a vattghern. [/color]\n\nRecommended for players new to the game or still learning."
+                    text = "We all start somewhere.\n\n Enemy scaling rarely matches your own company strength one-to-one, often giving you an innate advantage in battles. Your fighters will gain bonus experience and retreating from battle is easier and less risky. You have a slight base positive hitchance modifier while your enemies have a negative one.\n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Combat difficulty affects most mechanics of PoV. On beginner difficulty, most effects buffing enemies will not appear, while enemy mutations will be very rare. Corpse and mutagen drop rates are also increased. It is easier to make a vattghern. [/color]\n\nRecommended for players new to the game or still learning."
                 }
             ];
 
@@ -59,7 +102,7 @@
                 {
                     id = 2,
                     type = "description",
-                    text = "[color="+ ::Const.UI.Color.povTooltipGray +"](Same as Legendary Difficulty)[/color] Evil lurks in every corner — this is where legends are forged.\n\n All enemies gain new perks, some have new effects entirely. Scaling and mechanics is about that of Expert early game, but will rapidly increase mid-late game. Expect to see more champions earlier and harder enemies much sooner — along with the the experience and equipment they bring... \n\n [color="+ ::Const.UI.Color.povTooltipRed +"] Combat difficulty affects many different mechanics of PoV. Death March is the \"hard\" mode of this mod. Most drop chances are lower, it is harder to get a vattghern, and enemy mutations will appear much more often! Xp gain is reduced by 15%. This is meant to be hard, so only complain if it isn\'t! [/color]\n\n Recommended for those who enjoy a tactical challenge and can accept losses for a greater good."
+                    text = "[color="+ ::Const.UI.Color.povTooltipGray +"](Same as Legendary Difficulty)[/color] Evil lurks in every corner — this is where legends are forged.\n\n All enemies gain new perks, some have new effects entirely. Scaling and mechanics is about that of Expert early game, but will rapidly increase mid-late game. Expect to see more champions earlier and harder enemies much sooner — along with the experience and equipment they bring... \n\n [color="+ ::Const.UI.Color.povTooltipRed +"] Combat difficulty affects many different mechanics of PoV. Death March is the \"hard\" mode of this mod. Most drop chances are lower, it is harder to get a vattghern, and enemy mutations will appear much more often! Xp gain is reduced by 15%. This is meant to be hard, so only complain if it isn\'t! [/color]\n\n Recommended for those who enjoy a tactical challenge and can accept losses for a greater good."
                 }
             ];
 
@@ -102,7 +145,7 @@
                 {
                     id = 2,
                     type = "description",
-                    text = "The economic difficulty Legends is balanced around. You will need to plan ahead and budget accordingly.\n\n You will only have a base healing and repair rate of 25% outside camp. \nDeserters will take their equipment with them. \n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Economic difficulty is tweaked in PoV. \"Expert\" difficulty has significant nerfs. Get 10% worse prices and contract payments. Tryouts cost 15% more. Hiring and Wages are increased by 10%. Barter is 5% weaker. Stash and Resource capacity is also smaller.[/color] \n\nRecommended for those who want to experience Legends and PoV as orginally intended."
+                    text = "The economic difficulty Legends is balanced around. You will need to plan ahead and budget accordingly.\n\n You will only have a base healing and repair rate of 25% outside camp. \nDeserters will take their equipment with them. \n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Economic difficulty is tweaked in PoV. \"Expert\" difficulty has significant nerfs. Get 10% worse prices and contract payments. Tryouts cost 15% more. Hiring and Wages are increased by 10%. Barter is 5% weaker. Stash and Resource capacity is also smaller.[/color] \n\nRecommended for those who want to experience Legends and PoV as originally intended."
                 }
             ];
 

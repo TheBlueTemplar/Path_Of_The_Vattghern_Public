@@ -17,7 +17,7 @@ this.pov_ranged_split_shield_skill <- this.inherit("scripts/skills/actives/throw
 		this.throw_axe.create();
 		this.m.ID = "actives.pov_ranged_split_shield";
 		this.m.Name = "Split Shield (Ranged)";
-		this.m.Description = "Hurl a throwing axe at a target\'s shield, to reder it unusable. Targets with a shield will always be hit. Targeting others will work similarly to the normal \"Throw Axe\" skills. Can not be used while engaged in melee.";
+		this.m.Description = "Hurl a throwing axe at a target\'s shield, to render it unusable. Targets with a shield will always be hit. Targeting others will work similarly to the normal \"Throw Axe\" skills. Can not be used while engaged in melee.";
 		this.m.Icon = "skills/pov_active_smash_shield_ranged.png";
 		this.m.IconDisabled = "skills/pov_active_smash_shield_ranged_sw.png";
 		this.m.Overlay = "pov_active_smash_shield_ranged";

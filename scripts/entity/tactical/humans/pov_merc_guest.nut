@@ -209,7 +209,7 @@ this.pov_merc_guest <- this.inherit("scripts/entity/tactical/player", {
 			[1, ::Legends.Outfit.traze_northern_mercenary_outfit_00],
 		];
 
-		foreach( item in this.Const.World.Common.pickOutfit(outfits, armor, helm) )
+		foreach( item in ::Legends.Items.pickOutfit(outfits, armor, helm) )
 		{
 			this.m.Items.equip(item)
 		}

@@ -78,7 +78,7 @@ this.pov_armor_changes_special <- this.inherit("scripts/skills/skill", {
 			    id = 11,
 			    type = "text",
 			    icon = "ui/icons/armor_body.png",
-			    text = "This character\'s armor is curently [color=" + this.Const.UI.Color.PositiveValue + "]Untouched[/color], providing [color=" + this.Const.UI.Color.PositiveValue + "]Maximum Protection[/color], with no penalties."
+			    text = "This character\'s armor is currently [color=" + this.Const.UI.Color.PositiveValue + "]Untouched[/color], providing [color=" + this.Const.UI.Color.PositiveValue + "]Maximum Protection[/color], with no penalties."
 			});
 			//this.m.Name = "Armor Protection (Untouched)";
 		}

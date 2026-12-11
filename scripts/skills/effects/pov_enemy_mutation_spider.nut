@@ -16,7 +16,7 @@ this.pov_enemy_mutation_spider <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This eneny has some properties of a spider! They can poison their enemies, and deal more damage to them while they are poisoned.";
+		return "This enemy has some properties of a spider! They can poison their enemies, and deal more damage to them while they are poisoned.";
 	}
 
 	function getTooltip()

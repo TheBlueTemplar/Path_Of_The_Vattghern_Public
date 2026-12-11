@@ -65,7 +65,7 @@ this.pov_merc_ranged_guest <- this.inherit("scripts/entity/tactical/player", {
 			::Legends.Perks.grant(this, ::Legends.Perk.NineLives);
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
 			::Legends.Perks.grant(this, ::Legends.Perk.LoneWolf);
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendLookout);
+			::Legends.Perks.grant(this, ::Legends.Perk.LegendAlert);
 			::Legends.Perks.grant(this, ::Legends.Perk.Berserk);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendPointBlank);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
@@ -123,7 +123,7 @@ this.pov_merc_ranged_guest <- this.inherit("scripts/entity/tactical/player", {
 		}
 
 
-		this.m.Items.equip(this.Const.World.Common.pickArmor([
+		this.m.Items.equip(::Legends.Items.pickArmor([
 			[1, ::Legends.Armor.Standard.thick_tunic],
 			[1, ::Legends.Armor.Standard.padded_surcoat],
 			[1, ::Legends.Armor.Standard.basic_mail_shirt],
@@ -134,7 +134,7 @@ this.pov_merc_ranged_guest <- this.inherit("scripts/entity/tactical/player", {
 
 		if (this.Math.rand(1, 100) <= 75)
 		{
-			this.m.Items.equip(this.Const.World.Common.pickHelmet([
+			this.m.Items.equip(::Legends.Items.pickHelmet([
 				[1, ::Legends.Helmet.Standard.hood],
 				[1, ::Legends.Helmet.Standard.aketon_cap],
 				[1, ::Legends.Helmet.Standard.full_aketon_cap],

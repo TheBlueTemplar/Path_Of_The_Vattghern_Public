@@ -4,7 +4,7 @@
 	{
 		__original();
 		this.m.Name = "Harsh Weather";
-		this.m.Description = "The current weather conditions obscure vision and make most actions more cubersome, but can protect against fire";
+		this.m.Description = "The current weather conditions obscure vision and make most actions more cumbersome, but can protect against fire";
 		this.m.Icon = "skills/pov_rain_effect.png";
 		this.m.IconMini = "status_effect_35_mini";
 	}

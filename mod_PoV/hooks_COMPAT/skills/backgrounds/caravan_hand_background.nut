@@ -3,6 +3,11 @@
 	q.create = @(__original) function()
 	{
 		__original();
+		if (this.m.PerkTreeDynamic != null)
+		{
+			this.m.PerkTreeDynamic = clone this.m.PerkTreeDynamic;
+			this.m.PerkTreeDynamic.Class = clone this.m.PerkTreeDynamic.Class;
+		}
 		this.m.PerkTreeDynamic.Class.extend([
 			::Const.Perks.ClubClassTree,
 		]);
@@ -32,10 +37,10 @@
 		{
 			return 0;
 		}
-	
-		local armorFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Body);
-		local helmetFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Head);
-		local totalPen = armorFatPen + helmetFatPen;
+		local totalPen = actor.getItems().getStaminaModifier([
+			::Const.ItemSlot.Body,
+			::Const.ItemSlot.Head
+		]);
 		local penalty = totalPen * 0.07;
 		return -1 * penalty; // well its a bonus here DUH
 	}

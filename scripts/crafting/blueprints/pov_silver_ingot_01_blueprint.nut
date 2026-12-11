@@ -4,9 +4,8 @@ this.pov_silver_ingot_01_blueprint <- this.inherit("scripts/crafting/blueprint",
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_silver_ingot_01";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/trade/pov_silver_ingots_item");
-		this.m.Cost = 180;
+		this.m.Cost = 140;
 		local ingredients = [
 			{
 				Script = "scripts/items/loot/silverware_item",
@@ -14,14 +13,9 @@ this.pov_silver_ingot_01_blueprint <- this.inherit("scripts/crafting/blueprint",
 			}
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/perks/perk_legend_tools_spares"
-				]
-			}
-		];
-		this.initSkills(skills);
+		this.initSkills([
+			::Legends.Professions.new(::Legends.Profession.LegendMetalworking)
+		]);
 	}
 
 	function onCraft( _stash )

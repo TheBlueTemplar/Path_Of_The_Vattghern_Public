@@ -113,6 +113,15 @@ this.pov_enemy_mutation_schrat <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
+	function onAnySkillUsed( _skill, _targetEntity, _properties )
+	{
+		local item = _skill.getItem();
+		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Shield))
+		{
+			_properties.DamageTotalMult *= 1.40;
+		}
+	}
+
 	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )
 	{
 		//_properties.DamageReceivedRegularMult *= 0.90;

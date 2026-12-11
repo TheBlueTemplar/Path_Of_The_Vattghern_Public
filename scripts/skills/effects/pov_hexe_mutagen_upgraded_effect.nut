@@ -18,7 +18,7 @@ this.pov_hexe_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Irresistible Bargains[/color]: This character’s silver tongue secures the best trade deals and lowers the cost of hiring fresh recruits. Tryout fees are reduced, and more candidates become available. In combat, the same charisma can be used to inspire an ally or hinder an enemy.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Thread of Fate[/color]: Attacks against this character often falter at the last moment, as if fate itself intervenes to turn aside deadly blows.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "] Fortune[/color]: This character no longer appears to be a magnet of misfortune. It is questinable though, how did this come to pass...";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Irresistible Bargains[/color]: This character’s silver tongue secures the best trade deals and lowers the cost of hiring fresh recruits. Tryout fees are reduced, and more candidates become available. In combat, the same charisma can be used to inspire an ally or hinder an enemy.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Thread of Fate[/color]: Attacks against this character often falter at the last moment, as if fate itself intervenes to turn aside deadly blows.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "] Fortune[/color]: This character no longer appears to be a magnet of misfortune. It is questionable though, how did this come to pass...";
 	}
 
 	function getTooltip()
@@ -143,7 +143,7 @@ this.pov_hexe_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		this.World.State.getPlayer().calculateBarterMult();
+		this.World.State.getPlayer().calculateHaggleMult();
 	}
 
 	function onRemoved()
@@ -153,7 +153,7 @@ this.pov_hexe_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		this.World.State.getPlayer().calculateBarterMult();
+		this.World.State.getPlayer().calculateHaggleMult();
 	}
 
 });

@@ -1,11 +1,11 @@
-::TLW.HooksMod.hook("scripts/skills/effects/legend_dual_wield_effect", function (q) {
+::TLW.HooksMod.hook("scripts/skills/effects/legend_dual_wielding_effect", function (q) {
 
 // Reverts fotn changes on dw (optional)
 	q.create = @(__original) function()
 	{
 		if(::TLW.FotnTweaks)
 		{
-			::Legends.Effects.onCreate(this, ::Legends.Effect.LegendDualWield);
+			::Legends.Effects.onCreate(this, ::Legends.Effect.LegendDualWielding);
 			this.m.Name = "Dual Wielding";
 			this.m.Description = "This character is wielding two weapons at once. The weight of the other weapon increases fatigue costs and reduces accuracy.";
 			this.m.Icon = "skills/status_effect_75.png";

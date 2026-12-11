@@ -1,3 +1,14 @@
+// Shared human stat ranges before background adjustments.
+local baseAttributes = ::Legends.Backgrounds.BaseAttr.Default;
+baseAttributes.Hitpoints = [55, 65];
+baseAttributes.Bravery = [35, 40];
+baseAttributes.Stamina = [95, 105];
+baseAttributes.MeleeSkill = [45, 55];
+baseAttributes.RangedSkill = [35, 45];
+baseAttributes.MeleeDefense = [-1, 5];
+baseAttributes.RangedDefense = [-1, 5];
+baseAttributes.Initiative = [90, 110];
+
 // Backgrounds Groups (I now use in contracts, potential recruits. Likely usable in events too?)
 ::Const.PovSoldierBackgrounds <- [
 	"legend_noble_shield",

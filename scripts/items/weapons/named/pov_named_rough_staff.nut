@@ -87,7 +87,7 @@ this.pov_named_rough_staff <- this.inherit("scripts/items/weapons/named/named_we
 		knockOut.m.IsStaffKnockOut = true;
 		this.addSkill(knockOut);
 
-		::Legends.Actives.grant(this, ::Legends.Active.LegendStaffRiposte);
+		::Legends.Actives.grant(this, ::Legends.Active.Riposte);
 	}
 
 });

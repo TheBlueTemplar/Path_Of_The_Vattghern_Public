@@ -14,7 +14,7 @@
 
 		this.m.FatigueCostMult = _properties.IsSpecializedInThrowing ? this.Const.Combat.WeaponSpecFatigueMult : 1.0;
 		this.m.AdditionalAccuracy = 20 + this.m.Item.getAdditionalAccuracy();
-		this.m.ActionPointCost = this.getContainer().hasPerk(::Legends.Perk.LegendAmbidextrous) ? 3 : 4;
+		this.m.ActionPointCost = 3;
 		this.m.DistractedChance = _properties.IsSpecializedInDaggers ? 50 : 25;
 
 		if (this.getContainer().hasPerk(::Legends.Perk.LegendAmbidextrous) || _properties.IsSpecializedInDaggers)

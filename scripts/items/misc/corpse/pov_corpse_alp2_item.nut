@@ -35,7 +35,7 @@ this.pov_corpse_alp2_item <- this.inherit("scripts/items/misc/corpse/pov_corpse_
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The demon alp is the king of nightmares. It is much stronger than a normal alp and has large horns grownig out of every part of its body.\n\nIt only appears in this world at night and feeds on the fear of its victims."
+			text = "The demon alp is the king of nightmares. It is much stronger than a normal alp and has large horns growing out of every part of its body.\n\nIt only appears in this world at night and feeds on the fear of its victims."
 		});
 
 		result.push({

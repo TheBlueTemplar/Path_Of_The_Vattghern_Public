@@ -39,7 +39,7 @@ this.pov_psychopath_vs_cannibal_camp_encounter <- this.inherit("scripts/encounte
 
                 _event.m.cannibal.improveMood(0.5, "Had a great \"conversation\"");
                 _event.m.psycho.improveMood(0.5, "Had a great \"conversation\"");
-                _event.m.OtherGuy.worsenMood(0.5, "Overheard a \"great\" \"coversation\"");
+                _event.m.OtherGuy.worsenMood(0.5, "Overheard a \"great\" \"conversation\"");
 
                 _event.m.psycho.getBaseProperties().DailyFood -= 1.0;
                 _event.m.psycho.getSkills().update();

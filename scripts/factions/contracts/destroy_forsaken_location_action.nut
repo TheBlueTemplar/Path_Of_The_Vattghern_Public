@@ -40,7 +40,7 @@ this.destroy_forsaken_location_action <- this.inherit("scripts/factions/faction_
 
 		foreach( bro in brothers )
 		{
-			if (bro.getSkills().hasSkill("trait.pov_witcher"))
+			if (bro.getSkills().hasSkill("trait.pov_witcher") || bro.getSkills().hasSkill("trait.pov_old_vattghern"))
 			{
 				vattghern_candidates.push(bro);
 			}

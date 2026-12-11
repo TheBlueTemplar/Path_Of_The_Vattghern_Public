@@ -121,12 +121,12 @@
 			else if (type <= 75) {
 				local helmets = clone ::Const.Items.NamedHelmets;
 				local weightName = ::Const.World.Common.convNameToList(helmets);
-				loot = ::Const.World.Common.pickHelmet(weightName);
+				loot = ::Legends.Items.pickHelmet(weightName);
 			}
 			else if (type <= 100) {
 				local armor = clone ::Const.Items.NamedArmors;
 				local weightName = ::Const.World.Common.convNameToList(armor);
-				loot = ::Const.World.Common.pickArmor(weightName);
+				loot = ::Legends.Items.pickArmor(weightName);
 			}
 
 			if (loot != null)

@@ -17,13 +17,13 @@
 		]);
 
 		// SEASONAL (XMAS)
-		/*_list.extend([
+		_list.extend([
 			{
 				R = 40,
 				P = 1.0,
 				S = "legend_helmets/vanity/pov_helmet_xmas_hat"
 			}
-		]);*/
+		]);
 		
 		__original( _list, _stash, _priceMult, _allowDamagedEquipment);
 				

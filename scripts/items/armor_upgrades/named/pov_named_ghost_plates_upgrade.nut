@@ -8,7 +8,7 @@ this.pov_named_ghost_plates_upgrade <- this.inherit("scripts/items/armor_upgrade
 		this.m.NameList = this.Const.Strings.PovArmorGhostArmorNames;
 		this.m.PrefixList = [""];
 		this.m.SuffixList = [""];
-		this.m.Description = "Masterwork metal reinforcements, infused with the essense of the strongest of the rustunggheist. On top of providing additional excellent protection against physical attacks, it also helps repel the aetherium, weakening spirit\'s attacks against the wearer. Has a similar - but weaker - effect against other undead.";
+		this.m.Description = "Masterwork metal reinforcements, infused with the essence of the strongest of the rustunggheist. On top of providing additional excellent protection against physical attacks, it also helps repel the aetherium, weakening spirit\'s attacks against the wearer. Has a similar - but weaker - effect against other undead.";
 		this.m.ArmorDescription = "Sturdy, infused metal reinforcements have been added to the armor, weakening spirit and undead attacks against the wearer.";
 		this.m.Icon = "armor_upgrades/pov_named_upgrade_ghost_plates.png";
 		this.m.IconLarge = this.m.Icon;

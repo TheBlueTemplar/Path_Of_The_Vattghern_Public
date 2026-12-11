@@ -10,7 +10,7 @@ this.pov_anatomists_visit_settlement_situation <- this.inherit("scripts/entity/w
 		this.m.Rumors = [
 			"Have you heard? Interesting fellows have visited %settlement%. All the talk about beast parts, alchemy and gods know what else is driving them crazy over there.",
 			"I learned that in %settlement%, there are a variety of fellows, looking for alchemic parts, and even the mythical mutagens. This sure is interesting, and I plan to visit!",
-			"The devil\'s work I tell you! O\'er at %settlement%. Dark robes and long nosed helmets, these soulless creatures posing as men of \"science\" or however they call it are up to no good. Theys look more like cultists if yer ask me...",
+			"The devil\'s work I tell you! O\'er at %settlement%. Dark robes and long-nosed helmets, these soulless creatures posing as men of \"science\" or however they call it are up to no good. Theys look more like cultists if yer ask me...",
 			"You are a mercenary huh? You should take a look over at %settlement%, beasthunters and anatomists have visited there, and you might find their services very much useful",
 			"All this rise of mutants recently is driving people crazy...Did you know? All the way at %settlement%, there\'s a group of fellows there, \"studying\" this situation...gives me the creeps!"
 		];

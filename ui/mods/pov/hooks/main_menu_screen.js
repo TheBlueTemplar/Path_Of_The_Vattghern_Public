@@ -8,7 +8,7 @@ MainMenuScreen.prototype.notifyBackendOnShown = function () {
 
 MainMenuScreen.prototype.updatePOVBackgroundImage = function (_isShow) {
     if (_isShow) {
-        this.mBackgroundImage.attr("src", Path.GFX + "ui/screens/pov_title.png");
+        this.mBackgroundImage.attr("src", Path.GFX + "ui/screens/pov_title_xmas.png");
     } else if (this.mOriginalBackgroundUrl !== null && this.mOriginalBackgroundUrl !== undefined) {
         this.mBackgroundImage.attr("src", this.mOriginalBackgroundUrl);
     }
@@ -45,7 +45,6 @@ MainMenuModule.prototype.createDIV = function (_parentDiv)
     this.mOriginalLogoUrl = this.mLogoImage.attr('src');
     //this.mLogoImage.attr('src', Path.GFX + 'ui/skin/pov_main_menu_logo.png');
     //this.mLogoImage.css('transform', 'translateY(-40px)');
-    this.updatePOVLogoImage(true);
     //mod_PoV.Hooks.MainMenuScreen_notifyBackendOnShown.call(this);
 }
 
@@ -62,8 +61,9 @@ MainMenuModule.prototype.createWorldMapMenuButtons = function (_isSavingAllowed)
 };*/
 
 MainMenuModule.prototype.updatePOVLogoImage = function (_isShow) {
+    this.mContainer.toggleClass('pov-menu-logo', _isShow);
     if (_isShow) {
-        this.mLogoImage.attr('src', Path.GFX + 'ui/skin/pov_main_menu_logo.png');
+        this.mLogoImage.attr('src', Path.GFX + 'ui/skin/pov_main_menu_logo_xmas.png');
         this.mLogoImage.css('transform', 'translateY(-40px)');
     } else if (this.mOriginalLogoUrl !== null && this.mOriginalLogoUrl !== undefined) {
         this.mLogoImage.attr("src", this.mOriginalLogoUrl);

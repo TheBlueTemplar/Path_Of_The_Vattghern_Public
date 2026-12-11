@@ -9,7 +9,7 @@ this.pov_sandgolem_in_hole_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 9999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/pov_sandgolem_hole.png[/img]{You come across a sight pretty familiar to you - a man mauled to death, bloodied, on the side of the road. thanks to a nearbly blood trail, it is quite easy to notice that he was fleeing from a nearby hole in the ground. \n\n By cautiously approaching it and taking a quick look, you immediately notice that among the bloddied grass, tucked into a small rocky hole, lies a large, orange jagged rock. To your surprise, this is an ifrit, away from its southern lands. You can assume that the man you saw earlier tried to capture it for uknown reasons, or it may have been idle curiosity at play. \n\n Regardless, you notice that this elemental is still alive. You decide to...}",
+			Text = "[img]gfx/ui/events/pov_sandgolem_hole.png[/img]{You come across a sight pretty familiar to you - a man mauled to death, bloodied, on the side of the road. thanks to a nearby blood trail, it is quite easy to notice that he was fleeing from a nearby hole in the ground. \n\n By cautiously approaching it and taking a quick look, you immediately notice that among the bloodied grass, tucked into a small rocky hole, lies a large, orange jagged rock. To your surprise, this is an ifrit, away from its southern lands. You can assume that the man you saw earlier tried to capture it for unknown reasons, or it may have been idle curiosity at play. \n\n Regardless, you notice that this elemental is still alive. You decide to...}",
 			Image = "",
 			List = [],
 			Characters = [],

@@ -1,4 +1,7 @@
-# Path of the Vatt'ghern - Public
+# Path of the Vatt'ghern - DEV MOTHAFUCKA
+
+## All these files and links will throw you in the public branch BEWARE (they are here just for reference)
+
 - **Below you will find a brief explanation of the mod and its main features, as well as download instructions**
 - PoV also has its own [Wiki](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/wiki), check it out!
 - Before reading this and playing the mod, check out its [License](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/tree/main?tab=License-1-ov-file) and the Community's [Code of Conduct](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/tree/main?tab=coc-ov-file)

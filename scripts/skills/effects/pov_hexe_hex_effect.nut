@@ -30,7 +30,7 @@ this.pov_hexe_hex_effect <- this.inherit("scripts/skills/skill", {
 			id = 12,
 			type = "text",
 			icon = "ui/icons/special.png", //placeholders, idk any icons and def will not make my own
-			text = "Hexed, takes more damage but bonks stuff harded." + turnsText, //should base this on debuffs, or make something up
+			text = "Hexed, takes more damage but bonks stuff harder." + turnsText, //should base this on debuffs, or make something up
 		});
 		ret.push({
 			id = 13,

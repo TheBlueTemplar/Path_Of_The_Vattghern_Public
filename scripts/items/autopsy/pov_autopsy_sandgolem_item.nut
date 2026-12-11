@@ -49,7 +49,7 @@ this.pov_autopsy_sandgolem_item <- this.inherit("scripts/items/misc/anatomist/an
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Acquire [color=" + this.Const.UI.Color.PositiveValue + "]1[/color] sufurous rocks.\n[color=" + this.Const.UI.Color.PositiveValue + "]35%[/color] chance."
+			text = "Acquire [color=" + this.Const.UI.Color.PositiveValue + "]1[/color] sulfurous rocks.\n[color=" + this.Const.UI.Color.PositiveValue + "]35%[/color] chance."
 		});
 		result.push({
 			id = 11,

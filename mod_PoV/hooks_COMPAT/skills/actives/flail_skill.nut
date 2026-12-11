@@ -6,7 +6,7 @@
 		__original(_item);
 		if (this.m.IsThrowingWeapon) {
 			this.m.Name = "Weak Flail";
-			this.m.Description += "\n\nA weaker, ligther attack, made by a weapon not meant for melee. Cannot benefit from double grip.";
+			this.m.Description += "\n\nA weaker, lighter attack made with a weapon not meant for melee. Cannot benefit from double grip.";
 		}
 	}
 

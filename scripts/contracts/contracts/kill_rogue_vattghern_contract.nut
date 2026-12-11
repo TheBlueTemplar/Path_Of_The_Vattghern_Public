@@ -275,7 +275,7 @@ this.kill_rogue_vattghern_contract <- this.inherit("scripts/contracts/contract",
 		this.m.Screens.push({
 			ID = "Failure1",
 			Title = "Along the way...",
-			Text = "[img]gfx/ui/events/event_75.png[/img]{The trail led you far.. burned camps, cold watchfires, disciplined footprints that never once strayed from formation. But somewhere along the hills, the signs vanished. No more sentries. No more tracks. Just empty wind and trampled earth. \n\n %randombrother% scans the horizon before shaking his head. %SPEECH_ON% They knew we were coming, sir. Broke camp clean. Left nothing behind. %SPEECH_OFF% \n\n A trained company does not scatter by accident. They have withdrawn with purpose, and by now they are leagues away. \n\n %employer% will not take kindly to this... and a rogue vatt\'ghern left unchecked is a problem that only grows.}",
+			Text = "[img]gfx/ui/events/event_75.png[/img]{The trail led you far... burned camps, cold watchfires, disciplined footprints that never once strayed from formation. But somewhere along the hills, the signs vanished. No more sentries. No more tracks. Just empty wind and trampled earth. \n\n %randombrother% scans the horizon before shaking his head. %SPEECH_ON% They knew we were coming, sir. Broke camp clean. Left nothing behind. %SPEECH_OFF% \n\n A trained company does not scatter by accident. They have withdrawn with purpose, and by now they are leagues away. \n\n %employer% will not take kindly to this... and a rogue vatt\'ghern left unchecked is a problem that only grows.}",
 			Image = "",
 			Characters = [],
 			List = [],

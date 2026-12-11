@@ -1,6 +1,7 @@
 ::TLW.HooksMod.hook("scripts/skills/actives/knock_out", function ( q ) {
 
 	q.m.IsHeavyGun <- false;
+	q.m.IsRangedKnockOut <- false;
 
 	q.setItem = @(__original) function(_item)
 	{

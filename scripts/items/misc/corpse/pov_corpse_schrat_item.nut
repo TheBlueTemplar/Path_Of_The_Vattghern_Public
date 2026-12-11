@@ -35,7 +35,7 @@ this.pov_corpse_schrat_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The schrat is a giant animate tree.  Their appearance is vaugly humanoid with long limbs and their skin has the appearance of tree bark.  They live mainly in forests and can be very agressive towards anyone who intrudes on their forests or harms anything within it.\n\nThe schrat can pummel foes with their limbs and send out roots to attack from a distance."
+			text = "The schrat is a giant animate tree.  Their appearance is vaugly humanoid with long limbs and their skin has the appearance of tree bark.  They live mainly in forests and can be very aggressive towards anyone who intrudes on their forests or harms anything within it.\n\nThe schrat can pummel foes with their limbs and send out roots to attack from a distance."
 		});
 
 		result.push({

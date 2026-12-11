@@ -19,7 +19,7 @@ this.pov_orc_mutagen_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Kinetic Fibers[/color]: This character\'s muscles have mutated in such a way that the they allow the use of large, unqieldy orc weapons, while also improving the user's strength.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Hightened Agressiveness[/color]:This character\'s nervous system was tweaked to be a pool of endless rage. The Vatt\'ghern gains the charge ability, but has little mind to defend himself properly. When injured, they receive a temporary boost to their agression.";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Kinetic Fibers[/color]: This character\'s muscles have mutated in such a way that they allow the use of large, unwieldy orc weapons, while also improving the user's strength.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Heightened Aggressiveness[/color]: This character\'s nervous system was tweaked to be a pool of endless rage. The Vatt\'ghern gains the charge ability, but has little mind to defend himself properly. When injured, they receive a temporary boost to their aggression.";
 	}
 
 	function getTooltip()

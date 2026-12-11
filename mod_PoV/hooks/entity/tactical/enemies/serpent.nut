@@ -58,7 +58,7 @@
 					getSkills().add(::new("scripts/skills/perks/perk_fearsome"));
 
 				if (::World.getTime().Days >= 160)
-					getSkills().add(::new("scripts/skills/perks/perk_legend_ubernimble"));
+					getSkills().add(::new("scripts/skills/perks/perk_legend_freedom_of_movement"));
 			}
 
 			// Drops

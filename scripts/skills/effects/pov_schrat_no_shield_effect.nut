@@ -4,7 +4,7 @@ this.pov_schrat_no_shield_effect <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "effects.pov_schrat_no_shield";
 		this.m.Name = "No Shield!";
-		this.m.Description = "The Vatt\'ghern\'s reliance to shields renders them vulnerable when not equipped with one.";
+		this.m.Description = "The Vatt\'ghern\'s reliance on shields renders them vulnerable when not equipped with one.";
 		this.m.Icon = "skills/pov_schrat_danger.png";
 		this.m.IconMini = "pov_mini_schrat_danger";
 		this.m.Type = this.Const.SkillType.StatusEffect;
@@ -14,7 +14,7 @@ this.pov_schrat_no_shield_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "TThe Vatt\'ghern\'s reliance to shields renders them vulnerable when not equipped with one. They currently take [color=" + this.Const.UI.Color.NegativeValue + "]more[/color] damage from attacks.\n\n This effect will go away if they reequip a shield!";
+		return "The Vatt\'ghern\'s reliance on shields renders them vulnerable when not equipped with one. They currently take [color=" + this.Const.UI.Color.NegativeValue + "]more[/color] damage from attacks.\n\n This effect will go away if they reequip a shield!";
 	}
 
 	function getTooltip()

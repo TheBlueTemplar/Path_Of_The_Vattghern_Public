@@ -30,6 +30,10 @@
 				text = "Available Food increased by [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color]"
 			});
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 });

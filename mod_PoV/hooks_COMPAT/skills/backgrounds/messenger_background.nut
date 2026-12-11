@@ -3,6 +3,11 @@
 	q.create = @(__original) function()
 	{
 		__original();
+		if (this.m.PerkTreeDynamic != null)
+		{
+			this.m.PerkTreeDynamic = clone this.m.PerkTreeDynamic;
+			this.m.PerkTreeDynamic.Class = clone this.m.PerkTreeDynamic.Class;
+		}
 		local r = this.Math.rand(1,6);
 		if (r == 1)
 		{

@@ -36,7 +36,7 @@ this.pov_corpse_unhold2_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The unhold is a very large, and very stong creature. While their intelligence is lacking, they are very agressive and territorial. \n\nUnholds are known to be able to crush entire battlelines by charging and throwing people around like they are nothing, but their most notorious trait is the ability to rapidly regenerate from any wound. \n\n This species is native to the north, and is much hardier than its souther counterparts. Rumors say that the barbarians of the north have even tamed some of these creatures..."
+			text = "The unhold is a very large and very strong creature. While their intelligence is lacking, they are very aggressive and territorial. \n\nUnholds are known to be able to crush entire battlelines by charging and throwing people around like they are nothing, but their most notorious trait is the ability to rapidly regenerate from any wound. \n\n This species is native to the north, and is much hardier than its souther counterparts. Rumors say that the barbarians of the north have even tamed some of these creatures..."
 		});
 
 		result.push({

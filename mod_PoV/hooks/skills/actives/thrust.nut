@@ -13,11 +13,11 @@
 			this.m.Name = "Weak Thrust";
 			// Distinct ID so it doesn't collide with spear "actives.thrust" when dual wielding
 			this.m.ID = "actives.thrust_throwing";
-			this.m.Description += "\n\nA weaker, ligther attack, made by a weapon not meant for melee. Cannot benefit from double grip.";
+			this.m.Description += "\n\nA weaker, lighter attack made with a weapon not meant for melee. Cannot benefit from double grip.";
 		} else if (this.m.IsHeavyThrowingWeapon) {
 			this.m.Name = "Heavy Thrust";
 			this.m.ID = "actives.thrust_heavy_throwing";
-			this.m.Description += "\n\nWhile this weapon is not meant for melee, it can be used to deliver a weigthy, strong melee attack.";
+			this.m.Description += "\n\nWhile this weapon is not meant for melee, it can be used to deliver a weighty, strong melee attack.";
 			this.m.ActionPointCost = 5;
 			this.m.FatigueCost = 16;
 		} else if (this.m.IsGun) {
@@ -38,9 +38,9 @@
 				this.m.IconDisabled = "skills/pov_active_silver_halfsword_sw.png";
 				this.m.Overlay = "pov_active_silver_halfsword";
 			} else {
-				this.m.Icon = "skills/active_halfsword.png";
-				this.m.IconDisabled = "skills/active_halfsword_bw.png";
-				this.m.Overlay = "active_halfsword";
+				this.m.Icon = "skills/legend_halfsword.png";
+				this.m.IconDisabled = "skills/legend_halfsword_bw.png";
+				this.m.Overlay = "legend_halfsword";
 			}
 
 		} else if (this.m.IsGreatSword) {
@@ -56,9 +56,9 @@
 				this.m.IconDisabled = "skills/pov_active_silver_halfsword_sw.png";
 				this.m.Overlay = "pov_active_silver_halfsword";
 			} else {
-				this.m.Icon = "skills/active_halfsword.png";
-				this.m.IconDisabled = "skills/active_halfsword_bw.png";
-				this.m.Overlay = "active_halfsword";
+				this.m.Icon = "skills/legend_halfsword.png";
+				this.m.IconDisabled = "skills/legend_halfsword_bw.png";
+				this.m.Overlay = "legend_halfsword";
 			}
 
 		}

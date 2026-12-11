@@ -5,7 +5,7 @@ this.pov_autopsy_goblin2_item <- this.inherit("scripts/items/misc/anatomist/anat
 		this.anatomist_potion_item.create();
 		this.m.ID = "misc.pov_autopsy_goblin2_item";
 		this.m.Name = "Goblin Shaman Autopsy";
-		this.m.Description = "There is suprisingly little value in the organs of this goblin shaman.  However, an anatomist or surgeon can still attempt to extract something useful from it.";
+		this.m.Description = "There is surprisingly little value in the organs of this goblin shaman.  However, an anatomist or surgeon can still attempt to extract something useful from it.";
 		this.m.IconLarge = "";
 		this.m.Icon = "consumables/pov_autopsy_goblin2.png";
 		this.m.Value = 300;

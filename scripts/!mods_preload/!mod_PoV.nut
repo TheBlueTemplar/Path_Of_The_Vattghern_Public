@@ -22,7 +22,7 @@
 ::TLW <- {
 	ID = "mod_PoV",
 	Name = "Path of the Vatt\'ghern", //PoV
-	Version = "4.2.13", // "Special" Edition
+	Version = "5.0.0", // "Fk it we Ball" Edition
 	//EnableEnemyMutation = true,	//default settings
 	//Overhaul = true,
 	EnemyMutationScaling = true,
@@ -33,21 +33,22 @@
 	McTweaks = false,
 	FotnTweaks = false,
 	SSUTweaks = false,
-	RotuTweaks = false,
+	RotuTweaks = false, // turns out that from here...
 	EnableMainMenuArt = true,
 	EnableMainMenuLogo = true,
+	EnablePovUI = true,  // until here....these are unecessary, but im keeping them i love them
 	EnablePovMainMusic = true,
 	EnablePovIntroEvent = true
 };
 
 ::TLW.HooksMod <- ::Hooks.register(::TLW.ID, ::TLW.Version, ::TLW.Name);
-::TLW.HooksMod.require("mod_legends >= 19.4.0", "mod_modern_hooks >= 0.4.0", "vanilla(>=1.5.2-2)", "mod_msu >= 1.2.7");
+::TLW.HooksMod.require("mod_legends >= 20.0.4", "mod_legends_assets >= 20.0.0", "mod_modern_hooks >= 0.4.0", "vanilla(>=1.5.2-3)", "mod_msu >= 1.9.0");
 ::TLW.HooksMod.conflictWith("mod_silver_weapons", "mod_PFI", "mod_TLW", "mod_weapons_updated", "mod_weapons", "mod_reforged", "mod_cccp_vomit", "mod_specialist_skills_reinstated", "craftable_anatomist_potions_legends");
 
 ::TLW.HooksMod.queue(">mod_legends", ">mod_msu", ">mod_nggh_magic_concept", ">mod_sellswords", ">mod_ROTUC", function () {
 	// Register with MSU so people know to update (Public Branch)
 	::TLW.Mod <- ::MSU.Class.Mod(::TLW.ID, ::TLW.Version, ::TLW.Name);
-	::TLW.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_PoV");
+	::TLW.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/TheBlueTemplar/Path_of_the_Vattghern_Public");
 	::TLW.Mod.Registry.setUpdateSource(::MSU.System.Registry.ModSourceDomain.GitHub);
 
 	// load mod files

@@ -36,7 +36,7 @@ this.pov_corpse_schrat2_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The greenwood schrat is the living heart of the forest.  They are nearly immortal and can only be killed by extreme trauma.  Usually very calm and peaceful, they have been growing increasingly agressive in recent years to anyone entering their forests.\n\nAny damage done to them will result in immediate growth smaller clones from the removed wood chips and sap."
+			text = "The greenwood schrat is the living heart of the forest.  They are nearly immortal and can only be killed by extreme trauma.  Usually very calm and peaceful, they have been growing increasingly aggressive in recent years to anyone entering their forests.\n\nAny damage done to them will result in immediate growth smaller clones from the removed wood chips and sap."
 		});
 
 		result.push({

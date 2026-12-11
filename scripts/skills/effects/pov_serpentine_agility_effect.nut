@@ -6,7 +6,7 @@ this.pov_serpentine_agility_effect <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "effects.pov_serpentine_agility";
 		this.m.Name = "[color="+ ::Const.UI.Color.povEnemyEffect + "]Serpentine Agility[/color]";
-		this.m.Description = "Great agility allows one to excel at dodgeing attacks, especially when focuesed against one enemy.\n\n On the other hand, focus against multiple opponents becomes harder, leading to the diminishing of these affects, as well as the creation of openings during combat.";
+		this.m.Description = "Great agility allows one to excel at dodging attacks, especially when focused against one enemy.\n\n On the other hand, focus against multiple opponents becomes harder, leading to the diminishing of these affects, as well as the creation of openings during combat.";
 		this.m.Icon = "skills/pov_serpent.png";
 		this.m.IconMini = "pov_mini_serpent";
 		this.m.Type = this.Const.SkillType.StatusEffect;
@@ -16,7 +16,7 @@ this.pov_serpentine_agility_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Great agility allows one to excel at dodgeing attacks, especially when focuesed against one enemy.\n\n On the other hand, focus against multiple opponents becomes harder, leading to the diminishing of these affects, as well as the creation of openings during combat.";
+		return "Great agility allows one to excel at dodging attacks, especially when focused against one enemy.\n\n On the other hand, focus against multiple opponents becomes harder, leading to the diminishing of these affects, as well as the creation of openings during combat.";
 	}
 
 	function getPenalty()
@@ -147,7 +147,7 @@ this.pov_serpentine_agility_effect <- this.inherit("scripts/skills/skill", {
 			    id = 11,
 			    type = "text",
 			    icon = "ui/icons/melee_defense.png",
-			    text = "Currently Loses [color=" + this.Const.UI.Color.NegativeValue + "]"+surrAmount+"[/color] Melee Defense, due to being surroudned."
+			    text = "Currently Loses [color=" + this.Const.UI.Color.NegativeValue + "]"+surrAmount+"[/color] Melee Defense, due to being surrounded."
 			}
 		];
 		return ret;

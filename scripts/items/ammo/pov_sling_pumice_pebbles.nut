@@ -11,6 +11,7 @@ this.pov_sling_pumice_pebbles <- this.inherit("scripts/items/ammo/ammo", {
 		this.m.SlotType = this.Const.ItemSlot.Ammo;
 		this.m.ItemType = this.Const.Items.ItemType.Ammo;
 		this.m.AmmoType = this.Const.Items.AmmoType.SlingStones;
+		this.m.PoVSlingRangeBonus <- 2;
 		this.m.ShowOnCharacter = false;
 		this.m.ShowQuiver = false;
 		//this.m.Sprite = "bust_quiver_01";
@@ -85,7 +86,7 @@ this.pov_sling_pumice_pebbles <- this.inherit("scripts/items/ammo/ammo", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/ranged_skill.png",
-			text = "Ranged attacks deal [color=" + this.Const.UI.Color.NegativeValue + "]40%[/color] less damage, and are also [color=" + this.Const.UI.Color.NegativeValue + "]15%[/color] less effective against armor."
+			text = "Ranged attacks deal [color=" + this.Const.UI.Color.NegativeValue + "]40%[/color] less damage, and are also [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] less effective against armor."
 		});
 
 
@@ -113,10 +114,8 @@ this.pov_sling_pumice_pebbles <- this.inherit("scripts/items/ammo/ammo", {
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
-		local item = _skill.getItem();
-		if (_skill.isAttack() && item != null && item.isItemType(this.Const.Items.ItemType.Weapon) && item.isWeaponType(this.Const.Items.WeaponType.Sling) && this.m.Ammo != 0)
+		if (::TLW.appliesPoVSlingAmmo(_skill, this))
 		{
-			_skill.m.MaxRange = item.getRangeMax() + 2 + (_properties.IsSpecializedInSlings ? 1 : 0);
 			_properties.RangedDamageMult *= 0.60;
 			_properties.DamageArmorMult *= 0.90;
 			//_properties.DamageDirectMult *= 1.30;
@@ -148,7 +147,7 @@ this.pov_sling_pumice_pebbles <- this.inherit("scripts/items/ammo/ammo", {
 
 	function onDamageDealt( _target, _skill, _hitInfo )
 	{
-		if ( _skill == null || _skill.m.IsWeaponSkill == false )
+		if (!::TLW.didUsePoVSlingAmmo(_skill, this))
 			return;
 
 		if (!_target.isAlive() || _target.isDying())

@@ -36,7 +36,7 @@ this.pov_corpse_ghost3_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The Swertgeist differs from its kind, for instead of striking horror from afar, it prefers being a terrifying spectre that can charge into battle and easily break unprepared lines. Being almost completely incomporeal, it\'s sword can easily cut through most armor. \n\n It has the capability of sliding in and out of the corporeal plane almost at will, making itself extremely evasive. Expert monster slayers suggest, that if one is not prepared with the right tools, striking at this fell spectre while it itself is attacking is the only choice, as this is when it has to be in the physical plane..."
+			text = "The Swertgeist differs from its kind, for instead of striking horror from afar, it prefers being a terrifying spectre that can charge into battle and easily break unprepared lines. Being almost completely incorporeal, it\'s sword can easily cut through most armor. \n\n It has the capability of sliding in and out of the corporeal plane almost at will, making itself extremely evasive. Expert monster slayers suggest, that if one is not prepared with the right tools, striking at this fell spectre while it itself is attacking is the only choice, as this is when it has to be in the physical plane..."
 		});
 		result.push({
 			id = 67,

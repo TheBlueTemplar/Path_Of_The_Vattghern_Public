@@ -12,7 +12,7 @@
 			}
 
 			// Prevent patrols on camps that are marked by contracts
-			if (s.getLastSpawnTime() + this.m.timeBetweenSpawnsPerSettlement > this.Time.getVirtualTimeF() || s.getFlags().get("isContractLocation"))
+			if (s.getLastSpawnTime() + this.getTimeBetweenSpawns() > this.Time.getVirtualTimeF() || s.getFlags().get("isContractLocation"))
 			{
 				continue;
 			}
@@ -39,12 +39,7 @@
 			mult = this.World.FactionManager.isCivilWar() ? 1.2 : 1.0;
 		}
 
-		local distanceToNextSettlement = this.getDistanceToSettlements(settlement.getTile());
-
-		if (::Legends.Mod.ModSettings.getSetting("DistanceScaling").getValue() && distanceToNextSettlement > 14)
-		{
-			mult *= distanceToNextSettlement / 14;
-		}
+		mult *= ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true);
 
 		// Mark settlement as having spawned now
 		settlement.setLastSpawnTimeToNow();

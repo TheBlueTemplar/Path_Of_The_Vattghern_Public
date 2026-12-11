@@ -2,14 +2,10 @@
 	q.create = @(__original) function ()
 	{
 		__original();
-		this.m.Condition = 75;
-		this.m.ConditionMax = 75;
-		this.m.StaminaModifier = -5;
-	}
-
-	q.resetStats = @(__original) function ()
-	{
-		__original();
+		this.m.Potential = {
+			Condition = { min = 75, max = 75 },
+			StaminaModifier = { min = 5, max = 5 }
+		};
 		this.m.Condition = 75;
 		this.m.ConditionMax = 75;
 		this.m.StaminaModifier = -5;

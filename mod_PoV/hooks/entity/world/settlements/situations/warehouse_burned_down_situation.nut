@@ -24,6 +24,10 @@
 				text = "Available Items for sale reduced by [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color]"
 			});
 		}	
+		if (::TLW.PovSituation)
+		{
+			return ::TLW.SituationTooltip.removeOldDynamicLines(::TLW.SituationTooltip.removeLegendsRows(ret));
+		}
 		return ret;
 	}
 

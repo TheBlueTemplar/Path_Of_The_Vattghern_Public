@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/skills/perks/perk_legend_scholar", function ( q ) {
+::TLW.HooksMod.hook("scripts/skills/professions/profession_legend_scholar", function ( q ) {
 
 	q.onAdded = @(__original) function()
 	{

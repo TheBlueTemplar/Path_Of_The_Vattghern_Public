@@ -47,7 +47,7 @@ this.pov_hexemut_vs_seductive_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 10,
 					icon = traitNew.getIcon(),
-					text = "but is now Irresistably Alluring!"
+					text = "but is now Irresistibly Alluring!"
 				});
 				this.List.push({
 					id = 10,

@@ -33,7 +33,7 @@ this.pov_mutant_poison_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character has a vicious poison running through his veins and will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). \n\n While under this poison, they also losing [color=" + this.Const.UI.Color.NegativeValue + "]12%[/color] initiative and damage, and [color=" + this.Const.UI.Color.NegativeValue + "]5[/color] melee and ranged defense.";
+		return "This character has a vicious poison running through his veins and will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). \n\n While under this poison, they also lose [color=" + this.Const.UI.Color.NegativeValue + "]12%[/color] initiative and damage, and [color=" + this.Const.UI.Color.NegativeValue + "]5[/color] melee and ranged defense.";
 	}
 
 	function resetTime()

@@ -86,7 +86,7 @@ this.pov_sling_ifrit_rocks <- this.inherit("scripts/items/ammo/ammo", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = "Ranged attacks require [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] more fatigue to use."
+			text = "Ranged attacks require [color=" + this.Const.UI.Color.NegativeValue + "]20%[/color] more fatigue to use."
 		});
 
 
@@ -115,10 +115,8 @@ this.pov_sling_ifrit_rocks <- this.inherit("scripts/items/ammo/ammo", {
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
-		local item = _skill.getItem();
-		if (_skill.isAttack() && item != null && item.isItemType(this.Const.Items.ItemType.Weapon) && item.isWeaponType(this.Const.Items.WeaponType.Sling) && this.m.Ammo != 0)
+		if (::TLW.appliesPoVSlingAmmo(_skill, this))
 		{
-			//_skill.m.MaxRange = item.getRangeMax() - 2 + (_properties.IsSpecializedInSlings ? 1 : 0);
 			_properties.RangedDamageMult *= 1.10;
 			_properties.DamageArmorMult *= 1.10;
 		}
@@ -143,7 +141,7 @@ this.pov_sling_ifrit_rocks <- this.inherit("scripts/items/ammo/ammo", {
 
 	function onDamageDealt( _target, _skill, _hitInfo )
 	{
-		if ( _skill == null || _skill.m.IsWeaponSkill == false )
+		if (!::TLW.didUsePoVSlingAmmo(_skill, this))
 			return;
 
 		if (!_target.isAlive() || _target.isDying())

@@ -50,7 +50,7 @@
 				return true;
 			}else{
 				this.Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
-				::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::Legends.tooltip("Vattghern mutations cannot be used togeather with SSU and Vanilla sequences/anatomist effects."));
+				::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::Legends.tooltip("Vattghern mutations cannot be used together with SSU and Vanilla sequences/anatomist effects."));
 				return false;
 			}
 		}

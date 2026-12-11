@@ -16,7 +16,7 @@ this.pov_dog_mutagen_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Strong Back[/color]: This character has enhanced back structure and musles, allowing them to carry more things. Pack animals watch out!\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Unusual Mutagen[/color]: This mutation appears to not be as invasive as the other ones, allowing this character to have this along with other mutations easily.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Increased Stubborness[/color]: This character appears to be much more stubborn than usual, showing similar symptoms to lower intellect, making learning anything new a little harder. On the other hand, that same stubborness could be channeled into a very powerful kick...";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Strong Back[/color]: This character has enhanced back structure and muscles, allowing them to carry more things. Pack animals watch out!\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Unusual Mutagen[/color]: This mutation appears to not be as invasive as the other ones, allowing this character to have this along with other mutations easily.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Increased Stubbornness[/color]: This character appears to be much more stubborn than usual, showing similar symptoms to lower intellect, making learning anything new a little harder. On the other hand, that same stubbornness could be channeled into a very powerful kick...";
 	}
 
 	function getTooltip()

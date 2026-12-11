@@ -42,37 +42,6 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 		this.m.Level = this.Math.rand(1, 3);
 		this.m.BackgroundType = this.Const.BackgroundType.Combat | this.Const.BackgroundType.Lowborn;
 
-		this.m.Modifiers.Stash = this.Const.LegendMod.ResourceModifiers.Stash[2];
-		this.m.Modifiers.Scout = this.Const.LegendMod.ResourceModifiers.Scout[2];
-		this.m.Modifiers.Repair = this.Const.LegendMod.ResourceModifiers.Repair[1];
-		//this.m.Modifiers.Healing = this.Const.LegendMod.ResourceModifiers.Healing[1];
-		//this.m.Modifiers.Injury = this.Const.LegendMod.ResourceModifiers.Injury[1];
-		//this.m.Modifiers.Crafting = this.Const.LegendMod.ResourceModifiers.Crafting[1];
-		this.m.Modifiers.Gathering = this.Const.LegendMod.ResourceModifiers.Gather[1];
-		this.m.Modifiers.Training = this.Const.LegendMod.ResourceModifiers.Training[1];
-		//this.m.Modifiers.Fletching = this.Const.LegendMod.ResourceModifiers.Fletching[1];
-		//this.m.Modifiers.Hunting = this.Const.LegendMod.ResourceModifiers.Hunting[3];
-		this.m.Modifiers.Terrain = [
-			0.0, // ?
-			0.0, //ocean
-			0.015,//plains
-			0.020, //swamp
-			0.010, //hills
-			0.010, //forest
-			0.010, //forest
-			0.010, //forest_leaves
-			0.010, //autumn_forest
-			0.005, //mountains
-			0.0, // ?
-			0.010, //farmland
-			0.005, // snow
-			0.010, // badlands
-			0.010, //highlands
-			0.015, //stepps
-			0.0, //ocean
-			0.010, //desert
-			0.005 //oasis
-		];
 		this.m.PerkTreeDynamicMins.Defense = 2;
 		this.m.PerkTreeDynamic = {
 			Weapon = [
@@ -91,12 +60,9 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 			Traits = [
 				this.Const.Perks.IndestructibleTree,
 				this.Const.Perks.SturdyTree,
-				this.Const.Perks.OrganisedTree,
+				this.Const.Perks.CalmTree,
 				this.Const.Perks.FitTree,
 				this.Const.Perks.LargeTree
-			],
-			Enemy = [
-				::Const.Perks.OutlawTree
 			],
 			Class = [],
 			Magic = []
@@ -124,7 +90,7 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 	//Default Male
 	function setGender(_gender = -1)
 	{
-		if (_gender == -1) _gender = ::Legends.Mod.ModSettings.getSetting("GenderEquality").getValue() == "Disabled" ? 0 : ::Math.rand(0, 1);
+		if (_gender == -1) _gender = this.randomizeHumanGender();
 
 		if (_gender != 1) return;
 		//this.m.Ethnicity = this.Math.rand(0, 2);
@@ -143,17 +109,18 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 
 	function onChangeAttributes()
 	{
-		/* Base values are:
-		Hp 		50 - 60
-		Res 	30 - 40
-		Fat 	90 - 100
-		Msk 	47 - 57
-		Rsk 	32 - 42
-		Mdf 	0  - 5
-		Rdf 	0  - 5
-		Ini 	100 - 110 
+		/* PoV-modified default human stat ranges (Legends.Backgrounds.BaseAttr.Default).
+		Hitpoints = 55 - 65
+		Resolve = 35 - 40
+		Fatigue = 95 - 105
+		Melee Skill = 45 - 55
+		Ranged Skill = 35 - 45
+		Melee Defense = -1 - 5
+		Ranged Defense = -1 - 5
+		Initiative = 90 - 110
 
-		Values below are additions/substractions
+		The values below adjust these ranges before Legends rolls starting stats.
+		With Gender Stat Difference enabled, female characters also get -10 HP and +10 Fatigue.
 		*/
 		local c = {
 			Hitpoints = [
@@ -196,6 +163,7 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 	{
 		this.character_background.onAdded();
 		local actor = this.getContainer().getActor();
+		actor.getBackground().addProfession(::Legends.Profession.LegendFavouredEnemyOutlaw);
 	}
 
 	function onSetAppearance()
@@ -267,8 +235,8 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 
 		local r = this.Math.rand(0, equipmentSets.len() - 1);
 		local selectedSet = equipmentSets[r];
-		items.equip(this.Const.World.Common.pickArmor([[ 1, selectedSet.armor ]]));
-		items.equip(this.Const.World.Common.pickHelmet([[ 1, selectedSet.helmet ]]));
+		items.equip(::Legends.Items.pickArmor([[ 1, selectedSet.armor ]]));
+		items.equip(::Legends.Items.pickHelmet([[ 1, selectedSet.helmet ]]));
 	}
 
 	function getTooltip()
@@ -304,8 +272,8 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 			return 0;
 		}
 	
-		local armorFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Body);
-		local helmetFatPen = actor.getItems().getStaminaModifier(::Const.ItemSlot.Head);
+		local armorFatPen = actor.getItems().getStaminaModifier([::Const.ItemSlot.Body]);
+		local helmetFatPen = actor.getItems().getStaminaModifier([::Const.ItemSlot.Head]);
 		local totalPen = armorFatPen + helmetFatPen;
 		local penalty = totalPen * 0.10;
 		return -1 * penalty; // well its a bonus here DUH
@@ -316,6 +284,26 @@ this.pov_caravan_guard_background <- this.inherit("scripts/skills/backgrounds/ch
 		this.character_background.onUpdate(_properties);
 		_properties.Stamina += this.getBonus();
 		_properties.Initiative += this.getBonus();
+		_properties.Modifiers.Stash += this.Const.LegendMod.ResourceModifiers.Stash[2];
+		_properties.Modifiers.Scout += this.Const.LegendMod.ResourceModifiers.Scout[2];
+		_properties.Modifiers.Repair += this.Const.LegendMod.ResourceModifiers.Repair[1];
+		_properties.Modifiers.Gathering += this.Const.LegendMod.ResourceModifiers.Gather[1];
+		_properties.Modifiers.Training += this.Const.LegendMod.ResourceModifiers.Training[1];
+		_properties.Modifiers.Terrain.Plains += 0.015;
+		_properties.Modifiers.Terrain.Swamp += 0.020;
+		_properties.Modifiers.Terrain.Hills += 0.010;
+		_properties.Modifiers.Terrain.Forest += 0.010;
+		_properties.Modifiers.Terrain.SnowyForest += 0.010;
+		_properties.Modifiers.Terrain.LeaveForest += 0.010;
+		_properties.Modifiers.Terrain.AutumnForest += 0.010;
+		_properties.Modifiers.Terrain.Mountains += 0.005;
+		_properties.Modifiers.Terrain.Farmland += 0.010;
+		_properties.Modifiers.Terrain.Snow += 0.005;
+		_properties.Modifiers.Terrain.Badlands += 0.010;
+		_properties.Modifiers.Terrain.Tundra += 0.010;
+		_properties.Modifiers.Terrain.Steppe += 0.015;
+		_properties.Modifiers.Terrain.Desert += 0.010;
+		_properties.Modifiers.Terrain.Oasis += 0.005;
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties)

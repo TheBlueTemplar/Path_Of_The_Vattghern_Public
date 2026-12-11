@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/skills/backgrounds/legend_peddler_commander_background", function(q)
+::TLW.HooksMod.hook("scripts/skills/backgrounds/legend_commander_peddler_background", function(q)
 {
 	q.onAdded = @(__original) function()
 	{

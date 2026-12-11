@@ -36,7 +36,7 @@ this.pov_corpse_serpent_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The giant serpent is easily in excess of 20 feet in length.  It lives in the sandy deserts of the south, but will rarely venture north in search of food.  They can move very quickly and can pull their victims in and trap them in their coils.\n\nThis very dangerous foe has hardend scales and its fangs drip with a potent venom"
+			text = "The giant serpent is easily in excess of 20 feet in length.  It lives in the sandy deserts of the south, but will rarely venture north in search of food.  They can move very quickly and can pull their victims in and trap them in their coils.\n\nThis very dangerous foe has hardened scales and its fangs drip with a potent venom"
 		});
 
 		result.push({

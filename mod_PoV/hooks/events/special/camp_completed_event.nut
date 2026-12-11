@@ -8,7 +8,7 @@
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/pov_camp_report.png[/img][color=" + this.Const.UI.Color.povEvent + "]Afer a well deserved rest, you receive a detailed report of the company\'s activities.[/color]",
+			Text = "[img]gfx/ui/events/pov_camp_report.png[/img][color=" + this.Const.UI.Color.povEvent + "]After a well-deserved rest, you receive a detailed report of the company\'s activities.[/color]",
 			Image = "",
 			Banner = "",
 			List = [],

@@ -16,7 +16,7 @@ this.pov_vattghern_poison_coat_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character is using a weapon coated with concentrated vattghern poison. The next few hits doing at least [color=" + this.Const.UI.Color.NegativeValue + "]" + this.Const.Combat.PoisonEffectMinDamage + "[/color] damage to hitpoints will apply it. Targets affected will lose [color=" + this.Const.UI.Color.NegativeValue + "]7[/color] hitpoints per turn until the effect has faded. \n\n While under this poison, they also losing [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] initiative and damage and [color=" + this.Const.UI.Color.NegativeValue + "]1[/color] vision.\n\n Missing an attack wastes a stack of this coating effect.";
+		return "This character is using a weapon coated with concentrated vattghern poison. The next few hits doing at least [color=" + this.Const.UI.Color.NegativeValue + "]" + this.Const.Combat.PoisonEffectMinDamage + "[/color] damage to hitpoints will apply it. Targets affected will lose [color=" + this.Const.UI.Color.NegativeValue + "]7[/color] hitpoints per turn until the effect has faded. \n\n While under this poison, they also lose [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] initiative and damage and [color=" + this.Const.UI.Color.NegativeValue + "]1[/color] vision.\n\n Missing an attack wastes a stack of this coating effect.";
 	}
 
 	function getTooltip()

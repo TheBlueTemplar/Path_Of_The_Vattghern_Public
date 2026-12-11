@@ -265,6 +265,7 @@
 	"Gutgnasher",
 	"The Ever-Howling",
 	"The Laughing Huntmaster",
+	"Furry of the South",
 	"Hee-hee-hee-hee-hee!"
 ];
 
@@ -351,7 +352,7 @@
 	"The Fleshless",
 	"The Maddened",
 	"The Cursed",
-	"The Blashpemous",
+	"The Blasphemous",
 	"The Putrid",
 	"The Ulcerated",
 	"The Maidenless",
@@ -405,9 +406,7 @@
 	"Master Enchanter",
 	"Master of Alteration",
 	"Master of Illusion",
-	"of House Telvanni",
 	"the Magister",
-	"of House Maryon",
 	"the Justiciar",
 	"the Wise",
 	"the Fool",

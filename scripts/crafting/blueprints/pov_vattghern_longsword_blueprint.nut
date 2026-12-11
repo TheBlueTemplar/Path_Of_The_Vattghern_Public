@@ -4,9 +4,8 @@ this.pov_vattghern_longsword_blueprint <- this.inherit("scripts/crafting/bluepri
 	function create() {
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_vattghern_longsword";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/weapons/pov_vattghern_longsword");
-		this.m.Cost = 175;
+		this.m.Cost = 140;
 		local ingredients = [
 			{
 				Script = "scripts/items/weapons/pov_vattghern_sword",

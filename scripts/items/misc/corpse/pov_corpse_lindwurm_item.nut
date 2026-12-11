@@ -35,7 +35,7 @@ this.pov_corpse_lindwurm_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The lindwurm is a colossal dragon.  Wingless, but much larger, it has been recorded at lengths up to 50 meters.  Its scales are as hard as steel and its fangs are as long as greatswords.  If you manage to hurt it, its blood is a highly corosive acid.\n\nThe wurm can attack with both its jaws as well as its tail, a massive spiked club, that can kill a man in one blow."
+			text = "The lindwurm is a colossal dragon.  Wingless, but much larger, it has been recorded at lengths up to 50 meters.  Its scales are as hard as steel and its fangs are as long as greatswords.  If you manage to hurt it, its blood is a highly corrosive acid.\n\nThe wurm can attack with both its jaws as well as its tail, a massive spiked club, that can kill a man in one blow."
 		});
 
 		result.push({

@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/skills/backgrounds/legend_noble_commander_background", function(q)
+::TLW.HooksMod.hook("scripts/skills/backgrounds/legend_commander_noble_background", function(q)
 {
 	q.onAdded = @(__original) function()
 	{

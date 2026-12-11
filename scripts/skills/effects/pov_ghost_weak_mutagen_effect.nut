@@ -3,7 +3,7 @@ this.pov_ghost_weak_mutagen_effect <- this.inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.pov_ghost_weak_mutagen";
-		this.m.Name = "Etherial Attacks";
+		this.m.Name = "Aetherial Attacks";
 		this.m.Icon = "skills/pov_geist_mutant.png";
 		this.m.IconMini = "pov_mini_geist_mutant";
 		this.m.Overlay = "geist";

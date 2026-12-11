@@ -9,7 +9,7 @@ this.pov_solo_scenario <- this.inherit("scripts/scenarios/world/starting_scenari
 	function create() {
 		this.m.ID = "scenario.pov_solo_last_witchers";
 		this.m.Name = "Lone Vatt\'ghern";
-		this.m.Description = "[p=c][img]gfx/ui/events/pov_solo_vattghern_origin.png[/img][/p][p] You are an experienced Vatt\'ghern, a professional beastslayer who has come to these lands to further your craft! The challenges are many, as most view you and you as a vile mutant, thus it will be hard to earn the people\'s trust and favor, except for those who also fight against vicious beasts...\n\n[color=" + this.Const.UI.Color.povOriginGood + "]Lone Vatt\'ghern:[/color] Start with an experienced and skilled Vatt\'ghern, who has all the knowledge of mutagen creation and corpse dissection and also some strong gear. He is also well supplied with some decent starting gold and medicine. \n\n[color=" + this.Const.UI.Color.povOriginGood + "]Monster Hunter:[/color] Due to your expertise, you can move much faster on the map, and you can spot enemy tracks from much further away. Additionally, beasthunting origins, including some rare ones, will appear more frequently and their skillset will be improved. \n\n[color=" + this.Const.UI.Color.povOriginBad + "]Mutant:[/color] Few people will trust you, and even fewer will want to deal with you. You start with significantly low reputation. Most people will either avoid joining you, or demand exceptionally high wages, save for the few who share your beastslaying interest. Also, you will get 15% worse prices overall. \n\n[color=" + this.Const.UI.Color.povOriginGood + "]Spoils Of The Hunt:[/color] 30% Chance for extra drops from monsters, due to your knowledge and techniques. Corpse and enemy mutagen drop rates are also increased by 15%. \n\n[color=" + this.Const.UI.Color.povOriginGood + "]Specialist Group:[/color] Cannot have more than 12 brothers in the company. If the player character dies, campagin ends. \n\n[color=" + this.Const.UI.Color.povEvent + "]A combination of the main PoV Origin, with the vanilla lone wolf. Meant to be a \"PoV Flavored\" lone wolf scenario. More features planned about this for the future. [/color][/p]";
+		this.m.Description = "[p=c][img]gfx/ui/events/pov_solo_vattghern_origin.png[/img][/p][p] You are an experienced Vatt\'ghern, a professional beastslayer who has come to these lands to further your craft! The challenges are many, as most view you and you as a vile mutant, thus it will be hard to earn the people\'s trust and favor, except for those who also fight against vicious beasts...\n\n[color=" + this.Const.UI.Color.povOriginGood + "]Lone Vatt\'ghern:[/color] Start with an experienced and skilled Vatt\'ghern, who has all the knowledge of mutagen creation and corpse dissection and also some strong gear. He is also well supplied with some decent starting gold and medicine. \n\n[color=" + this.Const.UI.Color.povOriginGood + "]Monster Hunter:[/color] Due to your expertise, you can move much faster on the map, and you can spot enemy tracks from much further away. Additionally, beasthunting origins, including some rare ones, will appear more frequently and their skillset will be improved. \n\n[color=" + this.Const.UI.Color.povOriginBad + "]Mutant:[/color] Few people will trust you, and even fewer will want to deal with you. You start with significantly low reputation. Most people will either avoid joining you, or demand exceptionally high wages, save for the few who share your beastslaying interest. Also, you will get 15% worse prices overall. \n\n[color=" + this.Const.UI.Color.povOriginGood + "]Spoils Of The Hunt:[/color] 30% Chance for extra drops from monsters, due to your knowledge and techniques. Corpse and enemy mutagen drop rates are also increased by 15%. \n\n[color=" + this.Const.UI.Color.povOriginGood + "]Specialist Group:[/color] Cannot have more than 12 brothers in the company. If the player character dies, campaign ends. \n\n[color=" + this.Const.UI.Color.povEvent + "]A combination of the main PoV Origin, with the vanilla lone wolf. Meant to be a \"PoV Flavored\" lone wolf scenario. More features planned about this for the future. [/color][/p]";
 		this.m.Difficulty = 3;
 		this.m.Order = 38;
 		this.m.IsFixedLook = true;
@@ -61,9 +61,9 @@ this.pov_solo_scenario <- this.inherit("scripts/scenarios/world/starting_scenari
 		//bros[0].getFlags().increment("pov_ActiveMutations");
 		//bros[0].getSkills().add(this.new("scripts/skills/traits/pov_old_vattghern_trait"));
 		bros[0].getSkills().add(this.new("scripts/skills/traits/player_character_trait"));
-		bros[0].getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
-		this.addScenarioPerk(bros[0].getBackground(), this.Const.Perks.PerkDefs.LegendPotionBrewer);
-		this.addScenarioPerk(bros[0].getBackground(), this.Const.Perks.PerkDefs.LegendFieldTriage);
+		::Legends.Professions.Branches.addFavouredEnemy(bros[0]);
+		::Legends.Professions.grant(bros[0], ::Legends.Profession.LegendAlchemy);
+		::Legends.Professions.grant(bros[0], ::Legends.Profession.LegendFieldSurgery);
 		//bros[0].getSkills().add(this.new("scripts/skills/perks/perk_legend_potion_brewer"));
 		//bros[0].getSkills().add(this.new("scripts/skills/perks/perk_legend_field_triage"));
 
@@ -87,6 +87,7 @@ this.pov_solo_scenario <- this.inherit("scripts/scenarios/world/starting_scenari
 		// Reputation and Legends flags
 		this.World.Assets.addBusinessReputation(this.m.StartingBusinessReputation);
 		this.World.Assets.addBusinessReputation(-100);
+		this.World.Assets.m.BusinessReputation = this.m.StartingBusinessReputation - 100;
 		this.World.Flags.set("HasLegendCampCrafting", true);
 		// Starting Supplies
 		this.World.Assets.getStash().add(this.new("scripts/items/supplies/dried_fish_item"));
@@ -190,17 +191,17 @@ this.pov_solo_scenario <- this.inherit("scripts/scenarios/world/starting_scenari
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.85);
 			bro.getBaseProperties().DailyWageMult *= 0.85;
 			bro.getSprite("socket").setBrush("bust_base_beasthunters");
-			bro.getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Found the right band to join!");
 		} else if (bro.getBackground().getID() == "background.legend_druid") {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.0);
 			bro.getBaseProperties().DailyWageMult *= 0.50;
-			bro.getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Feels at one with nature");
 		} else if (bro.getBackground().getID() == "background.legend_vala") {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.0);
 			bro.getBaseProperties().DailyWageMult *= 0.50;
-			bro.getSkills().add(this.new("scripts/skills/traits/legend_beastslayers_trait"));
+			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Feels at one with nature");
 		} else if (r == 0 || r == 1 || bro.getSkills().hasSkill("trait.hate_beasts")) {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.85);

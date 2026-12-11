@@ -58,7 +58,7 @@
 					getSkills().add(::new("scripts/skills/perks/perk_legend_push_the_advantage"));
 
 				if (::World.getTime().Days >= 150)
-					getSkills().add(::new("scripts/skills/perks/perk_legend_ubernimble"));
+					getSkills().add(::new("scripts/skills/perks/perk_legend_freedom_of_movement"));
 			}
 
 			// Drops

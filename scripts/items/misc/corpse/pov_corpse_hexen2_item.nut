@@ -5,7 +5,7 @@ this.pov_corpse_hexen2_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.pov_corpse_item.create();
 		this.m.ID = "supplies.pov_corpse_hexen2";
 		this.m.Name = "Coven Leader Corpse";
-		this.m.Description = "The coven leader is obiously not human. Every aspect of their appearance is demonic.  A skilled medicus may be able to extract useful materials from this corpse.";
+		this.m.Description = "The coven leader is obviously not human. Every aspect of their appearance is demonic.  A skilled medicus may be able to extract useful materials from this corpse.";
 		this.m.Icon = "consumables/pov_corpse_hexe2.png";
 		this.m.GoodForDays = 10;
 	}

@@ -9,7 +9,7 @@ this.pov_feuerbuchse <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.pov_feuerbuchse";
 		this.m.Name = "Feuerbuchse";
-		this.m.Description = "A rough weapon, capable of raining fiery sharpnel upon the enemy. Heavier than its southern counterpart, its design is meant to maximise overall disruption rather than direct lethality. Can not be used while engaged in melee.";
+		this.m.Description = "A rough weapon, capable of raining fiery shrapnel upon the enemy. Heavier than its southern counterpart, its design is meant to maximise overall disruption rather than direct lethality. Can not be used while engaged in melee.";
 		this.m.Categories = "Firearm, Two-Handed";
 		this.m.Variant = this.Math.rand(1, 2);
 		this.updateVariant();

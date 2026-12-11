@@ -127,7 +127,7 @@ this.pov_vattghern_corpse_rush_effect <- this.inherit("scripts/skills/skill", {
 
 		if(dead[1] >= 0.5)
 		{
-			this.m.Name = "Scavenger\'s Surge (Hightened) (x"+ dead[0] +")";
+			this.m.Name = "Scavenger\'s Surge (Heightened) (x"+ dead[0] +")";
 			_properties.MeleeSkill += 4;
 			_properties.MeleeDefense += 4;
 			_properties.Initiative += 4;

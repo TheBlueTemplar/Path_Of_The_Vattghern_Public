@@ -34,23 +34,17 @@ this.pov_ghoul_corpse_rush_effect <- this.inherit("scripts/skills/skill", {
 				text = this.getDescription()
 			},
 			{
-			    id = 11,
-			    type = "text",
-			    icon = "ui/icons/melee_skill.png",
-			    text = "Gets +[color=" + this.Const.UI.Color.PositiveValue + "] 1 [/color]Melee Skill and Resolve for each ally alive. This bonus stacks up to "+ this.m.MaxBuff +" allied entities."
+				id = 11,
+				type = "text",
+				icon = "ui/icons/melee_skill.png",
+				text = "Gains increased Melee Skill, Melee Defense, and Initiative as more combatants fall in battle."
 			},
 			{
-			    id = 11,
-			    type = "text",
-			    icon = "ui/icons/initiative.png",
-			    text = "Also gets [color=" + this.Const.UI.Color.PositiveValue + "]half[/color] of the above bonus to Initiative."
-			},
-			{
-			    id = 11,
-			    type = "text",
-			    icon = "ui/icons/warning.png",
-			    text = "If less than [color=" + this.Const.UI.Color.NegativeValue + "]6[/color] allies are alive, then this entity loses [color=" + this.Const.UI.Color.NegativeValue + "]10[/color] Resolve and Initiative, and [color=" + this.Const.UI.Color.NegativeValue + "]5[/color] Melee Skill, as well as the above buffs."
-			},
+				id = 12,
+				type = "text",
+				icon = "ui/icons/initiative.png",
+				text = "Once [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color] or more of the starting combatants have fallen, gains an additional [color=" + this.Const.UI.Color.PositiveValue + "]+5[/color] Melee Skill, Melee Defense, and Initiative."
+			}
 		];
 		return ret;
 	}
@@ -126,7 +120,7 @@ this.pov_ghoul_corpse_rush_effect <- this.inherit("scripts/skills/skill", {
 
 		if(dead[1] >= 0.5)
 		{
-			this.m.Name = "[color=#5c3a01]Scavenger\'s Surge (Hightened) (x"+ dead[0] +")[/color]";
+			this.m.Name = "[color=#5c3a01]Scavenger\'s Surge (Heightened) (x"+ dead[0] +")[/color]";
 			_properties.MeleeSkill += 5;
 			_properties.MeleeDefense += 5;
 			_properties.Initiative += 5;

@@ -35,7 +35,7 @@ this.pov_corpse_ghoul2_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "The skin ghoul is larger, faster and more agressive than the normal variety.  The skin ghoul has razor sharp talons that can easily tear through armor.  It isn't entirely clear if this is its own skin or it is wearing the skin of one of its victims.\n\nThis foe has an increadible reach and can attack in a large area, causing severe bleeding wounds.  It also has the ability to consume corpses to heal its wounds and increase its strength."
+			text = "The skin ghoul is larger, faster and more aggressive than the normal variety.  The skin ghoul has razor sharp talons that can easily tear through armor.  It isn't entirely clear if this is its own skin or it is wearing the skin of one of its victims.\n\nThis foe has an incredible reach and can attack in a large area, causing severe bleeding wounds.  It also has the ability to consume corpses to heal its wounds and increase its strength."
 		});
 
 		result.push({

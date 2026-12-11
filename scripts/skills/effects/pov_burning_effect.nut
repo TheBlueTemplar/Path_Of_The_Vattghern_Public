@@ -37,7 +37,7 @@ this.pov_burning_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character is burning!! They lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). \n\n While burning, they also losing [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] damage, and [color=" + this.Const.UI.Color.NegativeValue + "]20%[/color] melee and ranged skill. \n\n On the other hand, they gain [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color] due to the panic of setting the fire out.";
+		return "This character is burning!! They lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). \n\n While burning, they also lose [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] damage, and [color=" + this.Const.UI.Color.NegativeValue + "]20%[/color] melee and ranged skill. \n\n On the other hand, they gain [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color] Initiative as they panic and try to put the fire out.";
 	}
 
 	function resetTime()

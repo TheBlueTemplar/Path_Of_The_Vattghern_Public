@@ -21,7 +21,7 @@ this.pov_unbearable_stench_passive_effect <- this.inherit("scripts/skills/skill"
 
 	function getDescription()
 	{
-		return "This entity emits an extremely uncomforting scent, which makes most nearby enemies shrink and cringe at a mere whiff. Undead eneities, and those not bothered by scent, are unaffected.";
+		return "This entity emits an extremely uncomforting scent, which makes most nearby enemies shrink and cringe at a mere whiff. Undead entities, and those not bothered by scent, are unaffected.";
 	}
 
 	triggerRender = function()

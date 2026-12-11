@@ -4,9 +4,8 @@ this.pov_necromancy_mutagen_blueprint <- this.inherit("scripts/crafting/blueprin
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.pov_necromancy_mutagen";
-		this.m.Type = this.Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = this.new("scripts/items/misc/anatomist/pov_necromancy_mutagen_item");
-		this.m.Cost = 100;
+		this.m.Cost = 80;
 		local ingredients = [
 			{
 				Script = "scripts/items/pov_undead_alpha_item",
@@ -14,14 +13,9 @@ this.pov_necromancy_mutagen_blueprint <- this.inherit("scripts/crafting/blueprin
 			},
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/perks/perk_legend_potion_brewer"
-				]
-			}
-		];
-		this.initSkills(skills);
+		this.initSkills([
+			::Legends.Professions.new(::Legends.Profession.LegendAlchemy)
+		]);
 	}
 
 	function onCraft( _stash )

@@ -6,7 +6,7 @@ this.pov_reader_trait <- this.inherit("scripts/skills/traits/character_trait", {
 		this.m.ID = "trait.pov_reader";
 		this.m.Name = "Learned to Read";
 		this.m.Icon = "ui/traits/pov_reader.png";
-		this.m.Description = "After lots of effort and guidance, %name% has learned how to read, and can benefit from a skill book. This may also help with other taks, generally allowing faster growth";
+		this.m.Description = "After lots of effort and guidance, %name% has learned how to read, and can benefit from a skill book. This may also help with other tasks, generally allowing faster growth";
 	}
 
 	function getTooltip()

@@ -36,7 +36,7 @@ this.pov_corpse_spider2_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 			id = 11,
 			type = "text",
 			//icon = "ui/icons/special.png",
-			text = "This redback webkecht is a rare variant that is extremely dealy.  Normally reclusive, they will immediatly attack if encountered.\n\nEven the largest of creatures know to flee when they see the red markings.  There venom is certain death for any who are exposed."
+			text = "This redback webkecht is a rare variant that is extremely deadly.  Normally reclusive, they will immediately attack if encountered.\n\nEven the largest of creatures know to flee when they see the red markings.  There venom is certain death for any who are exposed."
 		});
 
 		result.push({

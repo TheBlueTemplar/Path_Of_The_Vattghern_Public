@@ -22,7 +22,7 @@ this.pov_schrat_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 
 	function getDescription()
 	{
-		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Flexile Ligaments[/color]: This character\'s legs have mutated to respond with unnatural force and stability, allowing them to resist any attempt to be displaced. Their stance remains firm, even against powerful external forces.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Barkskin[/color]: This character\'s skin has become incredibly rigid, forming a natural armor that absorbs a portion of incoming damage. When bearing a shield, their defensive instincts sharpen further, providing them the best resilience. If damaged substantially by an attack, a sapling takes root to defend them.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Encumbered Frame[/color]: The weight of their altered form makes movement far more taxing, causing them to tire slightly quicker when repositioning. Without a shield to balance their hardened structure, they become weaker to incoming attacks.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Flammable Carapace[/color]: The mutation has an unfortunate drawback..while their body is tougher than normal, it is also highly susceptible to fire, causing them to suffer extreme burns when exposed to flames, though the body has adapted, and is not as reactive as it used to be.";
+		return "[color=" + this.Const.UI.Color.povPerkBlue + "]Flexile Ligaments[/color]: This character\'s legs have mutated to respond with unnatural force and stability, allowing them to resist any attempt to be displaced. Their stance remains firm, even against powerful external forces.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Barkskin[/color]: This character\'s skin has become incredibly rigid, forming a natural armor that absorbs a portion of incoming damage. When bearing a shield, their defensive instincts sharpen further, providing them the best resilience. If damaged substantially by an attack, a sapling takes root to defend them.\n\n[color=" + this.Const.UI.Color.povPerkBlue + "]Encumbered Frame[/color]: The weight of their altered form makes movement far more taxing, causing them to tire slightly quicker when repositioning. Without a shield to balance their hardened structure, they become weaker to incoming attacks.\n\n [color=" + this.Const.UI.Color.povPerkBlue + "]Flammable Carapace[/color]: The mutation has an unfortunate drawback. While their body is tougher than normal, it is also highly susceptible to fire, causing them to suffer extreme burns when exposed to flames, though the body has adapted, and is not as reactive as it used to be.";
 	}
 
 	function getTooltip()
@@ -48,7 +48,7 @@ this.pov_schrat_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 				id = 11,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "If attacked and damaged for more than 5% of their max HP, [color=" + this.Const.UI.Color.PositiveValue + "]Spawns a sapling[/color], if there is a tile available. [color=" + this.Const.UI.Color.NegativeValue + "]6[/color] times per battle."
+				text = "Spawns a sapling at the start of combat if there is space. Taking at least 5% of max HP in a hit can spawn another sapling, up to 6 times per battle."
 			},
 			{
 				id = 11,
@@ -125,6 +125,12 @@ this.pov_schrat_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 		this.m.HeadDamageTaken = 0;
 		this.m.BodyDamageTaken = 0;
 		this.m.Spawned = 0;
+
+		// Defer until the entity manager finishes starting combat for the player roster.
+		::Time.scheduleEvent(::TimeUnit.Virtual, 0, function (_skill)
+		{
+			_skill.spawnSapling();
+		}, this);
 	}
 
 	function onCombatFinished()
@@ -192,38 +198,52 @@ this.pov_schrat_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 	function onDamageReceived( _attacker, _damageHitpoints, _damageArmor )
 	{
 		local actor = this.getContainer().getActor();
-
-		// Max 5 Spawn per battle
-		if (_damageHitpoints >= actor.getHitpointsMax() * 0.05 && this.m.Spawned < 6)
+		if (_damageHitpoints >= actor.getHitpointsMax() * 0.05 && this.m.Spawned < 6 && this.spawnSapling())
 		{
-			local candidates = [];
-			local myTile = actor.getTile();
+			this.m.Spawned += 1;
+		}
+	}
 
-			for( local i = 0; i < 6; i = ++i )
+	function spawnSapling()
+	{
+		local container = this.getContainer();
+		if (::MSU.isNull(container))
+		{
+			return false;
+		}
+
+		local actor = container.getActor();
+		if (::MSU.isNull(actor) || !actor.isAlive() || !actor.isPlacedOnMap())
+		{
+			return false;
+		}
+
+		local myTile = actor.getTile();
+		local candidates = [];
+		for (local i = 0; i < 6; ++i)
+		{
+			if (!myTile.hasNextTile(i))
 			{
-				if (!myTile.hasNextTile(i))
-				{
-				}
-				else
-				{
-					local nextTile = myTile.getNextTile(i);
-
-					if (nextTile.IsEmpty && this.Math.abs(myTile.Level - nextTile.Level) <= 1)
-					{
-						candidates.push(nextTile);
-					}
-				}
+				continue;
 			}
 
-			if (candidates.len() != 0)
+			local nextTile = myTile.getNextTile(i);
+			if (nextTile.IsEmpty && ::Math.abs(myTile.Level - nextTile.Level) <= 1)
 			{
-				local spawnTile = candidates[this.Math.rand(0, candidates.len() - 1)];
-				local sapling = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/schrat_small", spawnTile.Coords);
-				sapling.setFaction(actor.getFaction());
-				sapling.riseFromGround();
-				this.m.Spawned += 1;
+				candidates.push(nextTile);
 			}
 		}
+
+		if (candidates.len() == 0)
+		{
+			return false;
+		}
+
+		local spawnTile = candidates[::Math.rand(0, candidates.len() - 1)];
+		local sapling = ::Tactical.spawnEntity("scripts/entity/tactical/enemies/schrat_small", spawnTile.Coords);
+		sapling.setFaction(actor.getFaction());
+		sapling.riseFromGround();
+		return true;
 	}
 
 	function isHidden()
