@@ -22,8 +22,8 @@ this.pov_named_direwolf_pelt_upgrade <- ::inherit("scripts/items/armor_upgrades/
 		this.m.SpriteCorpseBack = "upgrade_01_back_dead";
 
 		this.m.Value = 1400;
-		this.m.Condition = 25;
-		this.m.ConditionMax = 25;
+		this.m.Condition = 20;
+		this.m.ConditionMax = 20;
 		this.m.StaminaModifier = -1;
 		this.m.SpecialValue = 0; // extra pov bs hehe hoo hah
 		this.m.ThreatModifier = 7;

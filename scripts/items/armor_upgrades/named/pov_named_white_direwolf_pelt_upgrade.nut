@@ -22,8 +22,8 @@ this.pov_named_white_direwolf_pelt_upgrade <- ::inherit("scripts/items/armor_upg
 		this.m.SpriteCorpseBack = "cloak_pelt_wolf_white_01_back_dead";
 
 		this.m.Value = 7500;
-		this.m.Condition = 40;
-		this.m.ConditionMax = 40;
+		this.m.Condition = 35;
+		this.m.ConditionMax = 35;
 		this.m.StaminaModifier = -2;
 		this.m.SpecialValue = 0; // extra pov bs hehe hoo hah
 		this.m.ThreatModifier = 15;

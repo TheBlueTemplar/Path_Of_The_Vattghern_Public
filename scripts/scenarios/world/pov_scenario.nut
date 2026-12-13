@@ -225,32 +225,32 @@ this.pov_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", {
 			bro.improveMood(1.5, "Found the right band to join!");
 		} else if (bro.getBackground().getID() == "background.legend_druid") {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.0);
-			bro.getBaseProperties().DailyWageMult *= 0.3;
+			bro.getBaseProperties().DailyWageMult *= 0.70;
 			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Feels at one with nature");
 		} else if (bro.getBackground().getID() == "background.legend_vala") {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.0);
-			bro.getBaseProperties().DailyWageMult *= 0.3;
+			bro.getBaseProperties().DailyWageMult *= 0.70;
 			::Legends.Professions.Branches.addFavouredEnemy(bro);
 			bro.improveMood(1.5, "Feels at one with nature");
 		} else if (r == 0 || r == 1 || bro.getSkills().hasSkill("trait.hate_beasts")) {
-			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.8);
-			bro.getBaseProperties().DailyWageMult *= 0.8;
+			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.85);
+			bro.getBaseProperties().DailyWageMult *= 0.85;
 			if (!bro.getSkills().hasSkill("trait.hate_beasts")) {
 				bro.getSkills().add(this.new("scripts/skills/traits/hate_beasts_trait"));
 			}
 			bro.improveMood(1.5, "Hates beasts as much as you do");
 		} else if (bro.getSkills().hasSkill("trait.pov_hate_mutants")) {
-			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.9);
-			bro.getBaseProperties().DailyWageMult *= 0.9;
-			bro.improveMood(1.0, "Happy to be on your side");
+			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.85);
+			bro.getBaseProperties().DailyWageMult *= 0.85;
+			bro.improveMood(1.5, "Happy to be on your side");
 		} else if (bro.getSkills().hasSkill("trait.pov_hate_everything")) {
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.8);
 			bro.getBaseProperties().DailyWageMult *= 0.8;
-			bro.improveMood(1.0, "Their hate includes your enemies");
+			bro.improveMood(0.5, "Their hate both you and your enemies");
 		} else {
-			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.30);
-			bro.getBaseProperties().DailyWageMult *= 1.30;
+			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.25);
+			bro.getBaseProperties().DailyWageMult *= 1.25;
 			bro.worsenMood(1.5, "Has heard terrifying things about your kind...");
 		}
 

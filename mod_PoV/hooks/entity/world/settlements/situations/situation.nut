@@ -1,4 +1,4 @@
-::TLW.SituationTooltip <- {};
+::TLW.SituationTooltip <- { UnregisteredRecruitNames = {} };
 
 ::TLW.SituationTooltip.getModifierInfo <- function (_key)
 {
@@ -25,6 +25,12 @@
 			break;
 		case "BeastPartsPriceMult":
 			info = { Name = "Beast Parts Value", Icon = "beast", Kind = "cost" };
+			break;
+		case "PovMutagenPriceMult":
+			info = { Name = "Mutagen Value", Icon = "mutagen", Kind = "income" };
+			break;
+		case "PoVCorpsePriceMult":
+			info = { Name = "Corpse Items Value", Icon = "corpse", Kind = "income" };
 			break;
 		case "RarityMult":
 			info = { Name = "Available Items for sale", Icon = "bag", Kind = "stock" };
@@ -80,70 +86,13 @@
 	return ret;
 }
 
-::TLW.SituationTooltip.isOldDynamicLine <- function (_text)
-{
-	local prefixes = [
-		"Buying Prices ", "Selling Prices ", "Available Items for sale ",
-		"Available Recruits ", "Available Building Materials ", "Available Minerals ",
-		"Available Food ", "Food Items Availability ", "Food Availability ",
-		"Food Value ", "Medicine Availability ", "Medicine Value ",
-		"Building Materials Value ", "Beast Parts Value ", "Incense Value ",
-		"The following backgrounds are added to the recruit pool: ",
-		"Additional Possible Recruits ("
-	];
-	foreach (prefix in prefixes)
-	{
-		if (_text.find(prefix) == 0)
-		{
-			return true;
-		}
-	}
-	return false;
-}
-
-::TLW.SituationTooltip.removeOldDynamicLines <- function (_tooltip, _hasDynamicRecruitList = false)
-{
-	if (!_hasDynamicRecruitList)
-	{
-		foreach (entry in _tooltip)
-		{
-			if (entry != null && "text" in entry && entry.text != null && entry.text.find("Possible Additional Recruits: ") == 0)
-			{
-				_hasDynamicRecruitList = true;
-				break;
-			}
-		}
-	}
-	local ret = [];
-	foreach (entry in _tooltip)
-	{
-		local remove = false;
-		if (entry != null && "icon" in entry && entry.icon != null && "text" in entry && "id" in entry)
-		{
-			if (entry.id == 8 && entry.icon.find("ui/icons/pov_situation_") == 0 && entry.text != null)
-			{
-				remove = this.isOldDynamicLine(entry.text);
-				if (!_hasDynamicRecruitList && (entry.text.find("The following backgrounds are added to the recruit pool: ") == 0 || entry.text.find("Additional Possible Recruits (") == 0))
-				{
-					remove = false;
-				}
-			}
-		}
-		if (!remove)
-		{
-			ret.push(entry);
-		}
-	}
-	return ret;
-}
-
 ::TLW.SituationTooltip.getEffectLine <- function (_name, _kind, _base, _current)
 {
-	if (_base == 0.0 || (_kind == "stock" && _current == 0.0))
+	if (_base == 0.0)
 	{
 		return null;
 	}
-	local ratio = _kind == "stock" ? _base / _current : _current / _base;
+	local ratio = _current / _base;
 	local change = ::Math.round((ratio - 1.0) * 100.0);
 	if (change == 0)
 	{
@@ -158,22 +107,63 @@
 	return _name + " " + verb + " by [color=" + color + "]" + magnitude + "%[/color]";
 }
 
+::TLW.SituationTooltip.getRecruitName <- function (_background)
+{
+	local definitions = ::Legends.Backgrounds.BackgroundDefObjects;
+	if (typeof _background == "integer")
+	{
+		return _background in definitions ? definitions[_background].Name : null;
+	}
+	if (typeof _background != "string")
+	{
+		return null;
+	}
+
+	local script = _background.find("scripts/") == 0 ? _background : "scripts/skills/backgrounds/" + _background;
+	if (script.slice(-4) == ".nut")
+	{
+		script = script.slice(0, -4);
+	}
+
+	local hash = ::IO.scriptHashByFilename(script);
+	if (hash == null)
+	{
+		return null;
+	}
+	if (hash in definitions)
+	{
+		return definitions[hash].Name;
+	}
+
+	if (!(script in this.UnregisteredRecruitNames))
+	{
+		local background = ::new(script);
+		this.UnregisteredRecruitNames[script] <- background != null ? background.getNameOnly() : null;
+	}
+	return this.UnregisteredRecruitNames[script];
+}
+
 ::TLW.SituationTooltip.getRecruitNames <- function (_situation)
 {
+	local names = [];
+	// Mirage Sightings rolls for its recruit, so its hook supplies a stable tooltip note.
+	if (_situation.getID() == "situation.mirage_sightings")
+	{
+		return names;
+	}
+
 	local draft = [];
 	_situation.onUpdateDraftList(draft);
-	local names = [];
+	local seen = {};
 	foreach (background in draft)
 	{
-		local name = null;
-		if (typeof background == "integer")
+		if (background in seen)
 		{
-			name = ::Legends.Backgrounds.getName(background);
+			continue;
 		}
-		else if (typeof background == "string")
-		{
-			name = background;
-		}
+		seen[background] <- true;
+
+		local name = this.getRecruitName(background);
 		if (name != null && name.len() > 0 && names.find(name) == null)
 		{
 			names.push(name);
@@ -199,8 +189,6 @@
 ::TLW.SituationTooltip.addDynamicRows <- function (_situation, _tooltip)
 {
 	local ret = this.removeLegendsRows(_tooltip);
-	local recruits = this.getRecruitNames(_situation);
-	ret = this.removeOldDynamicLines(ret, recruits.len() > 0);
 
 	local original = ::new("scripts/entity/world/settlement_modifiers");
 	local changed = ::new("scripts/entity/world/settlement_modifiers");
@@ -208,6 +196,7 @@
 	local keys = [
 		"BuyPriceMult", "SellPriceMult", "FoodPriceMult", "MedicalPriceMult",
 		"BuildingPriceMult", "IncensePriceMult", "BeastPartsPriceMult",
+		"PovMutagenPriceMult", "PoVCorpsePriceMult",
 		"RarityMult", "FoodRarityMult", "MedicalRarityMult", "MineralRarityMult",
 		"BuildingRarityMult", "RecruitsMult", "StablesMult"
 	];
@@ -215,7 +204,7 @@
 	foreach (key in keys)
 	{
 		local info = this.getModifierInfo(key);
-		if (info == null || !(key in original) || !(key in changed) || original[key] == 0.0)
+		if (info == null || !(key in original) || !(key in changed))
 		{
 			continue;
 		}
@@ -232,6 +221,7 @@
 		}
 	}
 
+	local recruits = this.getRecruitNames(_situation);
 	if (recruits.len() > 0)
 	{
 		ret.push({
@@ -243,16 +233,3 @@
 	}
 	return ret;
 }
-
-::TLW.HooksMod.hook("scripts/entity/world/settlements/situations/situation", function (q)
-{
-	q.getTooltip = @(__original) function ()
-	{
-		local tooltip = __original();
-		if (!::TLW.PovSituation)
-		{
-			return tooltip;
-		}
-		return ::TLW.SituationTooltip.addDynamicRows(this, tooltip);
-	}
-});

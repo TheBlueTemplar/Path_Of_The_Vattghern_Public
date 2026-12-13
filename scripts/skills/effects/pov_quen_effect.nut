@@ -168,9 +168,9 @@ this.pov_quen_effect <- this.inherit("scripts/skills/skill", {
 					hitInfo.BodyPart = this.Const.BodyPart.Body;
 					hitInfo.BodyDamageMult = 1.0;
 					hitInfo.FatalityChanceMult = 0.0;
-					_attacker.onDamageReceived(_attacker, null, hitInfo);
-
+					// Hex can relay this hit back before the damage call returns.
 					this.m.Reflected = true;
+					_attacker.onDamageReceived(_attacker, null, hitInfo);
 				}
 			}
 		}

@@ -13,8 +13,8 @@
 ::includeFiles(::IO.enumerateFiles("mod_PoV/!!config"));
 // Load all files in Prio Config Folder
 ::includeFiles(::IO.enumerateFiles("mod_PoV/!config"));
-// Load all files in Config Folder
-::includeFiles(::IO.enumerateFiles("mod_PoV/config"));
+// Loads PoV's config (done in separate file, cause it ensures compat with other mods) eg. PoV replaces Undead lists, with SSU installed, this ensures SSU's stuff spawns too
+::include("mod_PoV/load_config.nut");
 // load register folder
 ::includeFiles(::IO.enumerateFiles("mod_PoV/register"));
 // Load all files in Settings Folder

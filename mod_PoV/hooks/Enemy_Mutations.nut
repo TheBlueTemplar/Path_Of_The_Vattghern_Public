@@ -108,6 +108,20 @@
 // Enemy Mutatuin System
 ::TLW.MutateEntity <-
 {
+	deferCompanionMutation = function(_actor, _mutation)
+	{
+		// Deployed companions run the animal's onInit before their owner assigns their faction.
+		// This is done to avoid having them get mutated
+		if (_actor.m.PovMutationFactionAssigned) return false;
+
+		local className = _actor.ClassName;
+		if (className.find("companions_") != 0 && className != "wardog" && className != "warhound" && className != "warwolf")
+			return false;
+
+		_actor.m.PovPendingMutation = _mutation;
+		return true;
+	},
+
 	// Function that handles actor's name change if he has multiple mutations
 	function renameActor(_actor, _oldName)
 	{
@@ -167,6 +181,10 @@
 		{
 			return;
 		}
+
+		// actors in the Player or PlayerAnimals faction skip the mutation roll. Enemy companions still roll normally.
+		if (deferCompanionMutation(_actor, @(actor) ::TLW.MutateEntity.mutate_entity(actor, _chance, _mutations, _hard))) return;
+		if (_actor.getFaction() == ::Const.Faction.Player || _actor.getFaction() == ::Const.Faction.PlayerAnimals) return;
 
 		local prevName = _actor.m.Name; // Saves actors original name, can be used in other funcs below
 		local possibleMutations = _mutations;	// List of all possible mutations
@@ -248,13 +266,13 @@
 				::TLW.Mod.Debug.printLog("Rolling for second mutation: " + secondRoll + " vs " + secondMutationChance);
 				if (secondRoll <= secondMutationChance)
 				{
-				    // Remove the mutation previosuly added from the array, to avoid duplication
-				    possibleMutations.remove(possibleMutations.find(mutations))
+				    // Exclude the first mutation for this enemy without changing the shared pool.
+				    local remainingMutations = possibleMutations.filter(@(_index, _mutation) _mutation != mutations);
 				    // Fallback for second mut
-				    if (possibleMutations.len() !=0)
+				    if (remainingMutations.len() != 0)
 				    {
 				    	// Pick a second mutation from the remaining options
-				    	local secondMutations = possibleMutations[this.Math.rand(0, possibleMutations.len() - 1)]
+				    	local secondMutations = remainingMutations[this.Math.rand(0, remainingMutations.len() - 1)];
 					    // Apply the second mutation
 					    ::TLW.Mod.Debug.printLog("Rolled second mutation number: " + secondMutations);
 					    ::TLW.EnemyMut.MutationFactory[secondMutations](_actor, _hard);
@@ -287,6 +305,14 @@
 		{
 			return;
 		}
+
+		// same as lines 184 - 186
+		// Thinking about disabling this for the lols
+		// I did disable this part xd
+		/*
+		if (::TLW.MutateEntity.deferCompanionMutation(_actor, @(actor) ::TLW.Chaos.add_mutation_all(actor, _hard))) return;
+		if (_actor.getFaction() == ::Const.Faction.Player || _actor.getFaction() == ::Const.Faction.PlayerAnimals) return;
+		*/
 
 		local prevName = _actor.m.Name; // Saves actors original name, can be used in other funcs below
 		local roll;

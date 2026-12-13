@@ -1,4 +1,18 @@
 ::mods_hookNewObject("ui/screens/tooltip/tooltip_events", function(o){
+	local general_querySettlementStatusEffectTooltipData = o.general_querySettlementStatusEffectTooltipData;
+	o.general_querySettlementStatusEffectTooltipData = function (_statusEffectId)
+	{
+		local tooltip = general_querySettlementStatusEffectTooltipData(_statusEffectId);
+		if (!::TLW.PovSituation || tooltip == null)
+		{
+			return tooltip;
+		}
+
+		// At this point Legends and the individual situation have both added their rows.
+		local situation = this.World.State.getCurrentTown().getSituationByID(_statusEffectId);
+		return ::TLW.SituationTooltip.addDynamicRows(situation, tooltip);
+	};
+
 	local appendCampUpgradeWarning = function (_tooltip)
 	{
 		if (_tooltip == null) return _tooltip;

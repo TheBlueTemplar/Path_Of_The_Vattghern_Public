@@ -3,8 +3,8 @@
 	{
 		__original();
 		this.m.Value = 800; //up from 600
-		this.m.Condition = 25;
-		this.m.ConditionMax = 25;
+		this.m.Condition = 20;
+		this.m.ConditionMax = 20;
 		this.m.StaminaModifier = -1;
 		this.m.ThreatModifier = 7;
 	}

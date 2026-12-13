@@ -22,7 +22,7 @@
 ::TLW <- {
 	ID = "mod_PoV",
 	Name = "Path of the Vatt\'ghern", //PoV
-	Version = "5.0.1", // "Fk it we Ball" Edition
+	Version = "5.0.2", // "Fk it we Ball" Edition
 	//EnableEnemyMutation = true,	//default settings
 	//Overhaul = true,
 	EnemyMutationScaling = true,
@@ -42,10 +42,10 @@
 };
 
 ::TLW.HooksMod <- ::Hooks.register(::TLW.ID, ::TLW.Version, ::TLW.Name);
-::TLW.HooksMod.require("mod_legends >= 20.0.4", "mod_legends_assets >= 20.0.0", "mod_modern_hooks >= 0.4.0", "vanilla(>=1.5.2-3)", "mod_msu >= 1.9.0");
+::TLW.HooksMod.require("mod_legends >= 20.0.6", "mod_legends_assets >= 20.0.0", "mod_modern_hooks >= 0.4.0", "vanilla(>=1.5.2-3)", "mod_msu >= 1.9.0");
 ::TLW.HooksMod.conflictWith("mod_silver_weapons", "mod_PFI", "mod_TLW", "mod_weapons_updated", "mod_weapons", "mod_reforged", "mod_cccp_vomit", "mod_specialist_skills_reinstated", "craftable_anatomist_potions_legends");
 
-::TLW.HooksMod.queue(">mod_legends", ">mod_msu", ">mod_nggh_magic_concept", ">mod_sellswords", ">mod_ROTUC", function () {
+::TLW.HooksMod.queue(">mod_legends", ">mod_msu", ">mod_nggh_magic_concept", ">mod_sellswords", ">mod_ROTUC", "<mod_world_editor_legends", function () {
 	// Register with MSU so people know to update (Public Branch)
 	::TLW.Mod <- ::MSU.Class.Mod(::TLW.ID, ::TLW.Version, ::TLW.Name);
 	::TLW.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/TheBlueTemplar/Path_of_the_Vattghern_Public");

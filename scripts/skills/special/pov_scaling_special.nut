@@ -42,9 +42,11 @@ this.pov_scaling_special <- this.inherit("scripts/skills/skill", {
 		if (!::TLW.EnemyScaling)
 		{
 			this.removeSelf();
+			return;
 		}
 
-		if (this.Tactical.isActive())
+		// A companion can receive this skill before its faction is assigned.
+		if (this.Tactical.isActive() && this.getContainer().getActor().getFaction() > ::Const.Faction.PlayerAnimals)
 		{
 			getBonus(_properties);
 		}	

@@ -32,9 +32,7 @@ this.pov_donkeys_scenario <- this.inherit("scripts/scenarios/world/starting_scen
 		}
 
 		local bros = roster.getAll();
-		bros[0].setStartValuesEx([
-			"legend_peddler_commander_background"//avatar
-		]);
+		bros[0].setStartValuesEx([::Legends.Background.LegendCommanderPeddler]);
 		bros[0].getBackground().m.RawDescription = "{You are not sure how exactly you are going to handle the world like that. But you do have your wit, and some well hooved friends to help you along.}";
 		bros[0].setPlaceInFormation(13);
 		bros[0].getBaseProperties().Hitpoints += 15;
@@ -50,9 +48,7 @@ this.pov_donkeys_scenario <- this.inherit("scripts/scenarios/world/starting_scen
 		bros[0].getSprite("socket").setBrush("bust_base_caravan");
 		bros[0].getSprite("miniboss").setBrush("bust_miniboss_trader");
 
-		bros[1].setStartValuesEx([
-			"legend_donkey_background"
-		]);
+		bros[1].setStartValuesEx([::Legends.Background.LegendDonkey]);
 		bros[1].setPlaceInFormation(3);
 		bros[1].getBaseProperties().MeleeSkill += 5;
 		bros[1].getBaseProperties().RangedDefense += 4;
@@ -67,9 +63,7 @@ this.pov_donkeys_scenario <- this.inherit("scripts/scenarios/world/starting_scen
 		talents[this.Const.Attributes.MeleeSkill] = 2;
 		bros[1].getSprite("socket").setBrush("bust_base_caravan");
 
-		bros[2].setStartValuesEx([
-			"legend_donkey_background"
-		]);
+		bros[2].setStartValuesEx([::Legends.Background.LegendDonkey]);
 		bros[2].setPlaceInFormation(4);
 		bros[2].getBaseProperties().MeleeSkill += 5;
 		bros[2].getBaseProperties().RangedDefense += 4;
@@ -84,9 +78,7 @@ this.pov_donkeys_scenario <- this.inherit("scripts/scenarios/world/starting_scen
 		talents[this.Const.Attributes.Fatigue] = 2;
 		bros[2].getSprite("socket").setBrush("bust_base_caravan");
 
-		bros[3].setStartValuesEx([
-			"legend_donkey_background"
-		]);
+		bros[3].setStartValuesEx([::Legends.Background.LegendDonkey]);
 		bros[3].setPlaceInFormation(5);
 		bros[3].getBaseProperties().MeleeSkill += 5;
 		bros[3].getBaseProperties().RangedDefense += 4;
@@ -252,13 +244,18 @@ this.pov_donkeys_scenario <- this.inherit("scripts/scenarios/world/starting_scen
 
 	function onGenerateBro(bro)
 	{
-		if (bro.getBackground().getID() == "background.peddler" || bro.getBackground().getID() == "background.caravan_hand_background" || bro.getBackground().getID() == "background.legend_donkey" || bro.getBackground().getID() == "pov_caravan_guard_background")
+		local background = bro.getBackground();
+		local id = background.getID();
+		if (id == ::Legends.Backgrounds.getID(::Legends.Background.Peddler)
+			|| id == ::Legends.Backgrounds.getID(::Legends.Background.CaravanHand)
+			|| id == ::Legends.Backgrounds.getID(::Legends.Background.LegendDonkey)
+			|| id == "background.pov_caravan_guard")
 		{
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.70);
 			bro.getBaseProperties().DailyWageMult *= 0.70;
 			bro.getSkills().update();
 		}
-		else if (bro.getBackground().isBackgroundType(this.Const.BackgroundType.Combat))
+		else if (background.isBackgroundType(this.Const.BackgroundType.Combat))
 		{
 			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.40);
 			bro.getBaseProperties().DailyWageMult *= 1.40;

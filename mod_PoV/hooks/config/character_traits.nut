@@ -20,7 +20,7 @@
 		"scripts/skills/traits/pov_monster_hunter_trait"
 	],
 	[
-		"trait.pov_pov_misanthropist",
+		"trait.pov_misanthropist",
 		"scripts/skills/traits/pov_misanthropist_trait"
 	],
 	[

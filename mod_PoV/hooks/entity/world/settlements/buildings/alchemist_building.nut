@@ -147,36 +147,17 @@
 		
 		__original( _list, _stash, _priceMult, _allowDamagedEquipment);
 		
-		// Remove SSU Sequences from shops (ingame option)
+		// SSU appends its stock inside the original call.
 		if (::TLW.hasSSU && ::TLW.SSUTweaks)
 		{
-			// Remove uneeded items (more simple, blunt method)
-			for (local i = _list.len() - 1; i >= 0; i--) 
+			local items = _stash.getItems();
+			for (local i = items.len() - 1; i >= 0; --i)
 			{
-			    if (_list[i].S == "misc/anatomist/ssu_alp_sequence_item" || _list[i].S == "misc/anatomist/ssu_direwolf_sequence_item" || _list[i].S == "misc/anatomist/ssu_goblin_sequence_item" || _list[i].S == "misc/anatomist/ssu_nachzehrer_sequence_item" || _list[i].S == "misc/anatomist/ssu_orc_sequence_item" || _list[i].S == "misc/anatomist/ssu_serpent_sequence_item" || _list[i].S == "misc/anatomist/ssu_unhold_sequence_item" || _list[i].S == "misc/anatomist/ssu_webknecht_sequence_item")
-			    {
-			        _list.remove(i);
-			    }
+				if (::MSU.isKindOf(items[i], "ssu_sequence_item"))
+				{
+					_stash.removeByIndex(i);
+				}
 			}
-
-			// Filtering method, doesnt really work...
-			/*for (local i = _list.len() - 1; i >= 0; i--)
-			{
-			    local s = _list[i].S;
-			    if (s == "misc/anatomist/alp_sequence_item" ||
-			        s == "misc/anatomist/direwolf_sequence_item" ||
-			        s == "misc/anatomist/goblin_sequence_item" ||
-			        s == "misc/anatomist/nachzehrer_sequence_item" ||
-			        s == "misc/anatomist/orc_sequence_item" ||
-			        s == "misc/anatomist/serpent_sequence_item" ||
-			        s == "misc/anatomist/unhold_sequence_item" ||
-			        s == "misc/anatomist/webknecht_sequence_item")
-			    {
-			        _list.remove(i);
-			    }
-			}*/
 		}
-		
 	}
-
 });

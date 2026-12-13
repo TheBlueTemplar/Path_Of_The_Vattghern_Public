@@ -9,7 +9,7 @@
 		this.addSkill(heartseeker);
 
 		::Legends.Actives.grant(this, ::Legends.Active.Lunge, function (_skill) {
-			_skill.m.isGreatLunge = true;
+			_skill.m.IsGreatLunge = true;
 		}.bindenv(this));
 	}
 

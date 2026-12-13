@@ -1,17 +1,20 @@
-// SSU Sequences incompat with PoV Mutations
-local checkSequence = ::Mod_Sellswords.checkSequence;
-::Mod_Sellswords.checkSequence = function (_actor, _flag) 
+// Stop at the item entry point so SSU cannot apply a Sequence after removing the actor.
+::TLW.HooksMod.hook("scripts/items/misc/anatomist/ssu_sequence_item", function(q)
 {
-    if (_actor.getFlags().getAsInt("pov_ActiveMutations") >= 1)
-    {
-        _actor.getItems().transferToStash(::World.Assets.getStash());
-        _actor.getSkills().onDeath(::Const.FatalityType.Suicide);
-        ::Legends.addFallen(_actor, "Died to Conflicting Mutations");
-        ::World.getPlayerRoster().remove(_actor);
-        return;
-    }
-    checkSequence(_actor, _flag);
-}
+	q.onUse = @(__original) function(_actor, _item = null)
+	{
+		if (_actor.getFlags().getAsInt("pov_ActiveMutations") < 1)
+		{
+			return __original(_actor, _item);
+		}
+
+		_actor.getItems().transferToStash(::World.Assets.getStash());
+		_actor.getSkills().onDeath(::Const.FatalityType.Suicide);
+		::Legends.addFallen(_actor, "Died to Conflicting Mutations");
+		::World.getPlayerRoster().remove(_actor);
+		return true;
+	}
+});
 
 // FROM HERE BELOW: REMOVE SSU SEQUENCES (OPTIONAL)
 // Also similar shit on alchemist_building.nut
@@ -36,101 +39,16 @@ local doHostileSequencePotionDrop = ::Mod_Sellswords.doHostileSequencePotionDrop
 	doHostileSequencePotionDrop(_killer, _skill, _tile, _fatalityType, _actor);
 }
 
-local add_direwolf = ::Mod_Sellswords.add_direwolf;
-::Mod_Sellswords.add_direwolf = function (_actor, complete)
+// These helpers give hostile units both their Sequence and its associated perks.
+foreach (name in ["add_direwolf", "add_serpent", "add_ghoul", "add_spider", "add_unhold",
+	"add_orc", "add_necrosavant", "add_goblin", "add_basilisk", "add_hyena"])
 {
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
+	local addHostileSequence = ::Mod_Sellswords[name];
+	::Mod_Sellswords[name] = function(_actor, _complete)
 	{
-		return;
-	}
-	add_direwolf(_actor,complete);
-}
-
-local add_serpent = ::Mod_Sellswords.add_serpent;
-::Mod_Sellswords.add_serpent = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_serpent(_actor,complete);
-}
-
-local add_ghoul = ::Mod_Sellswords.add_ghoul;
-::Mod_Sellswords.add_ghoul = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_ghoul(_actor,complete);
-}
-
-local add_spider = ::Mod_Sellswords.add_spider;
-::Mod_Sellswords.add_spider = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_spider(_actor,complete);
-}
-
-local add_unhold = ::Mod_Sellswords.add_unhold;
-::Mod_Sellswords.add_unhold = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_unhold(_actor,complete);
-}
-
-local add_orc = ::Mod_Sellswords.add_orc;
-::Mod_Sellswords.add_orc = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_orc(_actor,complete);
-}
-
-local add_necrosavant = ::Mod_Sellswords.add_necrosavant;
-::Mod_Sellswords.add_necrosavant = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_necrosavant(_actor,complete);
-}
-
-local add_goblin = ::Mod_Sellswords.add_goblin;
-::Mod_Sellswords.add_goblin = function (_actor, complete)
-{
-	if (::TLW.hasSSU && ::TLW.SSUTweaks)
-	{
-		return;
-	}
-	add_goblin(_actor,complete);
-}
-
-// MY METHOD (WRONG)
-/*::TLW.HooksMod.hook("mod_sellswords/config/sequence_logic", function(q) {
-	// Failed attempt for now
-	q.checkSequence = @(__original) function (_actor, _flag)
-	{
-
-		if (_actor.getFlags().getAsInt("pov_ActiveMutations") >= 1)
+		if (!::TLW.SSUTweaks)
 		{
-			_actor.getItems().transferToStash(this.World.Assets.getStash());
-			_actor.getSkills().onDeath(this.Const.FatalityType.None);
-			::Legends.addFallen(_actor, "The Vattghern mutations are not compatible with others. Bro learned this the hard way :(");
-			this.World.getPlayerRoster().remove(_actor);
+			return addHostileSequence(_actor, _complete);
 		}
-
-		return __original(_actor, _flag);
 	}
-
-});*/
+}

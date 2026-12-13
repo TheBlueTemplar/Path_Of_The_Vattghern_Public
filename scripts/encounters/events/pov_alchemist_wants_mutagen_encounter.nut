@@ -209,7 +209,7 @@ this.pov_alchemist_wants_mutagen_encounter <- this.inherit("scripts/encounters/e
                 candidates_peddler.push(bro);
             }
 
-            if (bro.getBackground().getID() == "background.legend_peddler_commander_background")
+            if (bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderPeddler))
             {
                 candidates_merchant.push(bro);
             }

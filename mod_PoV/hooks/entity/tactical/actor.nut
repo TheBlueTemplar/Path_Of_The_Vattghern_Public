@@ -1,6 +1,19 @@
 ::TLW.HooksMod.hook("scripts/entity/tactical/actor", function (q) {
 	// THERE IS ANOTHER TREE HOOK BELOW!
 
+	q.m.PovPendingMutation <- null;
+	q.m.PovMutationFactionAssigned <- false;
+
+	q.setFaction = @(__original) function (_faction) {
+		__original(_faction);
+		if (_faction == ::Const.Faction.None) return;
+
+		this.m.PovMutationFactionAssigned = true;
+		local mutation = this.m.PovPendingMutation;
+		this.m.PovPendingMutation = null;
+		if (mutation != null) mutation(this);
+	}
+
 	// Custom Srprite Layers Addition
 	q.onInit = @(__original) function () {
 		// Original below and must stay there
@@ -88,15 +101,16 @@
 
 		// PoV Extra Scaling (optional)
 		if (::World.State.getPlayer() != null && this.Tactical.isActive()
-			&& ::TLW.EnemyScaling && this.getFaction() != this.Const.Faction.Player)
+			&& ::TLW.EnemyScaling && this.getFaction() != this.Const.Faction.Player
+			&& this.getFaction() != this.Const.Faction.PlayerAnimals)
 		{
 			this.m.Skills.add(this.new("scripts/skills/special/pov_scaling_special"));
 		}
 
 		// If SSU Tweaks enabled, remove their Armor Encumburance Effect
 		if (::TLW.hasSSU && ::TLW.SSUTweaks) {
-			if (this.getSkills().hasSkill("effects.ptr_armor_fatigue_recovery")) {
-				this.getSkills().removeByID("effects.ptr_armor_fatigue_recovery");
+			if (this.getSkills().hasSkill("effects.ssu_ptr_armor_fatigue_recovery")) {
+				this.getSkills().removeByID("effects.ssu_ptr_armor_fatigue_recovery");
 			}
 		}
 

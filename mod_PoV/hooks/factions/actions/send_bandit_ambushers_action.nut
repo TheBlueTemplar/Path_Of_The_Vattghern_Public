@@ -29,6 +29,8 @@
 			});
 		}
 
+		if (settlements.len() == 0) return false;
+
 		local settlement = this.pickWeightedRandom(settlements);
 
 		// --- Legends scaling ---

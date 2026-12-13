@@ -1,4 +1,4 @@
-::TLW.HooksMod.hook("scripts/entity/tactical/warhound", function ( q )
+::TLW.HooksMod.hook("scripts/entity/tactical/warwolf", function ( q )
 {
 	q.onInit = @(__original) function()
 	{

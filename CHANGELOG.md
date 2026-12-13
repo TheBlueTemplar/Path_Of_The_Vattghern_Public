@@ -1,4 +1,45 @@
-# v5.0.0 "Fk it we Ball" Edition
+# v5.0.2 "Fk it we Ball" Edition
+
+*Bunch of fixes, and an attempt at resolving various compatibility issues and improving the overall experience when playing with other popular mods. I am sure there will still be remaining bugs and lots of compat stuff to tweak, so please inform me*
+
+## Changelog v5.0.2:
+
+### FIXES
+
+* Fixed a camp save issue caused by autopsies. Their drops still appear in the camp report, and loading an older save clears invalid crafting records left by this bug. Thanks to Emo for tracking it down.
+* Fixed a stack overflow when Quen reflected damage while a Hexe's Hex was sharing damage.
+* Fixed the Donkeys origin failing to start and restored its intended recruitment bonuses. 
+* Updated the alchemist's mutagen encounter to recognize the Commander Peddler.
+* Fixed duplicate settlement situation tooltip rows. Stock changes now point in the correct direction, and recruit lists show in-game background names. PoV generates rows for its own price modifiers too, including mutagen and corpse values. Turning off PoV Situation Tooltips now properly restores the Legends (or other mods) display.
+* Fixed enemy mutation rolls shrinking the pool for later enemies when a second mutation was picked (Ancient bug, randomly found and fixed).
+* Restored and fixed Great Lunge on regular and named Swordstaves (was causing crash in combination with SSU somehow)
+* Corrected the icons for PoV's tabard variants.
+* Fixed a bandit ambush error when there are no eligible settlements.
+
+### COMPATIBILITY
+
+* PoV now requires Legends v20.0.6 or newer.
+* **Animal Companions (AC):** Player animals skip PoV's enemy scaling and normal mutation rolls. Companions now wait for their faction to be assigned before rolling for a mutation, so enemy companions can still roll normally. *Chaos Mode can still give player animals mutations.*
+* **Sellswords Updated:** PoV keeps its brigand and undead rosters and preserves SSU's additions to the shared undead rosters. Fixed SSU Sequence handling on PoV mutants. The optional SSU Tweaks now correctly disable enemy Sequences, remove Sequences from alchemist stock, and disable SSU Encumbrance.
+* **World Editor:** Added PoV's Forsaken, Hostile Mercenaries, and Flesh Golems to the troop template picker. The Forsaken hunt requires a Forsaken camp when added through the editor.
+* **Breditor:** Added Caravan Guard and Seer to the background picker and Reader to the trait picker. Corrected the Misanthropist trait ID and aligned the displayed stat ceilings with PoV's base rolls.
+
+### BALANCE
+
+* **Path of the Vatt'ghern origin:** Adjusted hiring costs, wages, and starting mood for different recruits. Druids and Valas now receive a 30% wage discount.
+* **Direwolf Pelts:** -5 Armor for all variants.
+
+
+## Changelog v5.0.1:
+
+### FIXES
+
+* Removed PoV hooks for the Bandit Veteran, Barbarian Marauder, and Armed Infected Peasant that were producing script errors.
+* Fixed PoV's base stats being applied too late for Legends' named rolls on the crafted Schrat, Greenwood Schrat, and Kraken shields and the Named Lindwurm Shield. The crafted Kraken shield now rolls from a 25-35 base bash damage range.
+
+### IMPROVEMENTS
+
+* Added the Nexus Mods link to PoV's mod registry. GitHub remains the update source.
 
 ## Changelog v5.0.0 "Fk it we Ball" Edition:
 *Here is another big update, after so many months of me (The Blue Templar) being away. Huge thanks to Celestial for maintaining my mod during my absence! This update's purpose is to ensure that PoV as it is works with new Legends, along with some fixes, improvements and tweaks. (Yeah....in the end it did not stay there and I did lots more stuff XD) Due to the scale of the Legends V20 update, there might be many bugs, and balance will most likely be off and need more tweaking. Expect a few follow up patches and enjoy!*
