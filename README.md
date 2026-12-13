@@ -1,7 +1,7 @@
 # Path of the Vatt'ghern
 
 - **Below you will find a brief explanation of the mod and its main features, as well as download instructions**
-- PoV also has its own [Wiki](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/wiki), check it out! **CURRENTLY NOT UP TO DATE** - But still give it a read to get a gfeneral idea of what the mod does
+- PoV also has its own [Wiki](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/wiki), check it out! **CURRENTLY NOT UP TO DATE** - But still give it a read to get a general idea of what the mod does
 - Before reading this and playing the mod, check out its [License](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/tree/main?tab=License-1-ov-file) and the Community's [Code of Conduct](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/tree/main?tab=coc-ov-file)
 - If you want to contribute to the mod, check out [Contributing](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/tree/main?tab=contributing-ov-file)
 - For all the attributions, check out [Credits](https://github.com/TheBlueTemplar/Path_Of_The_Vattghern_Public/blob/main/CREDITS.md)
