@@ -1,4 +1,6 @@
 this.pov_spiked_warhound_item <- this.inherit("scripts/items/accessory/legend_warhound_item", {
+	m = {},
+
 	function create()
 	{
 		this.legend_warhound_item.create();
