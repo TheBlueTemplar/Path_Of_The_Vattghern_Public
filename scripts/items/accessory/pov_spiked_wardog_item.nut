@@ -1,4 +1,6 @@
 this.pov_spiked_wardog_item <- this.inherit("scripts/items/accessory/legend_wardog_item", {
+	m = {},
+
 	function create()
 	{
 		this.legend_wardog_item.create();
