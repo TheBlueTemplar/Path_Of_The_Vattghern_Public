@@ -11,7 +11,19 @@
 				text = "Damage done increased by [color=" + this.Const.UI.Color.PositiveValue + "]7%[/color]."
 			}
 		);
+		ret.push({
+			id = 14,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "[color=%positive%]+1[/color] Block."
+		});
 		return ret;
+	}
+
+	q.onUpdate = @(__original) function (_properties)
+	{
+		__original(_properties);
+		_properties.Block += 1;
 	}
 
 	q.onAnySkillUsed = @(__original) function (_skill, _targetEntity, _properties)

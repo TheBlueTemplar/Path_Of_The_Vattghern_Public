@@ -122,6 +122,7 @@ this.pov_forsaken_background <- this.inherit("scripts/skills/backgrounds/charact
 		}
 		//this.m.Ethnicity = this.Math.rand(0, 2);
 		this.m.Faces = this.Const.Faces.AllWhiteFemale;
+		this.m.Bodies = ::Const.Bodies.NorthernFemale;
 		this.m.Hairs = this.Const.Hair.AllFemale;
 		this.m.HairColors = this.Const.HairColors.Young;
 		this.m.Beards = null;

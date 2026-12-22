@@ -7,7 +7,7 @@ this.pov_autopsy_necro_item <- this.inherit("scripts/items/misc/anatomist/anatom
 		this.m.Name = "Necromancer Autopsy";
 		this.m.Description = "The flesh is riddled with worms you glimpse a larger red worm among them, but an overwhelming feeling of dread causes you to look away.  Perhaps you can extract it in one piece for further study.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_necro.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_necro.png";
 		this.m.Value = 300;
 	}
 

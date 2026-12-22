@@ -7,7 +7,7 @@ this.pov_autopsy_zombie2_item <- this.inherit("scripts/items/misc/anatomist/anat
 		this.m.Name = "Wiederganger Knight Autopsy";
 		this.m.Description = "The autopsy is more a process of prying apart the fused armor.  On the inside you find mostly puss and worms.  During this gruesome process you have an uneasy feeling that you are being watched.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_zombie2.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_zombie2.png";
 		this.m.Value = 300;
 	}
 

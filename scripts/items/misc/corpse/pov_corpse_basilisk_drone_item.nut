@@ -6,7 +6,7 @@ this.pov_corpse_basilisk_drone_item <- this.inherit("scripts/items/misc/corpse/p
 		this.m.ID = "supplies.pov_corpse_basilisk_drone";
 		this.m.Name = "Basilisk Drone Corpse";
 		this.m.Description = "This corpse of a magnificent beast is still in fairly good condition.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_basilisk_drone.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_basilisk_drone.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -29,7 +29,7 @@ this.pov_corpse_basilisk_drone_item <- this.inherit("scripts/items/misc/corpse/p
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_basilisk_drone.png",
+				image = "consumables/enemies/pov_enemy_basilisk_drone.png",
 		});
 
 		result.push({

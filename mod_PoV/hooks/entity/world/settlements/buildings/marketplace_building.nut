@@ -25,6 +25,25 @@
 			}
 		]);
 		
+		local settlement = this.getSettlement();
+		if (settlement.isSouthern())
+		{
+			_list.push({
+				R = 95,
+				P = 1.0,
+				S = "accessory/gloves/pov_monk_wraps"
+			});
+		}
+
+		if (!settlement.isSouthern() && settlement.getTile().SquareCoords.Y >= this.World.getMapSize().Y / 2.0)
+		{
+			_list.push({
+				R = 94,
+				P = 1.0,
+				S = "legend_helmets/vanity/pov_named_helmet_xmas_hat"
+			});
+		}
+
 		__original( _list, _stash, _priceMult, _allowDamagedEquipment);
 				
 	}

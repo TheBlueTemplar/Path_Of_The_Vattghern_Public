@@ -20,7 +20,7 @@
 			id = 13,
 			type = "text",
 			icon = "ui/icons/scroll_01.png",
-			text = "Cannot Read Books, and it would be a waste of time to try and change that."
+			text = "Cannot read Books and Scrolls, and it would be a waste of time to try and change that."
 		});
 		ret.push({
 			id = 12,

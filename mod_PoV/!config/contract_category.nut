@@ -7,6 +7,28 @@
 // At each corresponding Settlement Tier, a settlement can have the configured maximum number of open contracts under the corresponding Category (Economic, Location etc)
 ::Const.Contracts.CategoryLimits.Vattghern <- [1,1,1]
 
+::TLW.hasVattghernContract <- function (_settlement)
+{
+	local settlementID = _settlement.getID();
+	local isVattghernContractHere = function (_contract)
+	{
+		if (_contract.getCategory() != ::Const.Contracts.Categories.Vattghern) return false;
+
+		local home = _contract.getHome();
+		return !::MSU.isNull(home) && home.getID() == settlementID;
+	};
+
+	local active = ::World.Contracts.getActiveContract();
+	if (active != null && isVattghernContractHere(active)) return true;
+
+	// Legends can store a second contract in a Wildcard slot.
+	foreach (contract in ::World.Contracts.getOpenContracts())
+	{
+		if (isVattghernContractHere(contract)) return true;
+	}
+	return false;
+};
+
 // Add my contracts to existing legends system (can be Economy,Battle,Hunt,Legendary types)
 ::Const.Contracts.ContractCategoryMap.destroy_geists_location_contract <- this.Const.Contracts.Categories.Vattghern;
 ::Const.Contracts.ContractCategoryMap.destroy_forsaken_location_contract <- this.Const.Contracts.Categories.Vattghern;

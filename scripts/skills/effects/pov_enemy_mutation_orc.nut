@@ -52,6 +52,12 @@ this.pov_enemy_mutation_orc <- this.inherit("scripts/skills/skill", {
 			}
 
 		];
+		ret.push({
+			id = 90,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Attacks ignore [color=%positive%]25%[/color] of the target's Block. Orc Charge ignores [color=%positive%]50%[/color]."
+		});
 		return ret;
 	}
 
@@ -73,6 +79,15 @@ this.pov_enemy_mutation_orc <- this.inherit("scripts/skills/skill", {
 				actor.m.AIAgent.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_charge"));
 				actor.getAIAgent().finalizeBehaviors();
 			}
+		}
+	}
+
+	function onAnySkillUsed( _skill, _targetEntity, _properties )
+	{
+		if (_skill.isAttack())
+		{
+			local bypass = _skill.getID() == "actives.pov_charge" ? 0.50 : 0.25;
+			_skill.m.BlockBypass = ::Math.minf(1.0, _skill.m.BlockBypass + bypass);
 		}
 	}
 

@@ -43,7 +43,7 @@
 	{
 		__original(_properties);
 		_properties.Bravery += 1;
-		_properties.TargetAttractionMult *= 1.05;
+		_properties.AggroMult *= 1.05;
 	}
 
 });

@@ -6,7 +6,7 @@ this.pov_corpse_demonhound_item <- this.inherit("scripts/items/misc/corpse/pov_c
 		this.m.ID = "supplies.pov_corpse_demonhound";
 		this.m.Name = "Hollenhund Corpse";
 		this.m.Description = "The magic fire that burned on this demon hound has been extinguished.  It now appears to be the bones of a regular hound.\n\nThere are skill some residual energies remaining in the bones of these bones.  A skilled medicus may be able to extract something from it.";
-		this.m.Icon = "consumables/pov_corpse_demonhound.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_demonhound.png";
 		this.m.Value = 80;
 		this.m.GoodForDays = 30;
 	}
@@ -30,7 +30,7 @@ this.pov_corpse_demonhound_item <- this.inherit("scripts/items/misc/corpse/pov_c
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_demonhound.png",
+				image = "consumables/enemies/pov_enemy_demonhound.png",
 		});
 
 		result.push({

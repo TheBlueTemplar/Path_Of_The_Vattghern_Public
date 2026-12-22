@@ -18,6 +18,7 @@ this.pov_steel_buckler_shield <- this.inherit("scripts/items/shields/shield", {
 		this.m.Variant = this.m.Variants[this.Math.rand(0, this.m.Variants.len() - 1)];
 		this.updateVariant();
 		this.m.Value = 500;
+		this.m.Block = 7;
 		this.m.MeleeDefense = 10;
 		this.m.RangedDefense = 10;
 		this.m.StaminaModifier = -7;
@@ -32,7 +33,7 @@ this.pov_steel_buckler_shield <- this.inherit("scripts/items/shields/shield", {
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "In battle, [color=" + this.Const.UI.Color.PositiveValue + "]greatly increases[/color] defenses when engaged with one to three enemies."
+			text = "In battle, gain Melee Defense and Block equal to 7% of current Initiative, plus half that bonus as Ranged Defense."
 		});
 		return result;
 	}

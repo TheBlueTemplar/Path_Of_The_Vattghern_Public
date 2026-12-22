@@ -19,6 +19,27 @@
 	FatigueRecoveryRate = 20
 };
 
+// Brigand Brawler
+::Const.Tactical.Actor.PovBrigandBrawler <- {
+	XP = 350,
+	ActionPoints = 9,
+	Hitpoints = 140,
+	Bravery = 70,
+	Stamina = 145,
+	MeleeSkill = 70,
+	RangedSkill = 40,
+	MeleeDefense = 12,
+	RangedDefense = 8,
+	Initiative = 110,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	Armor = [
+		0,
+		0
+	],
+	FatigueRecoveryRate = 20
+};
+
 // Rogue Seer
 ::Const.Tactical.Actor.PovRogueSeer <- {
 	XP = 600,

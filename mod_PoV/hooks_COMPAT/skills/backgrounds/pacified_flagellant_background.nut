@@ -27,7 +27,7 @@
 				id = 13,
 				type = "text",
 				icon = "ui/icons/scroll_01.png",
-				text = "Can read books."
+				text = "Can read Books and Scrolls."
 			}
 		);
 		return ret;

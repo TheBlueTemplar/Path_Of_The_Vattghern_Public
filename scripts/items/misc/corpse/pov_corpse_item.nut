@@ -18,6 +18,17 @@ this.pov_corpse_item <- this.inherit("scripts/items/supplies/food_item", {
 		return false;
 	}
 
+	function hasDecomposed( _time )
+	{
+		// A corpse loaded without an expiry has no stored age to recover.
+		if (this.m.BestBefore == 0)
+		{
+			this.m.BestBefore = _time + this.m.GoodForDays * this.World.getTime().SecondsPerDay;
+		}
+
+		return _time >= this.getBestBeforeTime();
+	}
+
 	// Are now considered Beast Parts AND Corpse Items, for modifying prices
 	function getSellPriceMult()
 	{

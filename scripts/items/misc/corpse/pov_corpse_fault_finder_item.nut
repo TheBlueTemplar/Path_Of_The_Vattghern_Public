@@ -6,7 +6,7 @@ this.pov_corpse_fault_finder_item <- this.inherit("scripts/items/misc/corpse/pov
 		this.m.ID = "supplies.pov_corpse_fault_finder";
 		this.m.Name = "Fault Finder\'s Corpse";
 		this.m.Description = "The cursed corpse of a Fault Finder a truly deranged man who performed the hidden, vile and forbidden art of crafting.\n\nOne skilled in alchemy may be able to extract useful materials from this.";
-		this.m.Icon = "consumables/pov_corpse_fault_finder.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_fault_finder.png";
 		this.m.Value = 150;
 		this.m.GoodForDays = 15;
 	}
@@ -30,7 +30,7 @@ this.pov_corpse_fault_finder_item <- this.inherit("scripts/items/misc/corpse/pov
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_fault_finder.png",
+				image = "consumables/enemies/pov_enemy_fault_finder.png",
 		});
 
 		result.push({

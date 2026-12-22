@@ -32,7 +32,7 @@ this.pov_named_unhold_fur_upgrade <- ::inherit("scripts/items/armor_upgrades/nam
 	function randomizeValues()
 	{
 		this.pov_named_armor_upgrade.randomizeValues();
-		this.m.SpecialValue = ::Math.min(45, ::Math.ceil(this.m.SpecialValue * ::Math.rand(110, 140) * 0.01));
+		::TLW.NamedItemRolls.prepare(this, "SpecialValue", [110, 140], @(_base, _roll) ::Math.min(45, ::Math.ceil(_base * _roll * 0.01)))();
 	}
 
 	function getTooltip()
@@ -42,7 +42,7 @@ this.pov_named_unhold_fur_upgrade <- ::inherit("scripts/items/armor_upgrades/nam
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]" + ::TLW.NamedItemRolls.getText(this, "SpecialValue", "%", -1)
 		});
 		return result;
 	}
@@ -53,7 +53,7 @@ this.pov_named_unhold_fur_upgrade <- ::inherit("scripts/items/armor_upgrades/nam
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]" + ::TLW.NamedItemRolls.getText(this, "SpecialValue", "%", -1)
 		});
 	}
 

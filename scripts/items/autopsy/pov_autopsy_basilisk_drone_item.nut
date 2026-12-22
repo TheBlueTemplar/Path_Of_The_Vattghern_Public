@@ -7,7 +7,7 @@ this.pov_autopsy_basilisk_drone_item <- this.inherit("scripts/items/misc/anatomi
 		this.m.Name = "Basilisk Drone Autopsy";
 		this.m.Description = "Attempt to extract useful items from this basilisk drone corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_basilisk_drone.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_basilisk_drone.png";
 		this.m.Value = 300;
 	}
 

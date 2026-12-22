@@ -36,6 +36,7 @@ this.pov_bront_skill <- this.inherit("scripts/skills/skill", {
 		//this.m.InjuriesOnBody = this.Const.Injury.BurningBody;
 		//this.m.InjuriesOnHead = this.Const.Injury.BurningHead;
 		this.m.DirectDamageMult = 1.00;
+		this.m.BlockBypass = 0.50;
 		this.m.ActionPointCost = 4;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
@@ -48,7 +49,14 @@ this.pov_bront_skill <- this.inherit("scripts/skills/skill", {
 
 	function getTooltip()
 	{
-		local ret = this.getDefaultTooltip();
+		local ret = this.getDefaultTooltip().filter(@(_, row) !("text" in row)
+			|| (row.text.find("Has a chance to ignore all Block") != 0 && row.text.find("Reduce the damage mitigated from block by") != 0));
+		ret.push({
+			id = 8,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Ignores [color=%positive%]" + ::Math.round(this.m.BlockBypass * 100) + "%[/color] of the target's Block."
+		});
 
 		local actor = this.getContainer().getActor();
 		local intensity = 100 * actor.getCurrentProperties().SignIntensity;
@@ -299,6 +307,17 @@ this.pov_bront_skill <- this.inherit("scripts/skills/skill", {
 		    	actor.getSkills().add(this.new("scripts/skills/effects/pov_sign_cooldown_effect"));
 			}
 		}	
+	}
+
+	function onBeforeTargetHit( _skill, _targetEntity, _hitInfo )
+	{
+		this.skill.onBeforeTargetHit(_skill, _targetEntity, _hitInfo);
+		if (_skill == this && _hitInfo.DamageDirect >= 1.0)
+		{
+			// Skip Legends' all-or-nothing roll. The actor hook restores direct damage before armor is checked.
+			_hitInfo.PovBrontDamageDirect <- _hitInfo.DamageDirect;
+			_hitInfo.DamageDirect = 0.99;
+		}
 	}
 
 	function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )

@@ -6,7 +6,7 @@ this.pov_corpse_necro_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		this.m.ID = "supplies.pov_corpse_necro";
 		this.m.Name = "Necromancer Corpse";
 		this.m.Description = "Upon close examination, it is revealed that this human is actually afflicted with the same plague as the wiederganger.  Other than the pale, waxy skin, it is in relatively good condition, and appears like it can last unnaturally long without rotting.\n\nOn the inside, this corpse is almost completely filled with worms.  There appears to be a larger red worm among them. A skilled medicus may be able to extract it.";
-		this.m.Icon = "consumables/pov_corpse_necro.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_necro.png";
 		this.m.GoodForDays = 30;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_necro_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_necro.png",
+				image = "consumables/enemies/pov_enemy_necro.png",
 		});
 
 		result.push({

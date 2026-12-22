@@ -55,7 +55,7 @@
 	{
 		__original(_properties);
 		_properties.Bravery += 2;
-		_properties.TargetAttractionMult *= 1.20;
+		_properties.AggroMult *= 1.20;
 		_properties.Initiative += 2;
 	}
 

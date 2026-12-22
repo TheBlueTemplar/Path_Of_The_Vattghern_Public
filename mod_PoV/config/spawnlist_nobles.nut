@@ -14,6 +14,17 @@ if (!("Spawn" in ::Const.World))
 // Noble Armies
 this.Const.World.Spawn.Noble.Troops.extend([
     {
+        Weight = 1,
+        MinR = 300,
+        Types = [
+            {
+                Type = this.Const.World.Spawn.Troops.PovHeavyArmoredWardog,
+                Cost = 8,
+                MaxCount = 1
+            }
+        ]
+    },
+    {
         Weight = 5,
         Types = [
             {

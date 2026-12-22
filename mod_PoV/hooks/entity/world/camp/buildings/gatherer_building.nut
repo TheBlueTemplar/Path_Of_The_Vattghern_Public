@@ -1,5 +1,25 @@
 ::TLW.HooksMod.hook("scripts/entity/world/camp/buildings/gatherer_building", function( q ) {
 
+	q.calcTargetDifficulty = @(__original) function (_profession, _difficulty)
+	{
+		local difficulty = __original(_profession, _difficulty);
+		if (_profession != ::Legends.Profession.LegendHunting)
+		{
+			return difficulty;
+		}
+
+		local gameHunters = 0.0;
+		foreach (bro in ::World.getPlayerRoster().getAll())
+		{
+			if (bro.getCampAssignment() == this.m.ID && bro.getSkills().hasPerk(::Legends.Perk.LegendSpecialistPoacher))
+			{
+				gameHunters += this.getWorkEfficiency(bro);
+			}
+		}
+
+		return difficulty / (1.0 + 0.05 * gameHunters);
+	}
+
 	/*q.getModifiers <- function()
 	{
 		local ret =
@@ -57,4 +77,3 @@
 	*/
 
 });
-

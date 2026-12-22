@@ -1,0 +1,132 @@
+@font-face
+{
+	font-family: 'PoV UnifrakturMaguntia';
+	src: url('coui://gfx/fonts/pov/UnifrakturMaguntia.ttf') format('truetype');
+}
+
+@font-face
+{
+	font-family: 'PoV Fell Great Primer';
+	src: url('coui://gfx/fonts/pov/IMFellGreatPrimer-Regular.ttf') format('truetype');
+}
+
+@font-face
+{
+	font-family: 'PoV Cinzel Decorative';
+	font-weight: 700;
+	src: url('coui://gfx/fonts/pov/CinzelDecorative-Bold.ttf') format('truetype');
+}
+
+@font-face
+{
+	font-family: 'PoV Source Serif 4';
+	font-weight: 500;
+	src: url('coui://gfx/fonts/pov/SourceSerif4-Medium.ttf') format('truetype');
+}
+
+@font-face
+{
+	font-family: 'PoV Source Serif 4';
+	font-weight: 500;
+	font-style: italic;
+	src: url('coui://gfx/fonts/pov/SourceSerif4-MediumItalic.ttf') format('truetype');
+}
+
+@font-face
+{
+	font-family: 'PoV Alegreya';
+	font-weight: 500;
+	src: url('coui://gfx/fonts/pov/Alegreya-Medium.ttf') format('truetype');
+}
+
+@font-face
+{
+	font-family: 'PoV Alegreya';
+	font-weight: 500;
+	font-style: italic;
+	src: url('coui://gfx/fonts/pov/Alegreya-MediumItalic.ttf') format('truetype');
+}
+
+.pov-fonts body,
+.pov-fonts [class*="text-font-"],
+.pov-fonts [class*="description-font-"],
+.pov-fonts [class*="default-font-"],
+.pov-fonts input.ui-control[type="text"]
+{
+	font-family: 'PoV Source Serif 4', 'FreeUniversal-Regular', serif;
+	font-weight: 500;
+}
+
+.pov-fonts [class*="title-font-"]:not(input)
+{
+	font-family: 'PoV Cinzel Decorative', 'Cinzel-Bold', serif;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.pov-fonts .world-event-screen .row > .description
+{
+	font-family: 'PoV Alegreya', 'FreeUniversal-Regular', serif;
+	font-weight: 500;
+}
+
+.pov-fonts input.ui-control[type="text"]
+{
+	box-sizing: border-box;
+	padding-top: 0.3rem;
+	padding-bottom: 0;
+	font-size: 2rem;
+	line-height: normal;
+}
+
+.pov-fonts input.ui-control[type="text"].text-font-medium,
+.pov-fonts input.ui-control[type="text"].title-font-medium
+{
+	font-size: 1.8rem;
+}
+
+.pov-fonts input.ui-control[type="text"].title-font-big
+{
+	font-size: 2.4rem;
+}
+
+.pov-fonts .ui-control[class*=" button"] > .label
+{
+	font-family: 'PoV Fell Great Primer', 'FreeUniversal-Regular', serif;
+	font-weight: 400;
+	font-size: 1.17em;
+}
+
+.pov-fonts .ui-control.button-10 > .label
+{
+	margin-top: 0.2rem;
+}
+
+.pov-fonts .main-menu-module > .container .ui-control[class*=" button"] > .label
+{
+	font-family: 'PoV UnifrakturMaguntia', 'FreeUniversal-Regular', serif;
+	font-size: 2.5rem;
+	line-height: 1;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	margin: 0;
+	box-sizing: border-box;
+	padding-bottom: 0.2rem;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-justify-content: center;
+	justify-content: center;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.pov-fonts .main-menu-module > .container .ui-control.button-4 > .label
+{
+	/* The menu layout is 4.6rem tall, while the button art starts at the top and is 4.3rem tall. */
+	height: 4.3rem;
+	bottom: auto;
+}

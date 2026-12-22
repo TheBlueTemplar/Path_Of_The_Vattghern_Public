@@ -7,7 +7,7 @@ this.pov_autopsy_skeleton3_item <- this.inherit("scripts/items/misc/anatomist/an
 		this.m.Name = "Skeleton Headpiece Experiment";
 		this.m.Description = "A skilled brother may attempt to extract the essence of what is in this skeleton headpiece.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_skeleton3.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_skeleton3.png";
 		this.m.Value = 300;
 	}
 

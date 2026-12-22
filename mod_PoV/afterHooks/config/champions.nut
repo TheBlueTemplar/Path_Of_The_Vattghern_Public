@@ -1,5 +1,6 @@
 // CHAMPIONS IMPLEMENTATION
 // WORKS ONLY IF I DONT HAVE MC, OR IF PLAYER CHECKS MC TWEAKS
+// The text above is propaganda of genestealer cults dont listen to it ~ ordo xenos ~ 
 
 // NACHOS
 ::Const.World.Spawn.Troops.GhoulLOW.NameList <- ::Const.Strings.PovGhoulNames;

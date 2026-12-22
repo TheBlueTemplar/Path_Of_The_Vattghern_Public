@@ -7,7 +7,7 @@ this.pov_vampire_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_
 		this.m.Name = "Potion of the Nightstalker";
 		this.m.Description = "This mutagen pulses with the dark vitality of a necrosavant, binding the bearer to the eternal embrace of night. [color=" + this.Const.UI.Color.povTooltipRed + "]Under the cover of darkness, they transform into a relentless predator, their strength, speed, and reflexes sharpened by the shadows[/color]. Injuries become fleeting as the bearer [color=" + this.Const.UI.Color.povTooltipRed + "]draws vitality from the blood of their enemies[/color], healing themselves with every strike against those who bleed. The night no longer holds any mysteries or hindrances, becoming their ultimate domain.\n\nHowever, this power is a double-edged sword. [color=" + this.Const.UI.Color.povTooltipRed + "]The bright light of day weakens them[/color], dulling their senses and sapping their combat prowess, as if the sun itself conspired to drain their vitality. A gift of dark potency, this mutagen is ideal for those who thrive in the obscurity of night, but its curse ensures they must tread carefully under the unforgiving gaze of daylight.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_vampire.png";
+		this.m.Icon = "consumables/mutations/pov_potion_vampire.png";
 		this.m.Value = 600;
 	}
 

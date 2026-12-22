@@ -14,4 +14,12 @@
 		}
 		return ret;
 	}
+
+	q.onUpdate = @(__original) function (_modifiers)
+	{
+		__original(_modifiers);
+		_modifiers.RarityMult *= 1.25;
+		_modifiers.BuyPriceMult *= 1.05;
+		_modifiers.SellPriceMult *= 1.05;
+	};
 });

@@ -6,7 +6,7 @@ this.pov_corpse_ghost_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		this.m.ID = "supplies.pov_corpse_ghost";
 		this.m.Name = "Ectoplasm";
 		this.m.Description = "This vial of slime is all that remains of the geist.  The vial is cold to the touch and vibrates with a low energy.  Over time it will eventually dissipate.\n\nSomeone skilled in alchemy may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_ghost.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_ghost.png";
 		this.m.GoodForDays = 20;
 	}
 
@@ -29,7 +29,7 @@ this.pov_corpse_ghost_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_ghost.png",
+				image = "consumables/enemies/pov_enemy_ghost.png",
 		});
 
 

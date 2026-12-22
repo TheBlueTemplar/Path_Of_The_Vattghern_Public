@@ -7,7 +7,7 @@ this.pov_beautiful_potion_item <- this.inherit("scripts/items/misc/anatomist/pov
 		this.m.Name = "Handsome Potion";
 		this.m.Description = "Makes you a beauty, that's cool!";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_beautiful.png";
+		this.m.Icon = "consumables/mutations/pov_potion_beautiful.png";
 		this.m.Value = 300;
 		this.m.IsPrecious = false;
 	}

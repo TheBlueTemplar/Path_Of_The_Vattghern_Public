@@ -77,6 +77,11 @@ this.pov_charge_skill <- this.inherit("scripts/skills/skill", {
 				text = "Targets that resist the stun are [color=" + this.Const.UI.Color.PositiveValue + "]baffled[/color] instead."
 			}
 		]);
+		local skills = this.getContainer();
+		if (skills.hasSkill("effects.pov_orc_mutagen") || skills.hasSkill("effects.pov_orc_weak_mutagen") || skills.hasSkill("effects.pov_enemy_mutation_orc"))
+		{
+			return ::TLW.addBlockBypassTooltip(ret, 0.50);
+		}
 		return ret;
 	}
 

@@ -6,7 +6,7 @@ this.pov_corpse_orc2_item <- this.inherit("scripts/items/misc/corpse/pov_corpse_
 		this.m.ID = "supplies.pov_corpse_orc2";
 		this.m.Name = "Orc Adult Corpse";
 		this.m.Description = "This brutish corpse is still in fairly good condition.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_orc2.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_orc2.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_orc2_item <- this.inherit("scripts/items/misc/corpse/pov_corpse_
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_orc2.png",
+				image = "consumables/enemies/pov_enemy_orc2.png",
 		});
 
 		result.push({

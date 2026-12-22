@@ -1,5 +1,11 @@
 ::TLW.HooksMod.hook("scripts/entity/world/settlements/situations/slave_revolt_situation", function(q)
 {
+	q.onUpdateDraftList = @(__original) function (_draftList)
+	{
+		__original(_draftList);
+		_draftList.push(::Legends.Background.LegendGladiatorPrizefighter);
+	};
+
 	q.getTooltip = @(__original) function()
 	{
 		local ret = __original();

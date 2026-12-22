@@ -7,10 +7,12 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 		DefaultName = "",
 		UseRandomName = false, // i dont wanna hehe
 
+		RollPotential = null,
 		SpecialValue = 0,
 		DamageMult = 1.0,
 		ArmorDamageMult = 1.0,
 		ExperienceMult = 1.0,
+		ExperienceBonusRoll = null,
 		HeadDamageMult = 1.0,
 		Initiative = 0,
 		Bravery = 0,
@@ -23,6 +25,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 		this.accessory.create();
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Named;
 		this.m.IsPrecious = true;
+		this.m.RollPotential = {};
 		this.randomizeValues();
 	}
 
@@ -65,7 +68,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.floor(this.m.DamageMult * 100) - 100) + "%[/color] Damage to Hitpoints"
+				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.round(this.m.DamageMult * 100) - 100) + "%[/color] Damage to Hitpoints" + ::TLW.NamedItemRolls.getText(this, "DamageMult", "%", 100, -100, true)
 			});
 		}
 
@@ -74,7 +77,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/armor_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.floor(this.m.ArmorDamageMult * 100) - 100) + "%[/color] Damage to Armor"
+				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.round(this.m.ArmorDamageMult * 100) - 100) + "%[/color] Damage to Armor" + ::TLW.NamedItemRolls.getText(this, "ArmorDamageMult", "%", 100, -100, true)
 			});
 		}
 
@@ -83,7 +86,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Initiative + "[/color] Initiative"
+				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Initiative + "[/color] Initiative" + ::TLW.NamedItemRolls.getText(this, "Initiative", "", 1, 0, true)
 			});
 		}
 
@@ -92,7 +95,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Bravery + "[/color] Resolve"
+				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Bravery + "[/color] Resolve" + ::TLW.NamedItemRolls.getText(this, "Bravery", "", 1, 0, true)
 			});
 		}
 
@@ -101,7 +104,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/pov_luck.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Luck + "%[/color] Chance to have any attacker require two successful attack rolls in order to hit"
+				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Luck + "%[/color] Chance to have any attacker require two successful attack rolls in order to hit" + ::TLW.NamedItemRolls.getText(this, "Luck", "%", 1, 0, true)
 			});
 		}
 
@@ -110,7 +113,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.Threat + "[/color]."
+				text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.Threat + "[/color]." + ::TLW.NamedItemRolls.getText(this, "Threat", "", -1, 0, true)
 			});
 		}
 
@@ -119,16 +122,24 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = "Gain [color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.HeadChance + "%[/color] chance to hit the head"
+				text = "Gain [color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.HeadChance + "%[/color] chance to hit the head" + ::TLW.NamedItemRolls.getText(this, "HeadChance", "%", 1, 0, true)
 			});
 		}
 
 		if (this.m.ExperienceMult > 1.0) {
+			local xpRange = this.m.ExperienceBonusRoll;
+			local rangeText = "";
+			if (xpRange == null) {
+				rangeText = ::TLW.NamedItemRolls.getText(this, "ExperienceMult", "%", 100, -100, true);
+			} else if (::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue()) {
+				rangeText = ::TLW.NamedItemRolls.formatRange(xpRange[0] + " to " + xpRange[1] + "%");
+			}
+
 			result.push({
 				id = 10,
 				type = "text",
 				icon = "ui/icons/xp_received.png",
-				text = "XP Gain increased by [color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.floor(this.m.ExperienceMult * 100) - 100) + "%[/color]"
+				text = "XP Gain increased by [color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.round(this.m.ExperienceMult * 100) - 100) + "%[/color]" + rangeText
 			});
 		}
 
@@ -137,7 +148,7 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/xp_received.png",
-				text = "Deal [color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.floor(this.m.HeadDamageMult * 100) - 100) + "%[/color] more damage when hitting the head"
+				text = "Deal [color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.round(this.m.HeadDamageMult * 100) - 100) + "%[/color] more damage when hitting the head" + ::TLW.NamedItemRolls.getText(this, "HeadDamageMult", "%", 100, -100, true)
 			});
 		}
 
@@ -213,69 +224,51 @@ this.pov_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 		local available = [];
 
 		if (this.m.StaminaModifier <= -1) {
-			available.push(function (_i) {
-				_i.m.StaminaModifier = ::Math.min(0, _i.m.StaminaModifier + ::Math.rand(0, 3));
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "StaminaModifier", [0, 3], @(_base, _roll) ::Math.min(0, _base + _roll)));
 		}
 
 		if (this.m.DamageMult > 1.0) {
-			available.push(function (_i) {
-				_i.m.DamageMult = 1.0 + ::Math.round((_i.m.DamageMult - 1.0) * ::Math.rand(120, 200)) * 0.01;
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "DamageMult", [120, 200], @(_base, _roll) 1.0 + ::Math.round((_base - 1.0) * _roll) * 0.01));
 		}
 
 		if (this.m.ArmorDamageMult > 1.0) {
-			available.push(function (_i) {
-				_i.m.ArmorDamageMult = 1.0 + ::Math.round((_i.m.ArmorDamageMult - 1.0) * ::Math.rand(120, 200)) * 0.01;
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "ArmorDamageMult", [120, 200], @(_base, _roll) 1.0 + ::Math.round((_base - 1.0) * _roll) * 0.01));
 		}
 
 		if (this.m.Initiative > 0) {
-			available.push(function (_i) {
-				_i.m.Initiative = ::Math.round(_i.m.Initiative * ::Math.rand(100, 150) * 0.01);
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "Initiative", [100, 150], @(_base, _roll) ::Math.round(_base * _roll * 0.01)));
 		}
 
 		if (this.m.Bravery > 0) {
-			available.push(function (_i) {
-				_i.m.Bravery = ::Math.round(_i.m.Bravery * ::Math.rand(120, 160) * 0.01);
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "Bravery", [120, 160], @(_base, _roll) ::Math.round(_base * _roll * 0.01)));
 		}
 
 		if (this.m.Luck > 0) {
-			available.push(function (_i) {
-				_i.m.Luck = ::Math.round(_i.m.Luck * ::Math.rand(110, 140) * 0.01);
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "Luck", [110, 140], @(_base, _roll) ::Math.round(_base * _roll * 0.01)));
 		}
 
 		if (this.m.Threat > 0) {
-			available.push(function (_i) {
-				_i.m.Threat = ::Math.round(_i.m.Threat * ::Math.rand(120, 160) * 0.01);
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "Threat", [120, 160], @(_base, _roll) ::Math.round(_base * _roll * 0.01)));
 		}
 
 		if (this.m.HeadChance > 0) {
-			available.push(function (_i) {
-				_i.m.HeadChance = ::Math.round(_i.m.HeadChance * ::Math.rand(115, 150) * 0.01);
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "HeadChance", [115, 150], @(_base, _roll) ::Math.round(_base * _roll * 0.01)));
 		}
 
-		if (this.m.ExperienceMult > 1.0) {
-			available.push(function (_i) {
-				_i.m.ExperienceMult = 1.0 + ::Math.round((_i.m.ExperienceMult - 1.0) * ::Math.rand(120, 180)) * 0.01;
-			});
+		if (this.m.ExperienceBonusRoll != null) {
+			available.push(::TLW.NamedItemRolls.prepare(this, "ExperienceMult", this.m.ExperienceBonusRoll, @(_base, _roll) 1.0 + _roll * 0.01));
+		} else if (this.m.ExperienceMult > 1.0) {
+			available.push(::TLW.NamedItemRolls.prepare(this, "ExperienceMult", [120, 180], @(_base, _roll) 1.0 + ::Math.round((_base - 1.0) * _roll) * 0.01));
 		}
 
 		if (this.m.HeadDamageMult > 1.0) {
-			available.push(function (_i) {
-				_i.m.HeadDamageMult = 1.0 + ::Math.round((_i.m.HeadDamageMult - 1.0) * ::Math.rand(110, 150)) * 0.01;
-			});
+			available.push(::TLW.NamedItemRolls.prepare(this, "HeadDamageMult", [110, 150], @(_base, _roll) 1.0 + ::Math.round((_base - 1.0) * _roll) * 0.01));
 		}
 
 		local total = this.m.SpecialValue != 0 ? 1 : 2;
 		for (local n = total; n != 0 && available.len() != 0; --n) {
 			local r = ::Math.rand(0, available.len() - 1);
-			available[r](this);
+			available[r]();
 			available.remove(r);
 		}
 	}

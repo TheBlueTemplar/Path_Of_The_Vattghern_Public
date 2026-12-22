@@ -8,7 +8,7 @@ this.pov_alp_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_anat
 		this.m.Name = "Mutagen: Alp";
 		this.m.Description = "This mutagen awakens a supernatural awareness, granting the user an [color=" + this.Const.UI.Color.povTooltipRed + "]eerie clarity in darkness[/color]. Night holds no secrets from their gaze, and their altered eyes pierce through the gloom with unnatural precision.\n\n[color=" + this.Const.UI.Color.povTooltipRed + "]They develop a mysterious Third Eye[/color], enhancing their perception beyond mortal limits, allowing them to detect threats others would overlook. Their body, too, adapts to the realm of nightmares, [color=" + this.Const.UI.Color.povTooltipRed + "]resisting the suffocating grasp of toxic mists and foul vapors[/color].\n\n[color=" + this.Const.UI.Color.povTooltipRed + "]Enemy projectiles seem to veer just slightly off-course[/color], as if guided by unseen forces, and even if they hit, they cause less harm. \n\n However, this transformation comes at a cost: [color=" + this.Const.UI.Color.povTooltipRed + "]learning slows[/color], as if trapped in a waking dream, and the body's endurance wanes, making it [color=" + this.Const.UI.Color.povTooltipRed + "]harder to shake off exhaustion[/color].";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_alp.png";
+		this.m.Icon = "consumables/mutations/pov_potion_alp.png";
 		this.m.Value = 500;
 	}
 

@@ -289,7 +289,7 @@
 ::TLW.Chaos <-
 {
 	// Full credits to pot here (well, and Chopeks, and myself at that point xd)
-	add_mutation_all = function(_actor, _hard)	// _hard argument is just to pass it to other functions
+	add_mutation_all = function(_actor, _hard, _mutations = null)	// _hard argument is just to pass it to other functions
 	{
 		// fallbacks
 		if (_actor.getAIAgent() == null)
@@ -349,7 +349,7 @@
 		}
 
 		// Create a list of all possible mutations (defined below)
-		local possibleMutations = ::TLW.EnemyMut.All;
+		local possibleMutations = _mutations == null ? ::TLW.EnemyMut.All : _mutations;
 
 		// Incremental loop, rolls for each of the possible mutations once
 		for (local i = 0; i < possibleMutations.len(); i++)

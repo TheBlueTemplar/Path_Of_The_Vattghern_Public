@@ -47,6 +47,12 @@ this.pov_enemy_mutation_unhold <- this.inherit("scripts/skills/skill", {
 			}
 
 		];
+		ret.push({
+			id = 90,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Gain [color=%positive%]+10[/color] Block while at full Hitpoints."
+		});
 		return ret;
 	}
 
@@ -92,6 +98,11 @@ this.pov_enemy_mutation_unhold <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate(_properties)
 	{
+		if (this.getContainer().getActor().getHitpointsPct() >= 1.0)
+		{
+			_properties.Block += 10;
+		}
+
 		_properties.HitpointsMult *= 1.50;
 		_properties.Hitpoints += 40;
 		_properties.DamageTotalMult *= 1.08;

@@ -153,7 +153,58 @@
 			}
 		]
 	},
+	// ENEMIES - NOMADS
+	{
+		ID = "pov_punch_monk_helmet", // avg 44.5, -1.5, 0 (42 - 47, -1 to -2)
+		Script = "",
+		Sets = [
+			{
+				Hoods = [ // avg 22.5, -0.5, 0
+					[1, "hood/legend_helmet_southern_cap", 9], // 20, 0, 0 (charcoal)
+					[1, "hood/legend_helmet_patched_hood", 3] // 25, -1, 0 (blue)
+				],
+				Helms = [ // avg 15, -1, 0
+					[1, "helm/legend_helmet_southern_leather_helm", 6] // 15, -1, 0 (dark leather)
+				],
+				Tops = [ // avg 2, 0, 0
+					[1, "top/legend_helmet_southern_veil", 7] // 2, 0, 0 (blue)
+				],
+				Vanity = [ // avg 5, 0, 0
+					[3, "vanity/legend_helmet_southern_turban_patterned", 7], // 5, 0, 0 (blue-gray)
+					[1, "vanity/legend_helmet_southern_turban_full", 6] // 5, 0, 0 (charcoal)
+				]
+			}
+		]
+	},
 	// ENEMIES - BANDITS
+	{
+		ID = "pov_brigand_brawler_helmet", // avg 204, -11, -2 (175 - 230)
+		Script = "",
+		Sets = [
+			{
+				Hoods = [ // avg 75, -4, 0
+					[1, "hood/legend_helmet_rusty_chain_hood"], // 70, -4, 0
+					[1, "hood/legend_helmet_chain_hood_full"] // 80, -4, 0
+				],
+				Helms = [ // avg 85, -5, -1
+					[1, "helm/legend_helmet_flat_top_helm_rusted"], // 70, -5, -1
+					[1, "helm/legend_helmet_flat_top_helm"], // 85, -5, -1
+					[1, "helm/legend_helmet_deep_cervelliere"] // 100, -5, -1
+				],
+				Tops = [ // avg 37, -2, -1
+					[2, "top/legend_helmet_southern_faceplate"], // 40, -2, -1
+					[1, "top/legend_helmet_faceplate_curved"], // 35, -2, -1
+					[1, "top/legend_helmet_faceplate_short"] // 30, -2, 0
+				],
+				Vanity = [ // avg 7, 0, 0
+					[2, "vanity/legend_helmet_hood_cloth_long"], // 10, 0, 0
+					[1, "vanity/legend_helmet_hood_cloth_square"], // 5, 0, 0
+					[1, "vanity/legend_helmet_hood_cloth_round"], // 5, 0, 0
+					[1, "vanity/legend_helmet_hood_cloth_wide"] // 5, 0, 0
+				]
+			}
+		]
+	},
 	{
 		ID = "pov_bandit_gunner_helmet", // avg 158, -7, -1 (125 - 185)
 		Script = "",

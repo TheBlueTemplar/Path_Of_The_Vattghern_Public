@@ -7,7 +7,7 @@ this.pov_autopsy_sandgolem_item <- this.inherit("scripts/items/misc/anatomist/an
 		this.m.Name = "Ifrit Experiment";
 		this.m.Description = "An anatomist can attempt to extract valuable minerals from these ifrit remains.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_ifrit.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_ifrit.png";
 		this.m.Value = 300;
 	}
 

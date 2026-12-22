@@ -19,7 +19,7 @@
 				id = 13,
 				type = "text",
 				icon = "ui/icons/scroll_01.png",
-				text = "Can read books, with +1 to the max limit. Studying burnout reduced to 30 Days."
+				text = "Can read Books and Scrolls, with +1 to the max limit. Reading burnout is capped at 30 days."
 			}
 		);
 		return ret;

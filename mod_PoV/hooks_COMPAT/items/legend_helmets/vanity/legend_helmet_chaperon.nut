@@ -42,7 +42,7 @@
 	q.onUpdateProperties = @(__original) function ( _properties )
 	{
 		__original(_properties);
-		_properties.TargetAttractionMult *= 1.20;
+		_properties.AggroMult *= 1.20;
 		_properties.DamageTotalMult *= 1.04;
 	}
 

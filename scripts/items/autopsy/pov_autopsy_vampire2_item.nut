@@ -7,7 +7,7 @@ this.pov_autopsy_vampire2_item <- this.inherit("scripts/items/misc/anatomist/ana
 		this.m.Name = "Necrosavant Lord\'s Remains Experiment";
 		this.m.Description = "An anatomist or an alchemist might be able to extract some useful material from the remains of this necrosavant.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_vampire2.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_vampire2.png";
 		this.m.Value = 300;
 	}
 

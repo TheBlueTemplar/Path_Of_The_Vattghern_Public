@@ -38,7 +38,7 @@
 				id = 13,
 				type = "text",
 				icon = "ui/icons/scroll_01.png",
-				text = "Can read books, with +1 to the max limit."
+				text = "Can read Books and Scrolls, with +1 to the max limit."
 			}
 		);
 		if (this.World.Assets.getOrigin().getID() != "scenario.paladins")

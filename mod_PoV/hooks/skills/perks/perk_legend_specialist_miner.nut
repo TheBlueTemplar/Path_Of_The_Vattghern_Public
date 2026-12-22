@@ -15,8 +15,28 @@
 		//__original(_skill, _targetEntity, _properties);
 		this.legend_specialist_abstract.onAnySkillUsed(_skill, _targetEntity, _properties);
 		if (this.onAnySkillUsedSpecialistChecks(_skill)) {
-			_properties.DamageMinimum = this.Math.max(_properties.DamageMinimum, this.calculateSpecialistBonus(10, _skill.getItem()));
+			local item = _skill.getItem();
+			_properties.DamageMinimum = this.Math.max(_properties.DamageMinimum, this.calculateSpecialistBonus(10, item));
+			if (_skill.isAttack() && this.hasSpecialistWeapon(item))
+			{
+				_properties.PovStonebreakerBlockBypass <- 0.30;
+			}
 		}
+	}
+
+	q.specialistWeaponTooltip = @(__original) function (_item, _isRanged)
+	{
+		local tooltip = __original(_item, _isRanged);
+		if (this.hasSpecialistWeapon(_item))
+		{
+			tooltip.push({
+				id = 8,
+				type = "text",
+				icon = "ui/icons/block.png",
+				text = "Stonebreaker ignores [color=%positive%]30%[/color] of the target's Block"
+			});
+		}
+		return tooltip;
 	}
 
 });

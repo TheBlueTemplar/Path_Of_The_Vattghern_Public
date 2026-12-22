@@ -34,9 +34,9 @@
 		];
 	}
 
-	function onUpdate( _properties )
+	q.onUpdate = @() function( _properties )
 	{
-		_properties.Bravery += -12;
+		_properties.Bravery -= 12;
 		_properties.IsContentWithBeingInReserve = true;
 		_properties.MeleeDefense += 4;
 	}

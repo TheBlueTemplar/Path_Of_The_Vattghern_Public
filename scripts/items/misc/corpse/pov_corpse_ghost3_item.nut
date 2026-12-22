@@ -6,7 +6,7 @@ this.pov_corpse_ghost3_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.m.ID = "supplies.pov_corpse_ghost3";
 		this.m.Name = "Spectral Sword";
 		this.m.Description = "The only remains of a fearsome swertgeist, that survived a prior battle. It is rich in an unsettling spectral essence.  Over time its energies will eventually dissipate, ruining the item in the process.\n\n Someone skilled in alchemy may be able to disenchant this sword, or extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_ghost3.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_ghost3.png";
 		this.m.Value = 125;
 		this.m.GoodForDays = 20;
 	}
@@ -29,7 +29,7 @@ this.pov_corpse_ghost3_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_ghost3.png",
+				image = "consumables/enemies/pov_enemy_ghost3.png",
 		});
 
 		result.push({

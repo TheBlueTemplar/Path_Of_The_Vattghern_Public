@@ -6,7 +6,7 @@ this.pov_corpse_skeleton_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		this.m.ID = "supplies.pov_corpse_skeleton";
 		this.m.Name = "Skeleton Corpse";
 		this.m.Description = "After removing the armor from this skeleton corpse, you find nothing but bones.  There is no flesh, muscle or tendon.  It was obviously animated by some evil magic.\n\nThere are skill some residual energies remaining in the bones of this skeleton.  Someone skilled in alchemy may be able to extract something from it.";
-		this.m.Icon = "consumables/pov_corpse_skeleton1.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_skeleton1.png";
 		this.m.Value = 25;
 		this.m.GoodForDays = 20;
 	}
@@ -30,7 +30,7 @@ this.pov_corpse_skeleton_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_skeleton.png",
+				image = "consumables/enemies/pov_enemy_skeleton.png",
 		});
 
 		result.push({

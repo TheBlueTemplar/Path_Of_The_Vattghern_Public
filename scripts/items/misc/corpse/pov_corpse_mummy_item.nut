@@ -6,7 +6,7 @@ this.pov_corpse_mummy_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		this.m.ID = "supplies.pov_corpse_mummy";
 		this.m.Name = "Embalmed Corpse";
 		this.m.Description = "The head of this embalmed appears to be partially intact.  The rest of the body crumbled to dust.\n\nWhile there is no danger of this corpse decomposing, the residual energies left by the curse that animated it will soon dissipate.  Someone knowledgeable in arcane arts (potion brewing) might be able to figure out how this curse worked.";
-		this.m.Icon = "consumables/pov_corpse_mummy.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_mummy.png";
 		this.m.GoodForDays = 20;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_mummy_item <- this.inherit("scripts/items/misc/corpse/pov_corpse
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_mummy.png",
+				image = "consumables/enemies/pov_enemy_mummy.png",
 		});
 
 		result.push({

@@ -17,7 +17,7 @@
 		}
 
 		local flags = _entity.getFlags();
-		result.BooksRead = flags.getAsInt("PovSkillBookCount") + " / " + ::TLW.Reading.getBookLimit(_entity);
+		result.BooksRead = ::TLW.Reading.getReadCount(_entity) + " / " + ::TLW.Reading.getLimit(_entity);
 		result.ScrollsRead = (flags.getAsInt("LegendsScrollCount") + flags.getAsInt("PovAncientScrollCount") + flags.getAsInt("PovTrainingScrollCount")).tostring();
 		return result;
 	};

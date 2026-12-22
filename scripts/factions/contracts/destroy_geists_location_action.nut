@@ -16,7 +16,8 @@ this.destroy_geists_location_action <- this.inherit("scripts/factions/faction_ac
 			return;
 		}*/
 
-		if (!_faction.isReadyForContract(this.Const.Contracts.ContractCategoryMap.destroy_geists_location_contract))
+		if (!_faction.isReadyForContract(this.Const.Contracts.ContractCategoryMap.destroy_geists_location_contract)
+			|| ::TLW.hasVattghernContract(_faction.getSettlements()[0]))
 		{
 			return;
 		}
@@ -86,9 +87,12 @@ this.destroy_geists_location_action <- this.inherit("scripts/factions/faction_ac
 
 	function onExecute( _faction )
 	{
+		local home = _faction.getSettlements()[0];
+		if (::TLW.hasVattghernContract(home)) return;
+
 		local contract = this.new("scripts/contracts/contracts/destroy_geists_location_contract");
 		contract.setFaction(_faction.getID());
-		contract.setHome(_faction.getSettlements()[0]);
+		contract.setHome(home);
 		contract.setEmployerID(_faction.getRandomCharacter().getID());
 		this.World.Contracts.addContract(contract);
 	}

@@ -7,7 +7,7 @@ this.pov_autopsy_lindwurm2_item <- this.inherit("scripts/items/misc/anatomist/an
 		this.m.Name = "Stollwurm Autopsy";
 		this.m.Description = "Attempt to extract useful items from this stollwurm corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_lindwurm2.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_lindwurm2.png";
 		this.m.Value = 300;
 	}
 

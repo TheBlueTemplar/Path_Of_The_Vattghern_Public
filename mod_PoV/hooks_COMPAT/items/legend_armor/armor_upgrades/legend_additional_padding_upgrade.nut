@@ -9,5 +9,14 @@
 		this.m.DirectDamageModifier = -25.0;
 	}
 
+	q.updateTooltip = @() function (_tooltip)
+	{
+		return _tooltip;
+	}
+
+	q.onBeforeDamageReceived = @() function (_attacker, _skill, _hitInfo, _properties)
+	{
+		this.legend_armor_upgrade.onBeforeDamageReceived(_attacker, _skill, _hitInfo, _properties);
+	}
 });
 

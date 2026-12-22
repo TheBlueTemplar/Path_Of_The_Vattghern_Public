@@ -59,7 +59,7 @@ this.pov_dog_mutagen_effect <- this.inherit("scripts/skills/skill", {
 		// Buffs
 		_properties.Initiative += 6;
 		// Debuffs
-		_properties.TargetAttractionMult *= 1.15;
+		_properties.AggroMult *= 1.15;
 	}
 
 	function isHidden()

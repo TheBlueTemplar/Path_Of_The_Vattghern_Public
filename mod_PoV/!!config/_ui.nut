@@ -22,6 +22,8 @@
 // Items
 ::Const.UI.Color.povLegendaryWeapon <- "#075aeb"; // LIGHT BLUE - Witcher Sword for now
 ::Const.UI.Color.povSpecialItem <- "#521a01"; // DARK ORANGE - Special Item Drops (From Corpses)
+::Const.UI.Color.povNamedItemRoll <- "#053603"; // DARK GREEN - Named item roll ranges
+::Const.UI.Color.povNamedItemBarRoll <- "#66b058"; // LIGHT GREEN - Named item roll ranges inside armor stat bars
 // OriginText
 ::Const.UI.Color.povOriginGood <- "#0fb81a"; // BRIGHT GREEN - For negative origin effects
 ::Const.UI.Color.povOriginBad <- "#b81609"; // BRIGHT RED - For positive origin effects

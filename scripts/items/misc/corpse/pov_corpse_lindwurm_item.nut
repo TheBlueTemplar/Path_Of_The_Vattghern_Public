@@ -6,7 +6,7 @@ this.pov_corpse_lindwurm_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		this.m.ID = "supplies.pov_corpse_lindwurm";
 		this.m.Name = "Lindwurm Corpse";
 		this.m.Description = "Bones, blood and skin.  Every part of the lindwurm is very valuable.  It is also exceptionally rare as few of these beasts are ever defeated.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_lindwurm.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_lindwurm.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_lindwurm_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_lindwurm.png",
+				image = "consumables/enemies/pov_enemy_lindwurm.png",
 		});
 
 		result.push({

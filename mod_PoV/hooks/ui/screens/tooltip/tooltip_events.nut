@@ -50,13 +50,18 @@
                 local tooltip = pov_general_queryUIElementTooltipData(_entityId, _elementId, _elementOwner);
                 if (!::TLW.hasFOTN && tooltip != null)
                 {
+                    local isReadingLimit = _elementId == "character-screen.right-panel-header-module.PerkPlanScreenBooks";
                     foreach (row in tooltip)
                     {
+                        if (row.type == "title")
+                        {
+                            row.text = isReadingLimit ? "Books and Scrolls" : "Scrolls Read";
+                        }
                         if (row.type == "description")
                         {
-                            row.text = _elementId == "character-screen.right-panel-header-module.PerkPlanScreenBooks"
-                                ? "This character's PoV Skill Book limit and how much of it has been used. Ancient Scrolls also count toward this limit."
-                                : "Number of Ancient Scrolls and other scrolls read by this character. Older PoV saves record Ancient Scrolls in the book count.";
+                            row.text = isReadingLimit
+                                ? "Total books and scrolls read out of this character's shared lifetime limit."
+                                : "Scrolls read, including Ancient Scrolls. These are also included in the Books and Scrolls total.";
                         }
                     }
                 }
@@ -131,7 +136,7 @@
                 {
                     id = 2,
                     type = "description",
-                    text = "The world is mostly at peace and has been for several generations, many goods are plentiful and life is fruitful — for most. \n\n Prices are 5% better than normal and you will gain a base +10% from contract payments. \nQuantity of recruits is doubled and deserters will give their equipment to the company stash when they leave. \n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Economic difficulty is tweaked in PoV. While \"Beginner\" difficulty is largely unchanged. Healing and repairing out of camp will have a base rate of 80%. Stash and Resource capacity is also quite smaller. PoV increases the money one can get, so this option is NOT recommended.[/color] \n\nRecommended for players new to the game or have played little of Vanilla, if at all."
+                    text = "We all start somewhere. Markets are well stocked, towns offer more recruits, and deserters leave their equipment behind.\n\n[color="+ ::Const.UI.Color.povTooltipBlue +"]Beginner is PoV's most forgiving economic difficulty. Hiring, wages, tryouts, and most town services cost less. Contracts and battle loot are more generous, and healing and repairs are faster than on higher economic difficulties.[/color]\n\nRecommended if you are learning how to manage a company."
                 }
             ];
 
@@ -145,7 +150,7 @@
                 {
                     id = 2,
                     type = "description",
-                    text = "Join the world at a time of relative stability, provides for a balanced playing experience with some challenges. \n\n You will only have a base healing and repair rate of 60% outside camp. \nQuantity of recruits is increased by half and deserters will give their equipment to the company stash when they leave. \n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Economic difficulty is tweaked in PoV. \"Veteran\" difficulty has some nerfs. Get 5% worse prices and contract payments. Tryouts cost 10% more. Hiring and Wages are increased by 5%. Stash and Resource capacity is also smaller.[/color] \n\nRecommended for those who are new to legends/PoV and have mastered Vanilla at expert difficulty."
+                    text = "Trade is steady, and most towns offer a good choice of recruits. Deserters leave their equipment behind.\n\n[color="+ ::Const.UI.Color.povTooltipBlue +"]Veteran gives you room to recover while making you budget for growth. Hiring, wages, and tryouts cost more than on Beginner, while most town services and camp work use their standard rates. Contracts pay a little less, and healing and repairs take longer.[/color]\n\nRecommended for a steady campaign where spending decisions matter."
                 }
             ];
 
@@ -159,7 +164,7 @@
                 {
                     id = 2,
                     type = "description",
-                    text = "The economic difficulty Legends is balanced around. You will need to plan ahead and budget accordingly.\n\n You will only have a base healing and repair rate of 25% outside camp. \nDeserters will take their equipment with them. \n\n [color="+ ::Const.UI.Color.povTooltipBlue +"] Economic difficulty is tweaked in PoV. \"Expert\" difficulty has significant nerfs. Get 10% worse prices and contract payments. Tryouts cost 15% more. Hiring and Wages are increased by 10%. Barter is 5% weaker. Stash and Resource capacity is also smaller.[/color] \n\nRecommended for those who want to experience Legends and PoV as originally intended."
+                    text = "Good recruits are harder to come by, and deserters take their equipment with them. Plan for longer recovery between fights.\n\n[color="+ ::Const.UI.Color.povTooltipBlue +"]Expert puts pressure on both income and upkeep. Hiring, wages, treatment, and other town services cost more. Contracts and battle loot bring in less, shops carry fewer goods, and camp work takes longer. PoV is balanced around expert difficulty, so ideally you would get a decent challenge here.[/color]\n\nRecommended if you want to budget for losses and think carefully about when to expand."
                 }
             ];
 
@@ -173,7 +178,7 @@
                 {
                     id = 2,
                     type = "description",
-                    text = "[color="+ ::Const.UI.Color.povTooltipGray +"](Same as Legendary Difficulty)[/color]. The intended economic difficulty for Legends. Resources are hard to come by, you will need to persevere with what you are given - time will not be your friend.\n\n You will only have a base healing and repair rate of 10% outside camp. \nRecruit quantity and quality reduced by half and deserters will take their equipment with them. \n\n[color="+ ::Const.UI.Color.povTooltipRed +"] Economic difficulty is tweaked in PoV. \"Depression\" difficulty has very significant nerfs. Get 15% worse prices, and 20% less contract payments. Tryouts cost 20% more. Hiring and Wages are increased by 15%. Barter is 10% weaker. Stash and Resource capacity is also smaller.[/color] \n\nRecommended for those who usually end up with 6 digits in a few days, or just want an actual challenge."
+                    text = "[color="+ ::Const.UI.Color.povTooltipGray +"](Same as Legendary Difficulty)[/color]\n\nTowns have few recruits to spare, and deserters take their equipment with them. Healing and repairs are especially slow away from camp.\n\n[color="+ ::Const.UI.Color.povTooltipRed +"]Depression is PoV\'s harshest economic difficulty. Hiring, tryouts, wages, and town services are expensive, while contracts and battle loot bring in far less. Supplies are scarce, stash space is tight, and camp work is slow. Even a victory - if costly - can leave the company struggling to pay its next wages.[/color]\n\nRecommended if you want a real economic challenge throughout the campaign, and especially the early/midgame parts."
                 }
             ];
 

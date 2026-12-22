@@ -63,6 +63,12 @@ this.pov_unhold_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 				text = "Punching also does [color=" + this.Const.UI.Color.PositiveValue + "]+60%[/color] damage and is [color=" + this.Const.UI.Color.PositiveValue + "]40%[/color] more effective against armor."
 			},		
 		];
+		ret.push({
+			id = 90,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Gain [color=%positive%]+10[/color] Block while at full Hitpoints."
+		});
 		return ret;
 	}
 
@@ -120,6 +126,11 @@ this.pov_unhold_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 
 	function onUpdate(_properties)
 	{
+		if (this.getContainer().getActor().getHitpointsPct() >= 1.0)
+		{
+			_properties.Block += 10;
+		}
+
 		// Buffs
 		// Regen 25HP
 		_properties.HitpointsMult *= 1.60;
@@ -134,7 +145,7 @@ this.pov_unhold_mutagen_upgraded_effect <- this.inherit("scripts/skills/skill", 
 		if (_skill != null && _skill.getID() == "actives.hand_to_hand")
 		{
 			_properties.DamageTotalMult *= 1.60;
-			_properties.DamageArmorMult *= 1.30;
+			_properties.DamageArmorMult *= 1.40;
 		}
 	}
 

@@ -1,0 +1,109 @@
+.pov-town-owner-banner,
+.pov-camp-company-banner
+{
+	display: none;
+}
+
+.pov-ui .pov-town-owner-banner,
+.pov-ui .pov-camp-company-banner
+{
+	display: block;
+	position: absolute;
+	top: 0.3rem;
+	width: auto;
+	height: 11.4rem;
+	pointer-events: none;
+	z-index: 3;
+}
+
+.pov-ui .pov-town-owner-banner
+{
+	left: 0.6rem;
+	max-width: 7rem;
+}
+
+.pov-ui .pov-camp-company-banner
+{
+	right: 0.6rem;
+}
+
+@media (min-width: 1120px) and (min-height: 870px)
+{
+	.pov-ui .pov-town-owner-banner,
+	.pov-ui .pov-camp-company-banner
+	{
+		top: -4.4rem;
+		height: 15.6rem;
+	}
+
+	.pov-ui .pov-town-owner-banner
+	{
+		left: -4.3rem;
+		max-width: 11rem;
+	}
+
+	.pov-ui .pov-camp-company-banner
+	{
+		right: -4.3rem;
+	}
+}
+
+.world-town-screen .header .pov-town-owner
+{
+	position: absolute;
+	top: 0.8rem;
+	right: 1.4rem;
+	width: 20rem;
+	height: 6.8rem;
+	padding: 0.35rem 0.8rem;
+	box-sizing: border-box;
+	background: #000;
+	font-size: 1.35rem;
+	line-height: 1.8rem;
+	text-align: left;
+	z-index: 2;
+}
+
+.pov-ui .world-town-screen .header .pov-town-owner
+{
+	background-image: url("coui://gfx/ui/skin/pov_town_owner_panel.png");
+	background-size: 100% 100%;
+}
+
+.pov-town-owner-trait
+{
+	color: #d7b174;
+}
+
+.pov-town-owner-name,
+.pov-town-owner-trait
+{
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.world-town-screen .header > .pov-town-crisis
+{
+	position: absolute;
+	top: 0.6rem;
+	left: 6rem;
+	width: 6.8rem;
+	height: 6.8rem;
+	background: center / contain no-repeat;
+	z-index: 4;
+}
+
+.pov-ui .world-town-screen .header .pov-town-crisis
+{
+	left: 8rem;
+}
+
+@media (min-width: 1120px) and (min-height: 870px)
+{
+	.pov-ui .world-town-screen .header .pov-town-crisis
+	{
+		left: 6rem;
+	}
+}
+

@@ -6,7 +6,7 @@ this.pov_corpse_ghost4_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.m.ID = "supplies.pov_corpse_ghost4";
 		this.m.Name = "Spectral Armor Remains";
 		this.m.Description = "The remains of a fearsome Rustunggheist, battered and broken. Despite the spirit being banished from its deathly armor, you can sense the traces of its essence.  Over time its energies will eventually dissipate, ruining the item in the process.\n\n Someone skilled in alchemy may be able to pry still usable parts of this armor - with enchantments relatively intact.";
-		this.m.Icon = "consumables/pov_corpse_ghost4.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_ghost4.png";
 		this.m.Value = 250;
 		this.m.GoodForDays = 30;
 	}
@@ -29,7 +29,7 @@ this.pov_corpse_ghost4_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_ghost4.png",
+				image = "consumables/enemies/pov_enemy_ghost4.png",
 		});
 
 		result.push({

@@ -7,7 +7,7 @@ this.pov_unhold_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_a
 		this.m.Name = "Unhold Mutagen";
 		this.m.Description = "The Unhold Mutation grants the character an incredible vitality, with wounds healing almost instantly in battle due to hyperactive cell growth, and [color=" + this.Const.UI.Color.povTooltipRed + "]vastly increased hitpoints[/color].\n\nHowever, this [color=" + this.Const.UI.Color.povTooltipRed + "]rapid regeneration[/color] comes at a cost...[color=" + this.Const.UI.Color.povTooltipRed + "]while the body focuses on recovery, it weakens the character\'s offensive power[/color], making their attacks progressively weaker as they take more damage, though when healthy, the opposite is true. Due to increased size, the character can also perform stronger bodily attacks.\n\nAdditionally, the mutation [color=" + this.Const.UI.Color.povTooltipRed + "]significantly increases the character\'s appetite[/color], as the accelerated metabolism demands more food than usual. While they don\'t mind the extra rations, caution is advised, especially when mead is involved!";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_unhold.png";
+		this.m.Icon = "consumables/mutations/pov_potion_unhold.png";
 		this.m.Value = 500;
 	}
 

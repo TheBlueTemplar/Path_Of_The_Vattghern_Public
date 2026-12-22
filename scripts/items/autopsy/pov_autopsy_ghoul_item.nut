@@ -7,7 +7,7 @@ this.pov_autopsy_ghoul_item <- this.inherit("scripts/items/misc/anatomist/anatom
 		this.m.Name = "Nachzehrer Autopsy";
 		this.m.Description = "Removing horns, pulling teeth and extracting organs; a skilled brother may attempt to extract useful items from this nachzehrer corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_ghoul.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_ghoul.png";
 		this.m.Value = 300;
 	}
 

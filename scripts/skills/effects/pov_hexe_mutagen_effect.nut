@@ -103,7 +103,7 @@ this.pov_hexe_mutagen_effect <- this.inherit("scripts/skills/skill", {
 		_properties.RerollDefenseChance += 10;
 		_properties.SignIntensity += 0.10;
 		// Debuffs
-		_properties.TargetAttractionMult *= 1.2;
+		_properties.AggroMult *= 1.2;
 	}
 
 	function isHidden()

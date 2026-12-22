@@ -1,0 +1,53 @@
+.camp-screen > .l-crafting-dialog-container .pov-crafting-search-row
+{
+	height: 4.0rem;
+	margin: 0.5rem auto 0;
+	width: 30.0rem;
+}
+
+.camp-screen > .l-crafting-dialog-container .pov-crafting-search-input
+{
+	height: 100%;
+	position: relative;
+}
+
+.camp-screen > .l-crafting-dialog-container .pov-crafting-search-input input
+{
+	box-sizing: border-box;
+	padding-left: 3.2rem;
+	padding-right: 1.0rem;
+}
+
+.camp-screen > .l-crafting-dialog-container .pov-crafting-search-input:before
+{
+	content: "";
+	position: absolute;
+	left: 1.1rem;
+	top: 1.25rem;
+	width: 0.85rem;
+	height: 0.85rem;
+	border: 0.16rem solid #c9ab7a;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.camp-screen > .l-crafting-dialog-container .pov-crafting-search-input:after
+{
+	content: "";
+	position: absolute;
+	left: 2.0rem;
+	top: 2.2rem;
+	width: 0.65rem;
+	height: 0.16rem;
+	background: #c9ab7a;
+	-webkit-transform: rotate(45deg);
+	transform: rotate(45deg);
+	pointer-events: none;
+	z-index: 1;
+}
+
+.camp-screen > .l-crafting-dialog-container .content > .column.pov-crafting-with-search > .l-list-container
+{
+	height: calc(90% - 8.5rem);
+}

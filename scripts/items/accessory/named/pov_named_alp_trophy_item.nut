@@ -3,7 +3,8 @@ this.pov_named_alp_trophy_item <- ::inherit("scripts/items/accessory/named/pov_n
 	function create()
 	{
 		this.m.Bravery = 3; // +3 bonus base resolve
-		this.m.ExperienceMult = 1.07; // +2% base
+		this.m.ExperienceMult = 1.07;
+		this.m.ExperienceBonusRoll = [8, 12];
 		this.m.SpecialValue = 0;
 		this.pov_named_accessory.create();
 		this.m.ID = "accessory.named_alp_trophy";

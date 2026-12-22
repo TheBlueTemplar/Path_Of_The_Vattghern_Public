@@ -179,9 +179,6 @@ this.pov_igni_skill <- this.inherit("scripts/skills/skill", {
 		}
 
 		local dir = myTile.getDirectionTo(targetTile);
-		local c = this.Const.Direction.COUNT;
-		local leftDir = (dir - 1 + c) % c;
-		local rightDir = (dir + 1) % c;
 
 		// Decide left/right/top/bottom purely from direction
 		local particleSet = this.getSweepParticleSetByDir(dir);
@@ -204,38 +201,12 @@ this.pov_igni_skill <- this.inherit("scripts/skills/skill", {
 			}
 		}
 
-		// Build targets list for: selected tile + left neighbor + right neighbor
 		local targets = [];
-
-		// Selected tile
-		if (targetTile.IsOccupiedByActor) {
-			local e = targetTile.getEntity();
-			if (e != null
-				&& e.isAttackable()
-				&& this.Math.abs(targetTile.Level - myTile.Level) <= 1)
-			{
-				targets.push(e);
-			}
-		}
-
-		// Left neighbor (from caster tile)
-		if (myTile.hasNextTile(leftDir)) {
-			local t = myTile.getNextTile(leftDir);
-			if (this.Math.abs(t.Level - myTile.Level) <= 1 && t.IsOccupiedByActor) {
-				local e = t.getEntity();
-				if (e != null && e.isAttackable()) {
-					targets.push(e);
-				}
-			}
-		}
-
-		// Right neighbor (from caster tile)
-		if (myTile.hasNextTile(rightDir)) {
-			local t = myTile.getNextTile(rightDir);
-			if (this.Math.abs(t.Level - myTile.Level) <= 1 && t.IsOccupiedByActor) {
-				local e = t.getEntity();
-				if (e != null && e.isAttackable()) {
-					targets.push(e);
+		foreach (tile in this.getAffectedTiles(targetTile, myTile)) {
+			if (tile.IsOccupiedByActor) {
+				local target = tile.getEntity();
+				if (target != null && target.isAttackable()) {
+					targets.push(target);
 				}
 			}
 		}
@@ -255,53 +226,33 @@ this.pov_igni_skill <- this.inherit("scripts/skills/skill", {
 
 	}
 
-	function onTargetSelected(_targetTile) {
-		local ownTile = this.m.Container.getActor().getTile();
+	function getAffectedTiles(_targetTile, _origin = null) {
+		local ownTile = _origin == null ? this.m.Container.getActor().getTile() : _origin;
 		local dir = ownTile.getDirectionTo(_targetTile);
+		local count = this.Const.Direction.COUNT;
+		local tiles = [];
 
-		// Always highlight the main target tile
-		this.Tactical.getHighlighter().addOverlayIcon(
-			this.Const.Tactical.Settings.AreaOfEffectIcon,
-			_targetTile,
-			_targetTile.Pos.X,
-			_targetTile.Pos.Y
-		);
-
-		// Helper to wrap direction into [0..COUNT-1]
-		local function wrapDir(d) {
-			local c = this.Const.Direction.COUNT;
-			d = d % c;
-			if (d < 0) {
-				d += c;
-			}
-			return d;
+		if (this.Math.abs(_targetTile.Level - ownTile.Level) <= 1) {
+			tiles.push(_targetTile);
 		}
 
-		// Left and right relative to the attacker->target direction
-		local leftDir = wrapDir(dir - 1);
-		local rightDir = wrapDir(dir + 1);
-
-		// Highlight neighbor in a given direction from ownTile (if valid + height ok)
-		local function tryHighlight(d) {
-			if (!ownTile.hasNextTile(d)) {
-				return;
+		foreach (side in [(dir - 1 + count) % count, (dir + 1) % count]) {
+			if (!ownTile.hasNextTile(side)) {
+				continue;
 			}
-
-			local t = ownTile.getNextTile(d);
-			if (this.Math.abs(t.Level - ownTile.Level) > 1) {
-				return;
+			local tile = ownTile.getNextTile(side);
+			if (this.Math.abs(tile.Level - ownTile.Level) <= 1) {
+				tiles.push(tile);
 			}
+		}
+		return tiles;
+	}
 
+	function onTargetSelected(_targetTile) {
+		foreach (tile in this.getAffectedTiles(_targetTile)) {
 			this.Tactical.getHighlighter().addOverlayIcon(
-				this.Const.Tactical.Settings.AreaOfEffectIcon,
-				t,
-				t.Pos.X,
-				t.Pos.Y
-			);
+				this.Const.Tactical.Settings.AreaOfEffectIcon, tile, tile.Pos.X, tile.Pos.Y);
 		}
-
-		tryHighlight(leftDir);
-		tryHighlight(rightDir);
 	}
 
 	function getSweepParticleSetByDir(_dir) {

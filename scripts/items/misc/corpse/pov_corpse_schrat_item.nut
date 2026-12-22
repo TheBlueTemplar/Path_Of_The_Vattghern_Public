@@ -6,7 +6,7 @@ this.pov_corpse_schrat_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.m.ID = "supplies.pov_corpse_schrat";
 		this.m.Name = "Schrat Corpse";
 		this.m.Description = "This outer layers of the schrat corpse are very similar to ordinary wood.  On the inside, there are components that similar to organs.\n\nSomeone skilled in alchemy may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_schrat.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_schrat.png";
 		this.m.GoodForDays = 30;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_schrat_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_schrat.png",
+				image = "consumables/enemies/pov_enemy_schrat.png",
 		});
 
 		result.push({

@@ -7,7 +7,7 @@ this.pov_autopsy_basilisk_sentry_item <- this.inherit("scripts/items/misc/anatom
 		this.m.Name = "Basilisk Sentry Autopsy";
 		this.m.Description = "Attempt to extract useful items from this basilisk sentry corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_basilisk_sentry.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_basilisk_sentry.png";
 		this.m.Value = 300;
 	}
 

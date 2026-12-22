@@ -6,7 +6,7 @@ this.pov_corpse_spider_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.m.ID = "supplies.pov_corpse_spider";
 		this.m.Name = "Webknecht Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.  None of its vital organs have been destroyed.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_spider.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_spider.png";
 		this.m.Value = 30;
 		this.m.GoodForDays = 10;
 	}
@@ -29,7 +29,7 @@ this.pov_corpse_spider_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_spider.png",
+				image = "consumables/enemies/pov_enemy_spider.png",
 		});
 
 		result.push({

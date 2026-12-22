@@ -7,7 +7,7 @@ this.pov_autopsy_hyena_item <- this.inherit("scripts/items/misc/anatomist/anatom
 		this.m.Name = "Hyena Autopsy";
 		this.m.Description = "Attempt to extract useful items from this hyena corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_hyena.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_hyena.png";
 		this.m.Value = 300;
 	}
 

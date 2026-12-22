@@ -11,11 +11,6 @@
 			return;
 		}
 
-		if (_faction.getType() == this.Const.FactionType.NobleHouse && !this.m.Settlement.isMilitary())
-		{
-			return;
-		}
-
 		if (this.m.Settlement.getSituations().len() >= 2)
 		{
 			return;
@@ -27,6 +22,20 @@
 		}
 
 		if (this.m.Settlement.hasSituation("situation.raided") || this.m.Settlement.hasSituation("situation.conquered") || this.m.Settlement.hasSituation("situation.besieged") || this.m.Settlement.hasSituation("situation.short_on_food"))
+		{
+			return;
+		}
+
+		if (!this.m.Settlement.isSouthern() && this.m.Settlement.isCoastal()
+			&& !this.m.Settlement.hasSituation("situation.pov_pirates")
+			&& this.Math.rand(1, 100) <= 20 - 5 * this.Math.min(this.m.Settlement.getSize(), 3))
+		{
+			this.m.Situation = "pov_pirates_situation";
+			this.m.Score = 1;
+			return;
+		}
+
+		if (_faction.getType() == this.Const.FactionType.NobleHouse && !this.m.Settlement.isMilitary())
 		{
 			return;
 		}
@@ -173,6 +182,7 @@
 		if (!this.m.Settlement.isSouthern() && this.m.Settlement.hasBuilding("building.temple"))
 		{
 			possible_situations.push("ceremonial_season_situation");
+			possible_situations.push("pov_field_hospital_situation");
 		}
 		else if (this.m.Settlement.isSouthern())
 		{

@@ -6,6 +6,9 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 		// Beat my meat solo
 		this.character_background.create();
 		this.m.ID = "background.pov_vattghern";
+		this.m.ProfessionTreeBranches = clone this.m.ProfessionTreeBranches;
+		this.m.ProfessionTreeBranches.Special = clone this.m.ProfessionTreeBranches.Special;
+		this.m.ProfessionTreeBranches.Special.push(::Legends.Profession.LegendFieldSurgery);
 		this.m.Name = "Experienced Vatt\'ghern";
 		this.m.Icon = "ui/backgrounds/pov_vattghern_background.png";
 		this.m.BackgroundDescription = "An expert monster hunter, though what is considered a monster these days can be broad...";
@@ -111,6 +114,7 @@ this.pov_vattghern_background <- this.inherit("scripts/skills/backgrounds/charac
 		}
 		//this.m.Ethnicity = this.Math.rand(0, 2);
 		this.m.Faces = this.Const.Faces.AllWhiteFemale;
+		this.m.Bodies = ::Const.Bodies.NorthernFemale;
 		this.m.Hairs = this.Const.Hair.AllFemale;
 		this.m.HairColors = this.Const.HairColors.Young;
 		this.m.Beards = null;

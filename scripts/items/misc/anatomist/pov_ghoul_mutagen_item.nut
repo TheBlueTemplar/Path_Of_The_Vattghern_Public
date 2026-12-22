@@ -7,7 +7,7 @@ this.pov_ghoul_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_an
 		this.m.Name = "Nachzehrer Mutagen";
 		this.m.Description = "This vile mutagen carries the essence of a ghoul\'s feral hunger and twisted vitality. Once consumed, it [color=" + this.Const.UI.Color.povTooltipRed + "]sharpens the user\'s reflexes to an unnatural degree[/color], granting them incredible speed and an unsettling presence that [color=" + this.Const.UI.Color.povTooltipRed + "]saps the courage of nearby foes[/color]. Additionally, the user becomes [color=" + this.Const.UI.Color.povTooltipRed + "]able to consume corpses[/color] at a rapid speed to recover themselves, to the horror of their allies.\n\nHowever, the mutation also exacts a grim toll: [color=" + this.Const.UI.Color.povTooltipRed + "]precision with ranged weapons is lost, melee strikes become weaker, and the body grows disturbingly fragile[/color], unable to endure punishment as it once could. Those who embrace the ghoul\'s curse become swift predators, but their newfound agility comes at a steep price.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_ghoul.png";
+		this.m.Icon = "consumables/mutations/pov_potion_ghoul.png";
 		this.m.Value = 500;
 	}
 

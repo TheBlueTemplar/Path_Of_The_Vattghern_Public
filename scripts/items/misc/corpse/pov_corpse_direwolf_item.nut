@@ -6,7 +6,7 @@ this.pov_corpse_direwolf_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		this.m.ID = "supplies.pov_corpse_direwolf";
 		this.m.Name = "Direwolf Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.  None of its vital organs have been destroyed.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_direwolf.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_direwolf.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_direwolf_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_direwolf.png",
+				image = "consumables/enemies/pov_enemy_direwolf.png",
 		});
 
 		result.push({

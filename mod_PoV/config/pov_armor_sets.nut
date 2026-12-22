@@ -176,7 +176,61 @@
 			}
 		]
 	},
+	// ENEMIES - NOMADS
+	{
+		ID = "pov_punch_monk_armor", // avg 77.5, -6.25 (75 - 80, -5 to -7)
+		Script = "",
+		Sets = [
+			{
+				Cloth = [ // avg 25, -1.75
+					[3, "cloth/legend_armor_robes", 4], // 25, -2 (blue-gray)
+					[1, "cloth/legend_armor_southern_robe", 6] // 25, -1 (charcoal)
+				],
+				Chain = [ // avg 30, -2
+					[1, "chain/legend_armor_southern_cloth"] // 30, -2
+				],
+				Plate = [],
+				Cloak = [ // avg 12.5, -1.5
+					[1, "cloak/legend_armor_cloak", 6], // 10, -1 (muted teal)
+					[1, "cloak/legend_armor_cloak_wooly_dark", 3] // 15, -2 (dark gray)
+				],
+				Tabard = [ // avg 10, -1
+					[1, "tabard/legend_armor_southern_overcloth", 3] // 10, -1 (indigo)
+				],
+				Attachments = []
+			}
+		]
+	},
 	// ENEMIES - BANDITS
+	{
+		ID = "pov_brigand_brawler_armor", // avg 250, -32 (220 - 280, -28 to -36)
+		Script = "",
+		Sets = [
+			{
+				Cloth = [ // avg 60, -7
+					[1, "cloth/legend_armor_quilted_aketon"], // 55, -6
+					[1, "cloth/legend_armor_gambeson"] // 65, -8
+				],
+				Chain = [ // avg 70, -9
+					[1, "chain/legend_armor_short_mail"], // 60, -8
+					[1, "chain/legend_armor_reinforced_mail_shirt"] // 80, -10
+				],
+				Plate = [ // avg 95, -13
+					[1, "plate/legend_armor_leather_riveted_light"], // 80, -11
+					[1, "plate/legend_armor_leather_riveted"], // 95, -13
+					[1, "plate/legend_armor_leather_brigandine_hardened"] // 110, -15
+				],
+				Cloak = [ // avg 15, -2
+					[1, "cloak/legend_armor_animal_pelt"], // 15, -2
+					[1, "cloak/legend_armor_cloak_wooly_dark"] // 15, -2
+				],
+				Tabard = [ // avg 10, -1
+					[1, "tabard/legend_armor_southern_overcloth"] // 10, -1
+				],
+				Attachments = []
+			}
+		]
+	},
 	{
 		ID = "pov_bandit_gunner_armor",	// 185, -24 (155 - 215)
 		Script = "",

@@ -7,7 +7,7 @@ this.pov_autopsy_forsaken_item <- this.inherit("scripts/items/misc/anatomist/ana
 		this.m.Name = "Forsaken Autopsy";
 		this.m.Description = "Attempt to extract useful items from this forsaken corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_forsaken.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_forsaken.png";
 		this.m.Value = 400;
 	}
 

@@ -7,7 +7,7 @@ this.pov_hexe_mutagen_upgrade_item <- this.inherit("scripts/items/misc/anatomist
 		this.m.Name = "[color="+ ::Const.UI.Color.povEnemyMutation + "]Hexe Leader Mutagen[/color]";
 		this.m.Description = "This mutagen is of a very rare and special kind, only able to be of use to those already attuned to the hexe's mutations. Instead of granting new boons to the Vatt\'ghern, it instead improves their already existing hexe mutation, thanks to the far more potent genes and characteristics of this mutagen. \n\n Expect this process to improve every aspect of the previous mutation, as well as limiting its drawbacks, without limiting the mutagenic potential of the Vatt\'ghern. Make good use of this!";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_hexe_upgrade.png";
+		this.m.Icon = "consumables/mutations/pov_potion_hexe_upgrade.png";
 		this.m.Value = 2500;
 	}
 

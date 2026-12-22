@@ -1,5 +1,33 @@
 ::TLW.HooksMod.hook("scripts/skills/perks/perk_legend_ambidextrous", function ( q ) {
 
+	q.hasEmptyHandsForBlock <- function ()
+	{
+		local actor = this.getContainer().getActor();
+		local items = actor.getItems();
+		return items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null
+			&& items.getItemAtSlot(::Const.ItemSlot.Offhand) == null
+			&& actor.isOffhandFree();
+	};
+
+	q.onUpdate = @(__original) function (_properties)
+	{
+		__original(_properties);
+		if (this.hasEmptyHandsForBlock())
+		{
+			_properties.Block += 5;
+		}
+	}
+
+	q.getActorHoverTooltip = @(__original) function (_activeEntity, _stacks = 1)
+	{
+		local result = __original(_activeEntity, _stacks);
+		if (this.hasEmptyHandsForBlock())
+		{
+			result += ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("block");
+		}
+		return result;
+	}
+
 	q.getPovBucklerBash <- function ()
 	{
 		if (::TLW.hasFOTN)
@@ -21,7 +49,17 @@
 	{
 		if (this.getPovBucklerBash() == null)
 		{
-			return __original();
+			local result = __original();
+			if (this.hasEmptyHandsForBlock())
+			{
+				result.push({
+					id = 6,
+					type = "text",
+					icon = "ui/icons/block.png",
+					text = "[color=%positive%]+5[/color] Block"
+				});
+			}
+			return result;
 		}
 
 		return [

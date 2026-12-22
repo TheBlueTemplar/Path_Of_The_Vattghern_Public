@@ -70,6 +70,12 @@ this.pov_unhold_mutagen_effect <- this.inherit("scripts/skills/skill", {
 			}
 			
 		];
+		ret.push({
+			id = 90,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Gain [color=%positive%]+10[/color] Block while at full Hitpoints."
+		});
 		return ret;
 	}
 
@@ -126,6 +132,11 @@ this.pov_unhold_mutagen_effect <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate(_properties)
 	{
+		if (this.getContainer().getActor().getHitpointsPct() >= 1.0)
+		{
+			_properties.Block += 10;
+		}
+
 		// Buffs
 		// Regen 12HP
 		// More Dmg at Max HP

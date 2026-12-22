@@ -7,7 +7,7 @@ this.pov_witcher_potion_item_preview <- this.inherit("scripts/items/misc/anatomi
 		this.m.Name = "Trial Of The Grasses";
 		this.m.Description = "The Trial Of The Grasses is the pinnacle of what research on human anatomy has yielded. The few who know of its existence claim that to consume it and survive, is to ascend to a higher state of being, something beyond a mere human. But the process, is truly horrifying";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_vattghern_preview.png";
+		this.m.Icon = "consumables/mutations/pov_potion_vattghern_preview.png";
 		this.m.Value = 3000;
 	}
 

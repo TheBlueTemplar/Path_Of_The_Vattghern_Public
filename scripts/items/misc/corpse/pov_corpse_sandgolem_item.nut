@@ -6,7 +6,7 @@ this.pov_corpse_sandgolem_item <- this.inherit("scripts/items/misc/corpse/pov_co
 		this.m.ID = "supplies.pov_corpse_sandgolem";
 		this.m.Name = "Ifrit Remains";
 		this.m.Description = "This pile of sand and pebbles is what remains of the ifrit after it was destroyed in battle.  There are traces of a substance similar to what can sometimes be found upon destruction of a geist, however this seems to slowly dissipate with time.\n\nA close examination by a skilled alchemist might reveal if it hides some valuable materials inside.";
-		this.m.Icon = "consumables/pov_corpse_ifrit.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_ifrit.png";
 		this.m.GoodForDays = 20;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_sandgolem_item <- this.inherit("scripts/items/misc/corpse/pov_co
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_ifrit.png",
+				image = "consumables/enemies/pov_enemy_ifrit.png",
 		});
 
 		result.push({

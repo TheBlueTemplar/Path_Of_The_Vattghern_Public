@@ -7,7 +7,7 @@ this.pov_autopsy_flesh_golem2_item <- this.inherit("scripts/items/misc/anatomist
 		this.m.Name = "Greater Flesh Golem Autopsy";
 		this.m.Description = "Attempt to extract useful items from the greater flesh golem\'s remains.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_flesh_golem2.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_flesh_golem2.png";
 		this.m.Value = 380;
 	}
 

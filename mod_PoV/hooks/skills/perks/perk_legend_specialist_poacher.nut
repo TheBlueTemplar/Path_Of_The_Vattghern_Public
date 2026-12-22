@@ -12,16 +12,12 @@
 		this.m.IconDisabled = "ui/perks/pov_perk_spec_shortbow_bw.png";
 	}
 
-	q.onUpdate = @(__original) function (_properties) {
-		__original(_properties);
-		_properties.Modifiers.Scout += 0.05;
-	}
-
 	q.onAnySkillUsed = @(__original) function (_skill, _targetEntity, _properties) {
 		//__original(_skill, _targetEntity, _properties);
 		this.legend_specialist_abstract.onAnySkillUsed(_skill, _targetEntity, _properties);
 		if (this.onAnySkillUsedSpecialistChecks(_skill)) {
-			_properties.DamageRegularMin += this.calculateSpecialistBonus(10, _skill.getItem());
+			_properties.DamageRegularMin = this.Math.min(_properties.DamageRegularMax,
+				_properties.DamageRegularMin + this.calculateSpecialistBonus(10, _skill.getItem()));
 		}
 	}
 

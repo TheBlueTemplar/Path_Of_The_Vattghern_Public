@@ -6,8 +6,8 @@ this.pov_corpse_unhold4_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		this.m.ID = "supplies.pov_corpse_unhold4";
 		this.m.Name = "Rock Unhold Corpse";
 		this.m.Description = "Although indistinguishable from a pile of ordinary rocks, this unhold corpse is still in fairly good condition.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.IconLarge = "consumables/pov_enemy_unhold4.png";
-		this.m.Icon = "consumables/pov_corpse_unhold4.png";
+		this.m.IconLarge = "consumables/enemies/pov_enemy_unhold4.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_unhold4.png";
 		this.m.Value = 200;
 		this.m.GoodForDays = 15;
 	}
@@ -30,7 +30,7 @@ this.pov_corpse_unhold4_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_unhold4.png",
+				image = "consumables/enemies/pov_enemy_unhold4.png",
 		});
 
 		result.push({

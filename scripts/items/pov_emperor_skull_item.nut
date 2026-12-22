@@ -11,7 +11,7 @@ this.pov_emperor_skull_item <- this.inherit("scripts/items/accessory/accessory",
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = false;
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_corpse_skeleton4.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_skeleton4.png";
 		//this.m.StaminaModifier = -2;
 		this.m.Value = 70;
 	}
@@ -34,7 +34,7 @@ this.pov_emperor_skull_item <- this.inherit("scripts/items/accessory/accessory",
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_corpse_skeleton4.png",
+				image = "consumables/corpses/pov_corpse_skeleton4.png",
 		});
 
 

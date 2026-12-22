@@ -123,6 +123,9 @@ local settingEnableMainMenuLogo = page.addBooleanSetting(::TLW.EnableMainMenuLog
 ::TLW.EnablePovUIID <- "EnablePovUI";
 local settingEnablePovUI = page.addBooleanSetting(::TLW.EnablePovUIID, true, "PoV UI", "Use PoV\'s custom UI across much of the game interface, including some general improvements, and redone inventory panels, notifications, pop-up dialogs, buttons, health bars, etc. Disabling this restores vanilla-legends, or other modded artwork immediately.");
 
+::TLW.EnablePovFontsID <- "EnablePovFonts";
+local settingEnablePovFonts = page.addBooleanSetting(::TLW.EnablePovFontsID, true, "PoV Fonts", "Use PoV's custom fonts for menus, buttons, headers, event stories and general UI text. Changes apply immediately.");
+
 ::TLW.EnablePovMainMusicID <- "EnablePovMainMusic"
 local settingEnablePovMainMusic = page.addBooleanSetting(::TLW.EnablePovMainMusicID, true, "PoV Main Menu Music", "[color=" + this.Const.UI.Color.povTooltipBlue + "]Toggle PoV\'s main menu music.[/color] \n\n Disable this if you want another mod\'s or Vanilla music.\n\n All music used is legally obtained and licensed, credits at the mod\'s github page. \n\n [color=" + this.Const.UI.Color.povPainEffect + "]Only toggle this while in the main menu screen.[/color]");
 
@@ -155,7 +158,7 @@ settingEnableMainMenuLogo.addAfterChangeCallback(function (_oldValue)
 	}
 });
 
-settingEnablePovUI.addAfterChangeCallback(function (_oldValue)
+local function refreshPoVInterface(_oldValue)
 {
 	if (_oldValue == this.getValue()) return;
 
@@ -170,7 +173,9 @@ settingEnablePovUI.addAfterChangeCallback(function (_oldValue)
 			state.m[screenName].updatePoVUI();
 		}
 	}
-});
+}
+settingEnablePovUI.addAfterChangeCallback(refreshPoVInterface);
+settingEnablePovFonts.addAfterChangeCallback(refreshPoVInterface);
 
 settingEnablePovMainMusic.addBeforeChangeCallback(function(_newValue)
 {

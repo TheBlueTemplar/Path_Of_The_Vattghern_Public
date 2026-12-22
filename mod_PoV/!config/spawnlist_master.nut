@@ -67,7 +67,34 @@
 	TitleList = ::Const.Strings.PovVattghernTitles
 };
 
+::Const.World.Spawn.Troops.PovSpikedWarhound <- {
+	ID = this.Const.EntityType.Warhound,
+	Variant = 0,
+	Strength = 12,
+	Cost = 12,
+	Row = 0,
+	Script = "scripts/entity/tactical/pov_spiked_warhound"
+};
+
+::Const.World.Spawn.Troops.PovSpikeArmoredWardog <- {
+	ID = this.Const.EntityType.Wardog,
+	Variant = 0,
+	Strength = 12,
+	Cost = 12,
+	Row = 0,
+	Script = "scripts/entity/tactical/pov_spike_armored_wardog"
+};
+
 // NOBLE/MILITARY FACTION
+::Const.World.Spawn.Troops.PovHeavyArmoredWardog <- {
+	ID = this.Const.EntityType.Wardog,
+	Variant = 0,
+	Strength = 9,
+	Cost = 8,
+	Row = 0,
+	Script = "scripts/entity/tactical/pov_heavy_armored_wardog"
+};
+
 ::Const.World.Spawn.Troops.PovNobleSeer <- {
 	ID = this.Const.EntityType.PovNobleSeer,
 	Variant = 2, //def 2 -> increases champ chance
@@ -99,6 +126,26 @@
 	Row = 2,
 	Script = "scripts/entity/tactical/enemies/pov_bandit_gunner",
 	NameList = ::Const.Strings.BanditLeaderNames,
+	TitleList = null
+};
+
+::Const.World.Spawn.Troops.PovBrigandBrawler <- {
+	ID = this.Const.EntityType.PovBrigandBrawler,
+	Variant = 0,
+	Strength = 30,
+	Cost = 26,
+	Row = 0,
+	Script = "scripts/entity/tactical/enemies/pov_brigand_brawler",
+	TitleList = null
+};
+
+::Const.World.Spawn.Troops.PovPunchMonk <- {
+	ID = this.Const.EntityType.PovPunchMonk,
+	Variant = 0,
+	Strength = 38,
+	Cost = 34,
+	Row = 0,
+	Script = "scripts/entity/tactical/enemies/pov_punch_monk",
 	TitleList = null
 };
 

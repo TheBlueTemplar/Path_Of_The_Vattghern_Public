@@ -6,7 +6,7 @@ this.pov_corpse_skeleton3_item <- this.inherit("scripts/items/misc/corpse/pov_co
 		this.m.ID = "supplies.pov_corpse_skeleton3";
 		this.m.Name = "Skeleton Priest Headpiece";
 		this.m.Description = "The headpiece you found on the skeleton priest is crackling with energy.  It is much more concentrated than the residual energies found in the bones.\n\nSomeone skilled in alchemy may be able to extract something from it.";
-		this.m.Icon = "consumables/pov_corpse_skeleton3.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_skeleton3.png";
 		this.m.Value = 125;
 		this.m.GoodForDays = 20;
 	}
@@ -30,7 +30,7 @@ this.pov_corpse_skeleton3_item <- this.inherit("scripts/items/misc/corpse/pov_co
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_skeleton3.png",
+				image = "consumables/enemies/pov_enemy_skeleton3.png",
 		});
 
 		result.push({

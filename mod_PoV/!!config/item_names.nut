@@ -1,3 +1,14 @@
+::Const.Strings.PovNamedXmasHatNames <- [
+	"Gilded Yule-M\xC3\xBCtze",
+	"Father Yule's Finery",
+	"Midwinter Fortune",
+	"Hearthgold",
+	"Frostfeast Finery",
+	"The Lord's Lucky M\xC3\xBCtze",
+	"The Yuletide Crown",
+	"Ho Ho Hoooo"
+];
+
 ::Const.Strings.PovLindwurmArmorNames <- [
 	"Wyrmscale Mantle",
 	"Scalehide Cloak",

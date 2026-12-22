@@ -88,11 +88,18 @@ this.pov_schrat_weak_mutagen_effect <- this.inherit("scripts/skills/skill", {
 			}
 			
 		];
+		ret.push({
+			id = 90,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Gain [color=%positive%]+3[/color] Block."
+		});
 		return ret;
 	}
 
 	function onUpdate( _properties )
 	{		
+		_properties.Block += 3;
 		// Buffs
 		_properties.IsImmuneToKnockBackAndGrab = true;
 		_properties.Armor[this.Const.BodyPart.Head] += this.Math.max(0.0, this.m.HeadArmorBoost - this.m.HeadDamageTaken);

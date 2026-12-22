@@ -6,7 +6,7 @@ this.pov_corpse_alp2_item <- this.inherit("scripts/items/misc/corpse/pov_corpse_
 		this.m.ID = "supplies.pov_corpse_alp2";
 		this.m.Name = "Demon Alp Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.  Alchemists will pay a lot of gold for intact alp organs.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_alp2.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_alp2.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_alp2_item <- this.inherit("scripts/items/misc/corpse/pov_corpse_
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_alp2.png",
+				image = "consumables/enemies/pov_enemy_alp2.png",
 		});
 
 		result.push({

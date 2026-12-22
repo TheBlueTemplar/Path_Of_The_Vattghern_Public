@@ -23,6 +23,7 @@
 
 	q.onArmorTooltip = @(__original) function( _result )
 	{
+		__original(_result);
 		_result.push({
 			id = 7,
 			type = "text",
@@ -33,6 +34,7 @@
 
 	q.onBeforeDamageReceived = @(__original) function( _attacker, _skill, _hitInfo, _properties )
 	{
+		__original(_attacker, _skill, _hitInfo, _properties);
 		if (_hitInfo.BodyPart == this.Const.BodyPart.Body)
 		{
 			_properties.DamageReceivedRangedMult *= 0.85;

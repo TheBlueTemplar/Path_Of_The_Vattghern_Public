@@ -39,7 +39,7 @@
 	{
 		__original(_properties);
 		local actor = this.getContainer().getActor();
-		_properties.TargetAttractionMult *= 0.85;
+		_properties.AggroMult *= 0.85;
 
 		if (actor != null)
 		{

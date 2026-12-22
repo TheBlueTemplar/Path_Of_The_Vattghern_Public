@@ -7,7 +7,7 @@ this.pov_rot_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_anat
 		this.m.Name = "Rot Mutagen";
 		this.m.Description = "This vile mutagen originates from the rotten body of the foul flesh golems, and their creators, allowing the vatt\'ghern to tap into their twisted power...\n\n The mutagen grants [color=" + this.Const.UI.Color.povTooltipRed + "]slightly increased resilience[/color], but especially infuses the vatt\'ghern with the [color=" + this.Const.UI.Color.povTooltipRed + "]essence of rot[/color], to the detriment of any enemy close to them. They also gain the ability to [color=" + this.Const.UI.Color.povTooltipRed + "]manipulate corpses, making them violently explode[/color]. \n\n Yet, such unnatural prowess comes at a heavy cost. Aside from an innate [color=" + this.Const.UI.Color.povTooltipRed + "]weakness to fire[/color], the gifted one becomes [color=" + this.Const.UI.Color.povTooltipRed + "]much slower, with their very reflexes dulled[/color]. Such is the power of rot...";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_rot.png";
+		this.m.Icon = "consumables/mutations/pov_potion_rot.png";
 		this.m.Value = 400;
 	}
 

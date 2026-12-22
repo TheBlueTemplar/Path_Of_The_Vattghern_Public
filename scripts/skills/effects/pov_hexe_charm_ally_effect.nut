@@ -98,7 +98,7 @@ this.pov_hexe_charm_ally_effect <- this.inherit("scripts/skills/skill", {
 		_properties.RangedDefenseMult *= 1.10;
 		_properties.Initiative *= 1.10;
 		_properties.FatigueRecoveryRate += 3;
-		_properties.TargetAttractionMult *= 2.0; //prio mult, probably too big
+		_properties.AggroMult *= 2.0; //prio mult, probably too big
 	}
 
 	function onTurnEnd()

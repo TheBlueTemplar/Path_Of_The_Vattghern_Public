@@ -63,8 +63,9 @@ this.pov_vattghern_crafts_poison_event <- this.inherit("scripts/events/event", {
 		local candidates_vattghern = [];
 
 		foreach (bro in brothers) {
-			if (bro.getSkills().hasSkill("effects.pov_spider_mutagen")
-				|| bro.getSkills().hasSkill("effects.pov_spider_mutagen_upgraded"))
+			local skills = bro.getSkills();
+			if (skills.hasSkill("trait.pov_witcher")
+				&& (skills.hasSkill("effects.pov_spider_mutagen") || skills.hasSkill("effects.pov_spider_mutagen_upgraded")))
 			{
 				candidates_vattghern.push(bro);
 			}

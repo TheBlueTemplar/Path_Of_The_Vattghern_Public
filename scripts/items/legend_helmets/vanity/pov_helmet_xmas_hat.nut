@@ -1,5 +1,8 @@
 this.pov_helmet_xmas_hat <- this.inherit("scripts/items/legend_helmets/legend_helmet_upgrade", {
-	m = {},
+	m = {
+		ResolveBonus = 2,
+		LuckBonus = 1
+	},
 	function create()
 	{
 		this.legend_helmet_upgrade.create();
@@ -37,7 +40,7 @@ this.pov_helmet_xmas_hat <- this.inherit("scripts/items/legend_helmets/legend_he
 				id = 7,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "Gain [color=%positive%]+2[/color] Resolve"
+				text = "Gain [color=%positive%]+" + this.m.ResolveBonus + "[/color] Resolve"
 			}
 		);
 		_result.push(
@@ -45,7 +48,7 @@ this.pov_helmet_xmas_hat <- this.inherit("scripts/items/legend_helmets/legend_he
 				id = 7,
 				type = "text",
 				icon = "ui/icons/pov_luck.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+1%[/color] chance to have any attacker require two successful attack rolls in order to hit."
+				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + this.m.LuckBonus + "%[/color] chance to have any attacker require two successful attack rolls in order to hit."
 			}
 		);
 		return _result;
@@ -54,17 +57,17 @@ this.pov_helmet_xmas_hat <- this.inherit("scripts/items/legend_helmets/legend_he
 	function onUpdateProperties(_properties)
 	{
 		this.legend_helmet_upgrade.onUpdateProperties(_properties);
-		_properties.Bravery += 2;
-		_properties.RerollDefenseChance += 1;
+		_properties.Bravery += this.m.ResolveBonus;
+		_properties.RerollDefenseChance += this.m.LuckBonus;
 	}
 
 	function updateVariant()
 	{
 		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
-		this.m.Sprite = "xmas_hat_" + variant;
-		this.m.SpriteDamaged = "xmas_hat_" + variant + "_damaged";
-		this.m.SpriteCorpse = "xmas_hat_" + variant + "_dead";
-		this.m.Icon = "legend_helmets/vanity/inventory_xmas_hat_" + variant + ".png";
+		this.m.Sprite = "pov_xmas_hat_" + variant;
+		this.m.SpriteDamaged = "pov_xmas_hat_" + variant + "_damaged";
+		this.m.SpriteCorpse = "pov_xmas_hat_" + variant + "_dead";
+		this.m.Icon = "legend_helmets/vanity/pov_inventory_xmas_hat_" + variant + ".png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = this.m.Icon;
 		this.m.OverlayIconLarge = this.m.OverlayIcon;

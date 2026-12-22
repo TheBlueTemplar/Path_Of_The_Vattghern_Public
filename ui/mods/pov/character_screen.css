@@ -3,6 +3,12 @@
 	background-image: url("coui://gfx/ui/skin/pov_background_inventory_xmas.png");
 }
 
+remembe.pov-ui .character-screen:not(.large) .character-screen-statuetes
+{
+	background-image: url("coui://gfx/ui/skin/pov_background_inventory_xmas_small.png");
+	background-size: 142.1rem 90.6rem;
+}
+
 .pov-ui .ui-control.item.is-list-item
 {
 	background-image: url("coui://gfx/ui/skin/pov_inventory_slot.png");
@@ -86,6 +92,27 @@
 .pov-ui .world-campfire-screen .ui-control.popup-dialog.pov-camp-upgrade-limit
 {
 	background-image: url("coui://gfx/ui/skin/pov_save_game_name_background.png");
+}
+
+.pov-ui .ui-control.is-camp-action-slot > .tent-panel
+{
+	background-image: url("coui://gfx/ui/skin/pov_tent-panel.png");
+}
+
+.pov-ui .ui-control.is-camp-action-slot > .tent-panel:hover,
+.pov-ui .ui-control.is-camp-action-slot > .tent-panel.is-selected
+{
+	background-image: url("coui://gfx/ui/skin/pov_tent_panel_active.png");
+}
+
+.pov-ui .camp-screen > .l-painter-dialog-container .content .details-container .layers-row > .l-stats-row-icon
+{
+	background-image: url("coui://gfx/ui/skin/pov_breditor_ni_frame.png");
+}
+
+.pov-ui .camp-screen > .l-painter-dialog-container .content .details-container .layers-row > .l-stats-row-icon-lg
+{
+	background-image: url("coui://gfx/ui/skin/pov_breditor_ni_frame_lg.png");
 }
 
 .pov-ui .camp-screen > .l-barber-dialog-container .content > .column,
@@ -242,6 +269,15 @@
 {
 	width: 12.8rem;
 	pointer-events: auto;
+}
+
+.pov-ui .world-screen .middle-module-container > .paused-label,
+.pov-ui .world-screen .middle-module-container > .paused-spacebar-label
+{
+	width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+	text-align: center;
 }
 
 .pov-ui .world-screen .topbar-daytime-module .ui-control.button-10

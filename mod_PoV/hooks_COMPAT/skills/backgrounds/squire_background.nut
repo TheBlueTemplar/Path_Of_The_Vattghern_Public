@@ -19,7 +19,7 @@
 				id = 13,
 				type = "text",
 				icon = "ui/icons/scroll_01.png",
-				text = "Can learn to read books much quicker, and without penalties."
+				text = "Can learn to read Books and Scrolls much quicker, and without penalties."
 			}
 		);
 		return ret;

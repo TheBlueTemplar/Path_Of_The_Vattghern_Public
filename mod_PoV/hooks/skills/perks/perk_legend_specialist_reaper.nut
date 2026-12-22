@@ -29,11 +29,22 @@
 				* this.calculateSpecialistBonus(20, _skill.getItem());
 			_properties.DamageDirectMult += 0.01
 				* this.calculateSpecialistBonus(10, _skill.getItem());
+
+			if (_skill.isAttack() && _skill.isAOE())
+			{
+				_properties.MeleeSkill += 10;
+				_skill.m.HitChanceBonus += 10;
+				_properties.DamageTotalMult *= 1.10;
+			}
 		}
 	}
 
 	q.onUpdate = @(__original) function (_properties) {
 		__original(_properties);
-		_properties.Threat += 4;
+		local item = this.getContainer().getActor().getMainhandItem();
+		if (item != null && this.hasSpecialistWeapon(item))
+		{
+			_properties.Threat += 5;
+		}
 	}
 });

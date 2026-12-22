@@ -3,6 +3,11 @@ this.pov_seer_background <- this.inherit("scripts/skills/backgrounds/character_b
 	function create()
 	{
 		this.character_background.create();
+		this.m.ProfessionTreeBranches = clone this.m.ProfessionTreeBranches;
+		this.m.ProfessionTreeBranches.Known = clone this.m.ProfessionTreeBranches.Known;
+		this.m.ProfessionTreeBranches.Known.push(::Legends.Profession.LegendHerbcraft);
+		this.m.ProfessionTreeBranches.Special = clone this.m.ProfessionTreeBranches.Special;
+		this.m.ProfessionTreeBranches.Special.push(::Legends.Profession.LegendFieldSurgery);
 		this.m.Name = "Old Seer";
 		this.m.ID = "background.pov_seer";
 		this.m.Icon = "ui/backgrounds/legend_seer.png";

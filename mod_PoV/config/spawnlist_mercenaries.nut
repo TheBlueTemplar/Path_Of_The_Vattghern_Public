@@ -58,12 +58,35 @@ if (!("Spawn" in ::Const.World))
 				}
 			]
 		},
+		{// Silver Cloud Disciple
+			Weight = 4,
+			MinR = 350,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.PovPunchMonk,
+					Cost = ::Const.World.Spawn.Troops.PovPunchMonk.Cost,
+					MaxCount = 1
+				}
+			]
+		},
 		{//dawg
 			Weight = 3,
 			Types = [
 				{
 					Type = this.Const.World.Spawn.Troops.Wardog,
 					Cost = 6
+				},
+				{
+					Type = this.Const.World.Spawn.Troops.PovHeavyArmoredWardog,
+					Cost = 8,
+					MinR = 300,
+					MaxCount = 1
+				},
+				{
+					Type = this.Const.World.Spawn.Troops.PovSpikedWarhound,
+					Cost = 12,
+					MinR = 350,
+					MaxCount = 1
 				}
 			]
 		},
@@ -162,12 +185,35 @@ if (!("Spawn" in ::Const.World))
 				}
 			]
 		},
+		{// Silver Cloud Disciple
+			Weight = 4,
+			MinR = 350,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.PovPunchMonk,
+					Cost = ::Const.World.Spawn.Troops.PovPunchMonk.Cost,
+					MaxCount = 1
+				}
+			]
+		},
 		{//dawg
 			Weight = 3,
 			Types = [
 				{
 					Type = this.Const.World.Spawn.Troops.Wardog,
 					Cost = 6
+				},
+				{
+					Type = this.Const.World.Spawn.Troops.PovHeavyArmoredWardog,
+					Cost = 8,
+					MinR = 300,
+					MaxCount = 1
+				},
+				{
+					Type = this.Const.World.Spawn.Troops.PovSpikedWarhound,
+					Cost = 12,
+					MinR = 350,
+					MaxCount = 1
 				}
 			]
 		},
@@ -206,6 +252,31 @@ if (!("Spawn" in ::Const.World))
 }
 
 // Mercs
+// Add the armored variants to Legends' existing mercenary dog group.
+foreach (group in ::Const.World.Spawn.Mercenaries.Troops)
+{
+	if (group.Types.map(@(troop) troop.Type).find(::Const.World.Spawn.Troops.Wardog) == null)
+	{
+		continue;
+	}
+
+	group.Types.extend([
+		{
+			Type = ::Const.World.Spawn.Troops.PovHeavyArmoredWardog,
+			Cost = 8,
+			MinR = 300,
+			MaxCount = 1
+		},
+		{
+			Type = ::Const.World.Spawn.Troops.PovSpikedWarhound,
+			Cost = 12,
+			MinR = 350,
+			MaxCount = 1
+		}
+	]);
+	break;
+}
+
 this.Const.World.Spawn.Mercenaries.Troops.extend([
     {
         Weight = 3,

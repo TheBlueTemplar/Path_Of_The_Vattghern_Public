@@ -75,6 +75,12 @@ this.pov_sandgolem_mutagen_effect <- this.inherit("scripts/skills/skill", {
 			}
 
 		];
+		ret.push({
+			id = 90,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Gain [color=%positive%]+5[/color] Block."
+		});
 		return ret;
 	}
 
@@ -101,6 +107,7 @@ this.pov_sandgolem_mutagen_effect <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{	
+		_properties.Block += 5;
 		// Buffs
 		_properties.Armor[this.Const.BodyPart.Head] += this.Math.max(0.0, this.m.HeadArmorBoost - this.m.HeadDamageTaken);
 		_properties.Armor[this.Const.BodyPart.Body] += this.Math.max(0.0, this.m.BodyArmorBoost - this.m.BodyDamageTaken);

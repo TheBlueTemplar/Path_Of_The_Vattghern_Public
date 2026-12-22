@@ -24,7 +24,19 @@
 				text = "Reduced Armor Damage Taken by [color=" + this.Const.UI.Color.PositiveValue + "]8%[/color]."
 			}
 		);
+		ret.push({
+			id = 14,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "[color=%positive%]+1[/color] Block."
+		});
 		return ret;
+	}
+
+	q.onUpdate = @(__original) function (_properties)
+	{
+		__original(_properties);
+		_properties.Block += 1;
 	}
 
 	q.onBeforeDamageReceived = @(__original) function( _attacker, _skill, _hitInfo, _properties )

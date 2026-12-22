@@ -13,7 +13,7 @@
 			return;
 		}
 
-		local possiblePositiveTraits = [ // List of all possible Positive Traits (17)
+		local possiblePositiveTraits = [ // List of all possible Positive Traits (18)
 			"pov_pluviophile_trait",
 			"strong_trait",
 			"tough_trait",
@@ -30,10 +30,11 @@
 			"legend_unpredictable_trait",
 			"legend_pragmatic_trait",
 			"legend_steady_hands_trait",
-			"swift_trait"
+			"swift_trait",
+			"night_owl_trait"
 		];
 
-		local possibleNegativeTraits = [ // List of all possible Negative Traits (15)
+		local possibleNegativeTraits = [ // List of all possible Negative Traits (16)
 			"hesitant_trait",
 			"tiny_trait",
 			"clumsy_trait",
@@ -49,11 +50,16 @@
 			"legend_predictable_trait",
 			"legend_light_trait",
 			"cocky_trait",
-			"weasel_trait"
+			"weasel_trait",
+			"night_blind_trait"
 		];
 
-		local positiveChance = [3, 4, 5, 8][::World.Assets.getCombatDifficulty()];
-		local negativeChance = [8, 5, 4, 3][::World.Assets.getCombatDifficulty()];
+		local difficulty = ::Const.Difficulty.Normal;
+		if ("World" in getroottable() && ::World != null && "Assets" in ::World && ::World.Assets != null) {
+			difficulty = ::World.Assets.getCombatDifficulty();
+		}
+		local positiveChance = [3, 4, 5, 8][difficulty];
+		local negativeChance = [8, 5, 4, 3][difficulty];
 
 		// Test(s)
 		//positiveChance = 100;

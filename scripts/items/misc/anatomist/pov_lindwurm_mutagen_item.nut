@@ -7,7 +7,7 @@ this.pov_lindwurm_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov
 		this.m.Name = "Lindwurm Mutagen";
 		this.m.Description = "Infused with the volatile essence of the Lindwurm, this mutagen transforms its bearer into a devastating force on the battlefield. [color=" + this.Const.UI.Color.povTooltipRed + "]Their blood burns with potent acid[/color], searing the armor of attackers who dare strike them, and giving them the [color=" + this.Const.UI.Color.povTooltipRed + "]option to coat their own weapons with it[/color]. [color=" + this.Const.UI.Color.povTooltipRed + "]Immune to acid[/color] themselves, they become relentless armor-breakers, tearing through defenses with enhanced effectiveness.\n\n However, the mutation comes with significant drawbacks: [color=" + this.Const.UI.Color.povTooltipRed + "]their wounds heal more slowly, their defense in melee is reduced[/color], and their increased faith in their abilities leads to constant [color=" + this.Const.UI.Color.povTooltipRed + "]demand of higher pay[/color]. A truly devastating mutation, if applied properly and with care.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_lindwurm.png";
+		this.m.Icon = "consumables/mutations/pov_potion_lindwurm.png";
 		this.m.Value = 600;
 	}
 

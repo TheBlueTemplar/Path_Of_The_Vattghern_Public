@@ -14,4 +14,10 @@
 		}
 		return ret;
 	}
+
+	q.onUpdate = @(__original) function (_modifiers)
+	{
+		__original(_modifiers);
+		_modifiers.FoodPriceMult *= 0.80 / 0.90;
+	};
 });

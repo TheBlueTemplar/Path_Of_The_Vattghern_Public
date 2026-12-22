@@ -7,7 +7,7 @@ this.pov_autopsy_goblin1_item <- this.inherit("scripts/items/misc/anatomist/anat
 		this.m.Name = "Goblin Autopsy";
 		this.m.Description = "There is surprisingly little value in the organs of this young goblin.  However, an anatomist or surgeon can still attempt to extract something useful from it.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_goblin1.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_goblin1.png";
 		this.m.Value = 300;
 	}
 

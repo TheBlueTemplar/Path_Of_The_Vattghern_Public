@@ -17,6 +17,6 @@
 	q.onUpdate = @(__original) function (_properties)
 	{
 		__original(_properties);
-		_properties.TargetAttractionMult *= 0.7;
+		_properties.AggroMult *= 0.7;
 	}
 })

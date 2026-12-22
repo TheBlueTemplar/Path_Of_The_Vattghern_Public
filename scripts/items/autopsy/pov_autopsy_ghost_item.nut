@@ -7,7 +7,7 @@ this.pov_autopsy_ghost_item <- this.inherit("scripts/items/misc/anatomist/anatom
 		this.m.Name = "Ectoplasm Experiment";
 		this.m.Description = "Perform an experiment on this sample of ectoplasm to extract something useful.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_ghost.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_ghost.png";
 		this.m.Value = 300;
 	}
 

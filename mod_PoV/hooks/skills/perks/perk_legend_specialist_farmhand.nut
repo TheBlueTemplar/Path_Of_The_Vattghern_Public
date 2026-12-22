@@ -22,10 +22,43 @@
 	{
 		//__original(_skill, _targetEntity, _properties);
 		this.legend_specialist_abstract.onAnySkillUsed(_skill, _targetEntity, _properties);
-		if (this.onAnySkillUsedSpecialistChecks(_skill))
+		if (!this.onAnySkillUsedSpecialistChecks(_skill))
 		{
-			_properties.DamageArmorMult += 0.01 * this.calculateSpecialistBonus(20, _skill.getItem());
-			_properties.HitChance[this.Const.BodyPart.Head] += this.calculateSpecialistBonus(5, _skill.getItem());
-		}	
+			return;
+		}
+		_properties.DamageArmorMult += 0.01 * this.calculateSpecialistBonus(20, _skill.getItem());
+
+		if (!_skill.isAttack() || ::Legends.S.isEntityNullOrDead(_targetEntity) || !_targetEntity.isPlacedOnMap())
+		{
+			return;
+		}
+
+		local actor = this.getContainer().getActor();
+		if (_targetEntity.isAlliedWith(actor))
+		{
+			return;
+		}
+
+		local tile = _targetEntity.getTile();
+		for (local i = 0; i < 6; ++i)
+		{
+			if (!tile.hasNextTile(i))
+			{
+				continue;
+			}
+
+			local adjacent = tile.getNextTile(i);
+			if (!adjacent.IsOccupiedByActor || ::Math.abs(adjacent.Level - tile.Level) > 1)
+			{
+				continue;
+			}
+
+			local ally = adjacent.getEntity();
+			if (ally != null && ally.getID() != actor.getID() && actor.isAlliedWith(ally) && ally.isExertingZoneOfControl())
+			{
+				_properties.DamageTotalMult *= 1.0 + 0.01 * this.calculateSpecialistBonus(10, _skill.getItem());
+				break;
+			}
+		}
 	}
 });

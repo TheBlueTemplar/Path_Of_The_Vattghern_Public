@@ -22,6 +22,7 @@
 	local reset = o.reset;
 	o.reset = function () {
 		reset();
+		this.RarityMult *= ::Const.Difficulty.ItemAvailabilityMult[::World.Assets.getEconomicDifficulty()];
 		this.PovMutagenPriceMult = 1.0;
 		this.PoVCorpsePriceMult = 1.0;
 	}

@@ -6,7 +6,7 @@ this.pov_corpse_basilisk_sentry_item <- this.inherit("scripts/items/misc/corpse/
 		this.m.ID = "supplies.pov_corpse_basilisk_sentry";
 		this.m.Name = "Basilisk Sentry Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_basilisk_sentry.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_basilisk_sentry.png";
 		this.m.Value = 120;
 		this.m.GoodForDays = 10;
 
@@ -30,7 +30,7 @@ this.pov_corpse_basilisk_sentry_item <- this.inherit("scripts/items/misc/corpse/
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_basilisk_sentry.png",
+				image = "consumables/enemies/pov_enemy_basilisk_sentry.png",
 		});
 
 		result.push({

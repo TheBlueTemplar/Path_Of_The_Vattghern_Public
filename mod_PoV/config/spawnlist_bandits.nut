@@ -29,7 +29,18 @@ this.Const.World.Spawn.BanditArmy.Troops.extend([
                 Cost = 75
             }
         ]
-    }
+    },
+	{
+		Weight = 3,
+		MinR = 300,
+		Types = [
+			{
+				Type = this.Const.World.Spawn.Troops.PovBrigandBrawler,
+				Cost = 26,
+				MaxCount = 1
+			}
+		]
+	}
 ]);
 
 // Bandit Boss (idk wut dat iz)
@@ -53,7 +64,18 @@ this.Const.World.Spawn.BanditBoss.Troops.extend([
                 Cost = 75
             }
         ]
-    }
+    },
+	{
+		Weight = 3,
+		MinR = 225,
+		Types = [
+			{
+				Type = this.Const.World.Spawn.Troops.PovBrigandBrawler,
+				Cost = 26,
+				MaxCount = 1
+			}
+		]
+	}
 ]);
 
 // Bandit Defenders
@@ -77,7 +99,18 @@ this.Const.World.Spawn.BanditDefenders.Troops.extend([
                 Cost = 80
             }
         ]
-    }
+    },
+	{
+		Weight = 3,
+		MinR = 250,
+		Types = [
+			{
+				Type = this.Const.World.Spawn.Troops.PovBrigandBrawler,
+				Cost = 26,
+				MaxCount = 1
+			}
+		]
+	}
 ]);
 
 // Bandit Raiders (Use this to test -> Return Item Contract)
@@ -101,13 +134,24 @@ this.Const.World.Spawn.BanditRaiders.Troops.extend([
                 Cost = 80 // def 80
             }
         ]
-    }/*,
+    },
+	{
+		Weight = 3, // def 3
+		MinR = 325,
+		Types = [
+			{
+				Type = this.Const.World.Spawn.Troops.PovBrigandBrawler,
+				Cost = 26, //def 26
+				MaxCount = 1
+			}
+		]
+	}/*,
     {
         Weight = 80, // def 0 TEST ONLY
         Types = [
             {
-                Type = this.Const.World.Spawn.Troops.PovRogueVattghern,
-                Cost = 5 // def 80
+                Type = this.Const.World.Spawn.Troops.PovPunchMonk,
+                Cost = 5 // def whatever de fukk
             }
         ]
     }*/
@@ -134,6 +178,17 @@ this.Const.World.Spawn.BanditScouts.Troops.extend([
                 Cost = 80 // def 80
             }
         ]
+    },
+    {
+        Weight = 3,
+        MinR = 325,
+        Types = [
+            {
+                Type = this.Const.World.Spawn.Troops.PovBrigandBrawler,
+                Cost = 26,
+                MaxCount = 1
+            }
+        ]
     }
 ]);
 
@@ -150,4 +205,5 @@ this.Const.World.Spawn.BanditRoamers.Troops.extend([
         ]
     }
 ]);
+
 

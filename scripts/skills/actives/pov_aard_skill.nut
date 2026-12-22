@@ -165,10 +165,10 @@ this.pov_aard_skill <- this.inherit("scripts/skills/skill", {
 
 	// EXACT same shape logic as vanilla handgonne (but with height diff <= 1 like old Aard)
 	// Returns TILES 
-	function getAffectedTiles( _targetTile )
+	function getAffectedTiles( _targetTile, _origin = null )
 	{
 		local ret = [ _targetTile ];
-		local ownTile = this.m.Container.getActor().getTile();
+		local ownTile = _origin == null ? this.m.Container.getActor().getTile() : _origin;
 		local dir = ownTile.getDirectionTo(_targetTile);
 
 		// forward from target

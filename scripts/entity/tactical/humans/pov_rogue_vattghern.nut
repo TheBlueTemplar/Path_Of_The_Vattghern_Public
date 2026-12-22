@@ -10,13 +10,14 @@ this.pov_rogue_vattghern <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hairs = this.Const.Hair.AllMale;
 		this.m.HairColors = this.Const.HairColors.All;
 		this.m.Beards = this.Const.Beards.All;
-		this.m.AIAgent = this.new("scripts/ai/tactical/agents/bounty_hunter_melee_agent");
+		this.m.AIAgent = this.new("scripts/ai/tactical/agents/pov_rogue_vattghern_agent");
 		this.m.AIAgent.setActor(this);
 		this.m.OnDeathLootTable.extend([
 			[1.5, "scripts/items/misc/legend_masterwork_fabric"],
 			[1.5, "scripts/items/misc/legend_masterwork_metal"],
 			[1.5, "scripts/items/misc/legend_masterwork_tools"],
-			[100, "scripts/items/misc/anatomist/pov_witcher_potion_item"] // goated loooot
+			[100, @() ::new(::TLW.MutagensNormal[::Math.rand(0, ::TLW.MutagensNormal.len() - 1)])],
+			[5, "scripts/items/misc/anatomist/pov_witcher_potion_item"] // goated loooot
 		]);
 	}
 
@@ -78,10 +79,6 @@ this.pov_rogue_vattghern <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(this.new("scripts/skills/actives/pov_bront_skill")); // chain lightting
 		this.m.Skills.add(this.new("scripts/skills/actives/pov_axii_skill")); // ranged chance to stun + daze + stagger
 		this.m.Skills.add(this.new("scripts/skills/actives/pov_quen_skill")); // shield + reflect dmg
-
-		// for axii to work xd
-		this.m.AIAgent.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_distract"));
-		this.getAIAgent().finalizeBehaviors();
 
 		// Scaling stats and skills
 		// scaling points: 25,50,100,150,200

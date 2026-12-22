@@ -27,6 +27,7 @@
 			this.m.FatigueCost = 20;
 		} else if (this.m.IsSword) {
 			this.m.Name = "Halfsword";
+			this.m.BlockBypass = 0.20;
 			this.m.Description += "\n\n Grip the blade of the sword with one hand and thrust it to an enemy, gaining more control and precision, while aiming at the gaps of the enemy\'s armor. \n\n Can only be used when double gripping a sword, or with certain 2 handed ones.";
 			this.m.ActionPointCost = 5;
 			this.m.FatigueCost = 20;
@@ -45,6 +46,7 @@
 
 		} else if (this.m.IsGreatSword) {
 			this.m.Name = "Heavy Halfsword";
+			this.m.BlockBypass = 0.20;
 			this.m.Description += "\n\n Grip the blade of the sword with one hand and thrust it to an enemy, gaining more control and precision, while aiming at the gaps of the enemy\'s armor. \n\n Can only be used when double gripping a sword, or with certain 2 handed ones.";
 			this.m.ActionPointCost = 7;
 			this.m.FatigueCost = 25;
@@ -63,6 +65,12 @@
 
 		}
 	}
+
+	q.getTooltip = @(__original) function () {
+		local tooltip = __original();
+		if (!this.m.IsSword && !this.m.IsGreatSword) return tooltip;
+		return ::TLW.addBlockBypassTooltip(tooltip, this.m.BlockBypass);
+	};
 
 	q.isUsable = @(__original) function () {
 		local item = this.getItem();

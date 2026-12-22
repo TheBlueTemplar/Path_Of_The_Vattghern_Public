@@ -2,8 +2,8 @@
 	q.create = @(__original) function ()
 	{
 		__original();
-		this.m.Condition = 20;
-		this.m.ConditionMax = 20;
+		this.m.Condition = 25;
+		this.m.ConditionMax = 25;
 	}
 
 	q.getTooltip = @(__original) function()

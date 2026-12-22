@@ -31,9 +31,7 @@
 
 	q.getPovStudyCount <- function ()
 	{
-		local flags = this.getContainer().getActor().getFlags();
-		// PoV's book counter includes Ancient Scrolls read through its book overhaul.
-		return ::Math.min(5, flags.getAsInt("PovSkillBookCount") + flags.getAsInt("LegendsScrollCount") + flags.getAsInt("PovTrainingScrollCount"));
+		return ::Math.min(5, ::TLW.Reading.getReadCount(this.getContainer().getActor()));
 	};
 
 	q.onUpdate = @(__original) function (_properties)
@@ -59,7 +57,7 @@
 				id = 13,
 				type = "text",
 				icon = "ui/icons/scroll_01.png",
-				text = "Can read books, with +1 to the max limit."
+				text = "Can read Books and Scrolls, with +1 to the max limit."
 			}
 		);
 		local studies = this.getPovStudyCount();
@@ -67,7 +65,7 @@
 			id = 14,
 			type = "text",
 			icon = "ui/icons/scroll_01.png",
-			text = "Each Skill Book or scroll read permanently grants +2 Resolve and +3% XP gain, up to 5 reads. Current bonus (" + studies + "/5): [color=%positive%]+" + (2 * studies) + " Resolve and +" + (3 * studies) + "% XP gain[/color]."
+			text = "Each book or scroll read permanently grants +2 Resolve and +3% XP gain, up to 5 reads. Current bonus (" + studies + "/5): [color=%positive%]+" + (2 * studies) + " Resolve and +" + (3 * studies) + "% XP gain[/color]."
 		});
 		return ret;
 	}

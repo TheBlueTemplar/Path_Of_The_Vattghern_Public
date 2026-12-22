@@ -1,3 +1,19 @@
+::TLW.addBlockBypassTooltip <- function (_tooltip, _bypass)
+{
+	if (_bypass <= 0.0) return _tooltip;
+
+	// Replace the generic Legends row when it is present.
+	_tooltip = _tooltip.filter(@(_, row) !("text" in row)
+		|| row.text.find("Reduce the damage mitigated from block by") != 0);
+	_tooltip.push({
+		id = 8,
+		type = "text",
+		icon = "ui/icons/block.png",
+		text = "Ignores [color=%positive%]" + ::Math.round(_bypass * 100) + "%[/color] of the target's Block."
+	});
+	return _tooltip;
+};
+
 // Currently unused, check it out
 /*
 local colors = [

@@ -12,7 +12,7 @@
 			::Const.Perks.HammerClassTree,
 		]);
 	}
-	
+
 	q.getTooltip = @(__original) function()
 	{
 		local ret = __original();
@@ -26,22 +26,23 @@
 		);
 		return ret;
 	}
+});
 
-	q.onUpdate = @(__original) function (_properties)
+::TLW.HooksMod.hook("scripts/skills/skill", function(q)
+{
+	q.getFatigueCost = @(__original) function ()
 	{
-		__original(_properties);
-		local actor = this.getContainer().getActor();
-		local item = actor.getMainhandItem();
-		if (actor != null && item != null && item.isItemType(this.Const.Items.ItemType.Weapon) && item.isWeaponType(this.Const.Items.WeaponType.Hammer))
-		{			
-			local skills = actor.getSkills().getAllSkillsOfType(this.Const.SkillType.Active);
-			foreach (skill in skills)
-			{
-				if (skill.isAttack() && skill.isRanged())
-				{
-					skill.m.FatigueCost *= 0.90;
-				}
-			}
-		} 
-	}
-})
+		local cost = __original();
+		local item = this.getItem();
+		local container = this.getContainer();
+		if (this.isAttack() && !this.isRanged() && item != null && !item.isNull()
+			&& item.isItemType(::Const.Items.ItemType.Weapon)
+			&& item.isWeaponType(::Const.Items.WeaponType.Hammer)
+			&& container != null && container.hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendIronmonger)))
+		{
+			return this.Math.round(cost * 0.90);
+		}
+
+		return cost;
+	};
+});

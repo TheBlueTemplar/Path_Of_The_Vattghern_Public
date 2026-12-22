@@ -6,8 +6,8 @@ this.pov_corpse_unhold3_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		this.m.ID = "supplies.pov_corpse_unhold3";
 		this.m.Name = "Swamp Unhold Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.  None of its vital organs have been destroyed.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.IconLarge = "consumables/pov_enemy_unhold3.png";
-		this.m.Icon = "consumables/pov_corpse_unhold3.png";
+		this.m.IconLarge = "consumables/enemies/pov_enemy_unhold3.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_unhold3.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -29,7 +29,7 @@ this.pov_corpse_unhold3_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_unhold3.png",
+				image = "consumables/enemies/pov_enemy_unhold3.png",
 		});
 
 		result.push({

@@ -24,12 +24,19 @@
 				text = "Melee and Ranged defense increased by [color=" + this.Const.UI.Color.NegativeValue + "]4[/color] when using a shield."
 			}
 		);
+		ret.push({
+			id = 14,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "[color=%positive%]+3[/color] Block."
+		});
 		return ret;
 	}
 
 	q.onUpdate = @(__original) function (_properties)
 	{
 		__original(_properties);
+		_properties.Block += 3;
 		local actor = this.getContainer().getActor();
 		local item = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
 

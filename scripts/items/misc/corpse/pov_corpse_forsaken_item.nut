@@ -6,7 +6,7 @@ this.pov_corpse_forsaken_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		this.m.ID = "supplies.pov_corpse_forsaken";
 		this.m.Name = "Forsaken Corpse";
 		this.m.Description = "This corpse is still in fairly good condition. Heavily mutated, the possibilities of this corpse are endless!\n\nSomeone skilled in alchemy may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_forsaken.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_forsaken.png";
 		this.m.GoodForDays = 12;
 		this.m.Value = 80;
 	}
@@ -29,7 +29,7 @@ this.pov_corpse_forsaken_item <- this.inherit("scripts/items/misc/corpse/pov_cor
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_forsaken.png",
+				image = "consumables/enemies/pov_enemy_forsaken.png",
 		});
 
 		result.push({

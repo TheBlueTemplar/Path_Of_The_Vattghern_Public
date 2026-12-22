@@ -7,7 +7,7 @@ this.pov_autopsy_ghost4_item <- this.inherit("scripts/items/misc/anatomist/anato
 		this.m.Name = "Spectral Armor Experiment";
 		this.m.Description = "Perform an experiment on the remnants of this battered armor, with hopes of discovering something useful.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_ghost4.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_ghost4.png";
 		this.m.Value = 300;
 	}
 

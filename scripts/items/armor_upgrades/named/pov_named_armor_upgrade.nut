@@ -6,6 +6,7 @@ this.pov_named_armor_upgrade <- ::inherit("scripts/items/legend_armor/legend_arm
 		NameList = [],
 		DefaultName = "",
 		UseRandomName = false,
+		RollPotential = null,
 		SpecialValue = 0
 	},
 
@@ -15,6 +16,53 @@ this.pov_named_armor_upgrade <- ::inherit("scripts/items/legend_armor/legend_arm
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Named;
 		this.m.IsPrecious = true;
 		this.m.IsDroppedAsLoot = true;
+		this.m.RollPotential = {};
+	}
+
+	function getTooltip()
+	{
+		local result = this.legend_armor_upgrade.getTooltip();
+		this.appendRollRanges(result, 0, true);
+		return result;
+	}
+
+	function getArmorTooltip( _result )
+	{
+		local start = _result.len();
+		this.legend_armor_upgrade.getArmorTooltip(_result);
+		this.appendRollRanges(_result, start, ::Legends.Mod.ModSettings.getSetting("ShowExpandedArmorLayerTooltip").getValue());
+	}
+
+	function appendRollRanges( _result, _start, _showWeight )
+	{
+		local rolls = ::TLW.NamedItemRolls;
+		for (local i = _start; i < _result.len(); ++i)
+		{
+			local row = _result[i];
+			if (!("icon" in row) || !("text" in row)) continue;
+
+			if (row.icon == "ui/icons/armor_body.png" && (row.id == 4 || row.text.find("Armor: ") == 0))
+				row.text += rolls.getText(this, "Condition", "", 1, 0, false, row.type == "progressbar");
+			else if (row.icon == "ui/icons/fatigue.png" && row.text.find("Fatigue Weight Penalty:") == 0)
+				row.text += rolls.getText(this, "StaminaModifier");
+			else if (row.id == 11 && row.icon == "ui/icons/initiative.png")
+				row.text += rolls.getText(this, "InitiativeModifier");
+			else if (row.id == 11 && row.icon == "ui/icons/special.png" && row.text.find("Resolve") != null)
+				row.text += rolls.getText(this, "ThreatModifier", "", -1);
+			else if (row.id == 15 && row.icon == "ui/icons/direct_damage.png")
+				row.text += rolls.getText(this, "DirectDamageModifier", "%");
+			else if (row.id == 16 && row.icon == "ui/icons/armor_body.png")
+				row.text += rolls.getText(this, "DamageReceivedArmorMult", "%");
+			else if (row.id == 17 && row.icon == "ui/icons/fatigue.png")
+				row.text += rolls.getText(this, "FatiguePenaltyMultiplier", "%");
+		}
+
+		if (_showWeight && this.getStaminaModifier() == 0)
+		{
+			local range = rolls.getText(this, "StaminaModifier");
+			if (range != "")
+				_result.push({ id = 5, type = "text", icon = "ui/icons/fatigue.png", text = "Fatigue Weight Penalty: 0" + range });
+		}
 	}
 
 	/*function getTooltip()
@@ -180,44 +228,44 @@ this.pov_named_armor_upgrade <- ::inherit("scripts/items/legend_armor/legend_arm
 	function randomizeValues()
 	{
 		// - 0 to 2 weight (minor boost) (maybe make it 0 to 1?)
-		this.m.StaminaModifier = ::Math.min(0, this.m.StaminaModifier + ::Math.rand(0, 2));
+		::TLW.NamedItemRolls.prepare(this, "StaminaModifier", [0, 2], @(_base, _roll) ::Math.min(0, _base + _roll))();
 		//this.m.ConditionModifier = ::Math.floor(this.m.ConditionModifier * ::Math.rand(115, 140) * 0.01) * 1.0;
-		this.m.Condition = this.Math.floor(this.m.Condition * this.Math.rand(115, 145) * 0.01) * 1.0;
+		::TLW.NamedItemRolls.prepare(this, "Condition", [115, 145], @(_base, _roll) ::Math.floor(_base * _roll * 0.01) * 1.0)();
 		this.m.ConditionMax = this.m.Condition;
 
 		if (this.m.ThreatModifier != 0)
 		{
 			// 10% to 50% increase
 			// From: 7, Final Value: 8 - 11
-			this.m.ThreatModifier = ::Math.min(25, ::Math.ceil(this.m.ThreatModifier * ::Math.rand(110, 150) * 0.01));
+			::TLW.NamedItemRolls.prepare(this, "ThreatModifier", [110, 150], @(_base, _roll) ::Math.min(25, ::Math.ceil(_base * _roll * 0.01)))();
 		}
 
 		if (this.m.InitiativeModifier != 0)
 		{
 			// 10% to 50% increase
 			// From: 15, Final Value: 17 - 21
-			this.m.InitiativeModifier = ::Math.min(25, ::Math.ceil(this.m.InitiativeModifier * ::Math.rand(110, 140) * 0.01));
+			::TLW.NamedItemRolls.prepare(this, "InitiativeModifier", [110, 140], @(_base, _roll) ::Math.min(25, ::Math.ceil(_base * _roll * 0.01)))();
 		}
 
 		if (this.m.DamageReceivedArmorMult != 0)
 		{
 			// 10% to 50% increase
 			// From: 15, Final Value: 17 - 21
-			this.m.DamageReceivedArmorMult = ::Math.min(40, ::Math.ceil(this.m.DamageReceivedArmorMult * ::Math.rand(110, 150) * 0.01));
+			::TLW.NamedItemRolls.prepare(this, "DamageReceivedArmorMult", [110, 150], @(_base, _roll) ::Math.min(40, ::Math.ceil(_base * _roll * 0.01)))();
 		}
 
 		if (this.m.FatiguePenaltyMultiplier != 0)
 		{
 			// 10% to 50% increase
 			// From: 15, Final Value: 17 - 21
-			this.m.FatiguePenaltyMultiplier = ::Math.min(40, ::Math.ceil(this.m.FatiguePenaltyMultiplier * ::Math.rand(120, 150) * 0.01));
+			::TLW.NamedItemRolls.prepare(this, "FatiguePenaltyMultiplier", [120, 150], @(_base, _roll) ::Math.min(40, ::Math.ceil(_base * _roll * 0.01)))();
 		}
 
 		if (this.m.DirectDamageModifier != 0)
 		{
 			// 10% to 50% increase
 			// From: 15, Final Value: 17 - 21
-			this.m.DirectDamageModifier = ::Math.min(40, ::Math.ceil(this.m.DirectDamageModifier * ::Math.rand(120, 165) * 0.01));
+			::TLW.NamedItemRolls.prepare(this, "DirectDamageModifier", [120, 165], @(_base, _roll) ::Math.min(40, ::Math.ceil(_base * _roll * 0.01)))();
 		}
 	}
 

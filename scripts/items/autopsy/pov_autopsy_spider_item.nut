@@ -7,7 +7,7 @@ this.pov_autopsy_spider_item <- this.inherit("scripts/items/misc/anatomist/anato
 		this.m.Name = "Webknecht Autopsy";
 		this.m.Description = "Extract web fibers, remove venom sacks; a skilled brother may attempt to extract useful items from this webknecht corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_spider.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_spider.png";
 		this.m.Value = 300;
 	}
 

@@ -6,7 +6,7 @@ this.pov_corpse_flesh_golem2_item <- this.inherit("scripts/items/misc/corpse/pov
 		this.m.ID = "supplies.pov_corpse_flesh_golem2";
 		this.m.Name = "Large Grafted Remains";
 		this.m.Description = "The twisted corpse of a Greater Flesh Golem — a grotesque mass of stitched limbs, mismatched torsos, pulsing sinew, and rotten armor. Even in death, the seams strain and twitch, as if the thing resents the idea of staying dead.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_flesh_golem2.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_flesh_golem2.png";
 		this.m.Value = 150;
 		this.m.GoodForDays = 10;
 	}
@@ -30,7 +30,7 @@ this.pov_corpse_flesh_golem2_item <- this.inherit("scripts/items/misc/corpse/pov
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_flesh_golem2.png",
+				image = "consumables/enemies/pov_enemy_flesh_golem2.png",
 		});
 
 		result.push({

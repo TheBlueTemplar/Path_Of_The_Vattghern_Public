@@ -6,7 +6,7 @@ this.pov_corpse_vampire_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		this.m.ID = "supplies.pov_corpse_vampire";
 		this.m.Name = "Necrosavant Corpse";
 		this.m.Description = "The moment this necrosavant was slain, it burst into flames and fell to the ground in a heap of ash and bone.  There are slight traces of organic matter still intact.\n\nSomeone skilled in alchemy may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_vampire.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_vampire.png";
 		this.m.GoodForDays = 20;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_vampire_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_vampire.png",
+				image = "consumables/enemies/pov_enemy_vampire.png",
 		});
 
 		result.push({

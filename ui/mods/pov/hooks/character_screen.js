@@ -10,6 +10,13 @@ CharacterScreen.prototype.updatePoVUI = function (_enabled)
 
 MainMenuScreen.prototype.updatePoVUI = CharacterScreen.prototype.updatePoVUI;
 
+CharacterScreen.prototype.updatePoVFonts = function (_enabled)
+{
+	$(document.documentElement).toggleClass('pov-fonts', _enabled);
+};
+
+MainMenuScreen.prototype.updatePoVFonts = CharacterScreen.prototype.updatePoVFonts;
+
 mod_PoV.bindPoVUIImage = function (_image, _alternatePath)
 {
 	if (!_image || !_image.length) return;
@@ -91,6 +98,18 @@ $.fn.assignPaperdollItemImage = function ()
 	return result;
 };
 
+document.addEventListener('load', function (_event)
+{
+	var image = _event.target;
+	if (image.tagName !== 'IMG' || image.getAttribute('src') !== Path.GFX + 'ui/buttons/icon_time.png') return;
+
+	var icon = $(image);
+	if (!icon.hasClass('pov-ui-image'))
+	{
+		mod_PoV.bindPoVUIImage(icon, 'ui/buttons/pov_icon_time.png');
+	}
+}, true);
+
 mod_PoV.Hooks.DayTimeModule_createDIV = WorldScreenTopbarDayTimeModule.prototype.createDIV;
 WorldScreenTopbarDayTimeModule.prototype.createDIV = function (_parentDiv)
 {
@@ -106,6 +125,25 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv)
 	{
 		mod_PoV.bindPoVUIImage(this.mColumnTime.find('img.header-icon'), 'ui/images/pov_day_time.png');
 	}
+};
+
+mod_PoV.Hooks.WorldObituaryScreen_addListEntry = WorldObituaryScreen.prototype.addListEntry;
+WorldObituaryScreen.prototype.addListEntry = function (_data)
+{
+	if (typeof _data.KilledBy === 'string')
+	{
+		var fate = _data.KilledBy.replace(/\[color\s*=\s*(#[0-9a-f]{6})\s*\]([^\[]*)\[\/color\]/gi, function (_match, _color, _name)
+		{
+			return XBBCODE.process({ text: '[color=' + _color + ']' + _name + '[/color]', removeMisalignedTags: false, addInLineBreaks: false }).html;
+		});
+
+		if (fate !== _data.KilledBy)
+		{
+			_data = $.extend({}, _data, { KilledBy: fate });
+		}
+	}
+
+	return mod_PoV.Hooks.WorldObituaryScreen_addListEntry.call(this, _data);
 };
 
 mod_PoV.Hooks.ProfessionModule_createDIV = CharacterScreenProfessionModule.prototype.createDIV;

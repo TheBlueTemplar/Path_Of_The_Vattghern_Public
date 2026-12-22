@@ -7,7 +7,7 @@ this.pov_autopsy_hexe_item <- this.inherit("scripts/items/misc/anatomist/anatomi
 		this.m.Name = "Hexen Autopsy";
 		this.m.Description = "A thorough search of this corpse might reveal some interesting items; a skilled brother may attempt to extract useful items from this hexen corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_hexe.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_hexe.png";
 		this.m.Value = 300;
 	}
 

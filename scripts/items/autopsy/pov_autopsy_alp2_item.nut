@@ -7,7 +7,7 @@ this.pov_autopsy_alp2_item <- this.inherit("scripts/items/misc/anatomist/anatomi
 		this.m.Name = "Demon Alp Autopsy";
 		this.m.Description = "Attempt to extract useful items from this alp corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_alp2.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_alp2.png";
 		this.m.Value = 300;
 	}
 

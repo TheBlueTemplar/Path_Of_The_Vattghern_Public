@@ -155,7 +155,7 @@ this.pov_axii_skill <- this.inherit("scripts/skills/skill", {
 				target.getSkills().add(effect);
 			}
 
-			if (this.Math.rand(0, 100) < dazeChance)
+			if (this.Math.rand(0, 100) < stunChance)
 			{
 				if (!target.isHiddenToPlayer())
 				{
@@ -166,6 +166,8 @@ this.pov_axii_skill <- this.inherit("scripts/skills/skill", {
 				target.getSkills().add(effect);
 			}
 		}
+
+		return true;
 	}
 
 	function onVerifyTarget( _originTile, _targetTile ) //This stops you from targeting allies with this skill

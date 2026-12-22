@@ -9,7 +9,7 @@
 		local cost = getCost.call(this);
 		if (cost <= 0) return cost;
 
-		local multiplier = ::TLW.RetinuePriceMult[::World.Assets.getEconomicDifficulty()];
+		local multiplier = ::Const.Difficulty.RetinuePriceMult[::World.Assets.getEconomicDifficulty()];
 		return ::Math.round(cost * multiplier);
 	};
 });

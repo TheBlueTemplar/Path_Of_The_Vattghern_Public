@@ -16,7 +16,8 @@ this.kill_rogue_vattghern_action <- this.inherit("scripts/factions/faction_actio
 			return;
 		}*/
 
-		if (!_faction.isReadyForContract(this.Const.Contracts.ContractCategoryMap.kill_rogue_vattghern_contract))
+		if (!_faction.isReadyForContract(this.Const.Contracts.ContractCategoryMap.kill_rogue_vattghern_contract)
+			|| ::TLW.hasVattghernContract(_faction.getSettlements()[0]))
 		{
 			return;
 		}
@@ -64,9 +65,12 @@ this.kill_rogue_vattghern_action <- this.inherit("scripts/factions/faction_actio
 
 	function onExecute( _faction )
 	{
+		local home = _faction.getSettlements()[0];
+		if (::TLW.hasVattghernContract(home)) return;
+
 		local contract = this.new("scripts/contracts/contracts/kill_rogue_vattghern_contract");
 		contract.setFaction(_faction.getID());
-		contract.setHome(_faction.getSettlements()[0]);
+		contract.setHome(home);
 		contract.setEmployerID(_faction.getRandomCharacter().getID());
 		this.World.Contracts.addContract(contract);
 	}

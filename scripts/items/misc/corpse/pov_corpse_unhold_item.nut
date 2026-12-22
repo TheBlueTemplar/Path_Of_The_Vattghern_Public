@@ -6,8 +6,8 @@ this.pov_corpse_unhold_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		this.m.ID = "supplies.pov_corpse_unhold";
 		this.m.Name = "Unhold Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.  None of its vital organs have been destroyed.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.IconLarge = "consumables/pov_enemy_unhold.png";
-		this.m.Icon = "consumables/pov_corpse_unhold.png";
+		this.m.IconLarge = "consumables/enemies/pov_enemy_unhold.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_unhold.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -29,7 +29,7 @@ this.pov_corpse_unhold_item <- this.inherit("scripts/items/misc/corpse/pov_corps
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_unhold.png",
+				image = "consumables/enemies/pov_enemy_unhold.png",
 		});
 
 		result.push({

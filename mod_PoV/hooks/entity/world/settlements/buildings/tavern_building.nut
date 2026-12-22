@@ -4,13 +4,14 @@
 	{
 		local bros = this.World.getPlayerRoster().getAll();
 
-		if (this.World.Assets.getMoney() < this.Math.round(bros.len() * 5 * this.m.Settlement.getBuyPriceMult()))
+		local price = this.getDrinkPrice();
+		if (this.World.Assets.getMoney() < price)
 		{
 			return null;
 		}
 
 		this.Sound.play(this.Const.Sound.TavernRound[this.Math.rand(0, this.Const.Sound.TavernRound.len() - 1)]);
-		this.World.Assets.addMoney(this.Math.round(bros.len() * -5 * this.m.Settlement.getBuyPriceMult()));
+		this.World.Assets.addMoney(-price);
 		++this.m.RoundsGiven;
 		this.m.LastRoundTime = this.Time.getVirtualTimeF();
 		local result = {

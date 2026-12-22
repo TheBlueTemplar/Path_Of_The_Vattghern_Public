@@ -7,7 +7,7 @@ this.pov_autopsy_schrat_item <- this.inherit("scripts/items/misc/anatomist/anato
 		this.m.Name = "Schrat Experiment";
 		this.m.Description = "Attempt to extract useful items from this schrat corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_schrat.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_schrat.png";
 		this.m.Value = 300;
 	}
 

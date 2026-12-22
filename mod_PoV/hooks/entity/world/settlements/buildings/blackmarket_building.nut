@@ -1,5 +1,22 @@
 ::TLW.HooksMod.hook("scripts/entity/world/settlements/buildings/blackmarket_building", function( q ) {
 
+	q.getDefaultShopList = @(__original) function ()
+	{
+		local list = __original();
+		local shadyDeals = ::World.Assets.m.ProfessionEffect.LegendShadyDeals;
+		list.push({
+			R = 80,
+			P = shadyDeals > 0 ? 3.0 / shadyDeals : 3.0,
+			S = "accessory/gloves/pov_brigand_gauntlet"
+		});
+		list.push({
+			R = 95,
+			P = shadyDeals > 0 ? 1.0 / shadyDeals : 1.0,
+			S = "accessory/gloves/pov_monk_wraps"
+		});
+		return list;
+	}
+
 	q.onUpdateDraftList = @(__original) function ( _list )
 	{
 		_list.push("pov_mutant_background");
@@ -133,6 +150,11 @@
 				S = "misc/sulfurous_rocks_item"
 			},
 			// OTHER ITEMS
+			{
+				R = 97,
+				P = 1.0,
+				S = "misc/pov_spiked_dog_armor_upgrade_item"
+			},
 			{
 				R = 99,
 				P = 2.0,

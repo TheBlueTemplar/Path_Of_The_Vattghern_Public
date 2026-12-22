@@ -7,7 +7,7 @@ this.pov_autopsy_fault_finder_item <- this.inherit("scripts/items/misc/anatomist
 		this.m.Name = "Fault Finder Autopsy";
 		this.m.Description = "Attempt to extract useful items from the fault finder\'s remains.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_fault_finder.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_fault_finder.png";
 		this.m.Value = 380;
 	}
 

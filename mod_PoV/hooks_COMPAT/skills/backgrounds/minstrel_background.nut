@@ -25,7 +25,7 @@
 	q.onUpdate = @(__original) function (_properties)
 	{
 		__original(_properties);
-		_properties.TargetAttractionMult *= 1.2;
+		_properties.AggroMult *= 1.2;
 		_properties.RerollDefenseChance += 4;
 	}
 })

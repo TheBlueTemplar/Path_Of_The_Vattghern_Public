@@ -30,6 +30,18 @@ local function appendProfessionTooltip(_profession, _note)
 	}
 }
 
+::Const.Strings.PerkDescription.FastAdaption = @"Adapt to your opponent's moves!
+
+[color=%passive%][u]Passive:[/u][/color]
+• Each missed attack adds a stack, granting [color=%positive%]+10%[/color] chance to hit per stack.
+
+• Landing a hit with at least one stack refunds [color=%positive%]1 Action Point[/color], up to your maximum, and clears all stacks.";
+if (::TLW.hasSSU)
+{
+	::Const.Strings.PerkDescription.FastAdaption += "\n\n• With Sellswords Updated, player-controlled characters gain two stacks per miss.";
+}
+::Const.Perks.PerkDefObjects[::Legends.Perk.FastAdaption].Tooltip = ::Const.Strings.PerkDescription.FastAdaption;
+
 if (!::TLW.hasFOTN)
 {
 	// Replacements (Less compatible)
@@ -83,19 +95,16 @@ if (!::TLW.hasFOTN)
 	::Const.Strings.PerkDescription.SpecCrossbow = "Master crossbows and firearms, and learn where to aim best.\n\n[color="+ ::Const.UI.Color.povPerkDarkOrange + "][u]Passive:[/u][/color]\n• Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\n• An additional [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color] of damage inflicted with crossbows ignores armor.\n\n• Handgonnes now require [color=" + this.Const.UI.Color.NegativeValue + "]6[/color] Action Points to reload and can be fired every turn instead of every other turn.";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.SpecCrossbow].Tooltip = ::Const.Strings.PerkDescription.SpecCrossbow;
 
-	::Const.Strings.PerkDescription.LegendSpecialistPoacher = "From small game to big bounties.\n\n[color="+ ::Const.UI.Color.povPerkDarkOrange + "][u]Passive:[/u][/color]\n• Gain [color=" + this.Const.UI.Color.PositiveValue + "]+12[/color] chance to hit while using a Wonky Bow or Short Bow.\n\n• When taking [color="+ ::Const.UI.Color.povPerkPurple + "]Bow Mastery[/color] you will also gain [color=" + this.Const.UI.Color.PositiveValue + "]10%[/color] bonus damage. \n\n• For other weapons classified as Bows, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation. \n\n• The bonus will be doubled against Wolves and Hyenas.";
-	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistPoacher].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistPoacher;
-
 	// Replacements (Specialist Perks)
 	::Const.Strings.PerkDescription.LegendSpecialistButcher = @"
-	A brutal expert in carving flesh, now striking where armor fails and leaving wounds that refuse to close.
+	A butcher who knows where to cut through armor and leave a wound that keeps bleeding.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit, [color=%positive%]+10%[/color] damage ignoring armor and [color=%positive%]+2[/color] Bleed damage while using a Butcher's Cleaver, or a saw.
+	• Gain [color=%positive%]+10[/color] chance to hit, [color=%positive%]+10%[/color] armor penetration while using a Butcher's Cleaver or saw. Hits with eligible cleavers also apply a stacking graze that deals [color=%positive%]2[/color] damage per turn.
 
 	• When taking [color=%perk%]Cleaver Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.
 
-	• For other weapons classified as Cleavers, but not Whips, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Cleavers, but not Whips, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistButcher].Name = "Slaughterman";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistButcher].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistButcher;
@@ -109,7 +118,7 @@ if (!::TLW.hasFOTN)
 
 	• Grants [color=%positive%]+5%[/color] [color=%skill%]Repairing[/color] and [color=%skill%]Scavenging[/color] in camp.
 
-	• For other weapons classified as One Handed Hammers, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as One Handed Hammers, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistBlacksmith].Name = "Ironbreaker";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistBlacksmith].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistBlacksmith;
@@ -117,13 +126,13 @@ if (!::TLW.hasFOTN)
 	A lurking predator, finding the smallest openings to drive steel where armor offers no protection.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+20%[/color] damage ignoring armor while using any Knife.
+	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+20%[/color] armor penetration while using any knife.
 
 	• When taking [color=%perk%]Dagger Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.
 
 	• Gain [color=%positive%]+5[/color] Melee and Ranged defense while hidden.
 
-	• For other weapons classified as Daggers, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Daggers, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistPrisoner].Name = "Cutthroat";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistPrisoner].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistPrisoner;
@@ -131,13 +140,13 @@ if (!::TLW.hasFOTN)
 	A disciplined fighter trained to hold the line, striking swiftly at any who dare close the distance.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]15%[/color] Melee Damage on Attacks of Opportunity while using a Militia Spear, Wooden Spear and Ancient spear.
+	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]15%[/color] melee damage on off-turn attacks, including Spearwall and attacks of opportunity, while using a Militia Spear, Wooden Spear or Ancient Spear.
 
 	• When taking [color=%perk%]Spear Mastery[/color] you will also gain [color=%positive%]8%[/color] bonus damage.
 
 	• Grants [color=%positive%]+10%[/color] [color=%skill%]Training[/color] while in camp.
 
-	• For other weapons classified as Spears, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Spears, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistMilitia].Name = "Phalanx";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistMilitia].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistMilitia;
@@ -149,7 +158,7 @@ if (!::TLW.hasFOTN)
 
 	• When taking [color=%perk%]Sword Mastery[/color] gain [color=%positive%]10%[/color] damage.
 
-	• For other weapons classified as a Two-Handed Sword, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as a Two-Handed Sword, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistBodyguard].Name = "Reaver";
@@ -158,27 +167,29 @@ if (!::TLW.hasFOTN)
 	Trained to shatter stone and armor alike, striking with force that few defenses can withstand.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and always do at least [color=%positive%]10[/color] damage while using a Pickaxe or Military Pick.
+	• Gain [color=%positive%]+10[/color] chance to hit and deal at least [color=%positive%]10[/color] damage while using a Pickaxe or Military Pick. Attacks with these weapons bypass [color=%positive%]30%[/color] of the target's Block.
 
 	• When taking [color=%perk%]Hammer Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.
 
-	• For other weapons classified as Two Handed Hammers, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Two Handed Hammers, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 
-	• The bonus will be doubled against Ifrits and Rock Unholds.
+	• The accuracy and mastery damage bonuses double against Ifrits and Rock Unholds.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistMiner].Name = "Stonebreaker";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistMiner].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistMiner;
 	::Const.Strings.PerkDescription.LegendSpecialistFarmhand = @"
-	A worker of the fields turned killer, wielding long tools to reap both harvest and heads alike.
+	A farmhand who uses the reach of familiar tools to strike enemies tied up by allies.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+20%[/color] Armor Damage and [color=%positive%]+5%[/color] Chance to hit the head while using a Pitchfork, Wooden Pitchfork, Hoe or Scythe.
+	• Gain [color=%positive%]+10[/color] chance to hit and deal [color=%positive%]20%[/color] more armor damage while using a Pitchfork, Wooden Pitchfork, Hoe or Scythe.
+
+	• Deal [color=%positive%]10%[/color] more damage with these weapons against enemies engaged in melee by another ally.
 
 	• When taking [color=%perk%]Polearm Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.
 
 	• Grants [color=%positive%]+1%[/color] movespeed at [color=%skill%]farmlands[/color] when in the world map.
 
-	• For other weapons classified as Polearms, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Polearms, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistFarmhand].Name = "Haymaker";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistFarmhand].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistFarmhand;
@@ -186,15 +197,15 @@ if (!::TLW.hasFOTN)
 	Living off forbidden kills, striking true and finishing beasts before they can flee.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+10[/color] minimum damage while using a Wonky Bow, Short Bow or goblin bow.
+	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+10[/color] minimum damage while using a Wonky Bow, Short Bow or Goblin Bow.
 
 	• When taking [color=%perk%]Bow Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.
 
-	• Grants [color=%positive%]+5%[/color] [color=%skill%]Hunting[/color] while in camp.
+	• Increases [color=%skill%]Hunting[/color] progress by [color=%positive%]5%[/color] while assigned to the Supply Tent.
 
-	• For other weapons classified as Bows, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Bows, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 
-	• The bonus will be doubled against Wolves and Hyenas.
+	• The accuracy and mastery damage bonuses double against Wolves and Hyenas.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistPoacher].Name = "Game Hunter";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistPoacher].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistPoacher;
@@ -206,11 +217,9 @@ if (!::TLW.hasFOTN)
 
 	• When taking [color=%perk%]Mace Mastery[/color] you will also gain [color=%positive%]12%[/color] bonus damage.
 
-	• For other weapons classified as Two Handed Mace, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Two Handed Mace, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 
-	• If you are using a Shovel you will also receive the Knock Out skill.
-
-	• While using a Two Handed Mace, you will also receive the Gravedigging effect, which provides bonuses to Initiative, Damage and Resolve based on the amount of corpses on the battlefield.
+	• While wielding a two-handed mace, gain [color=%positive%]+1[/color] Initiative, damage and Resolve for every two corpses on the battlefield. These bonuses cap at [color=%positive%]+5[/color] with other maces and can go higher with a Shovel.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistGravedigger].Name = "Corpsewarden";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistGravedigger].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistGravedigger;
@@ -222,11 +231,11 @@ if (!::TLW.hasFOTN)
 
 	• When taking [color=%perk%]Axe Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.
 
-	• For non-specialist weapons classified as Two Handed Axes, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For non-specialist weapons classified as Two Handed Axes, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 
-	• Allows this character to harvest wood while gathering in camp.
+	• Allows this character to harvest trees in battle.
 
-	• The bonus will be doubled against Schrats.
+	• The accuracy and mastery damage bonuses double against Schrats.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistWoodsman].Name = "Woodsman";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistWoodsman].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistWoodsman;
@@ -240,7 +249,7 @@ if (!::TLW.hasFOTN)
 
 	• Grants [color=%positive%]+5%[/color] [color=%skill%]Gathering[/color] while in camp.
 
-	• For other weapons classified as One Handed Swords, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as One Handed Swords, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistHerbalist].Name = "Harvester";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistHerbalist].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistHerbalist;
@@ -254,7 +263,7 @@ if (!::TLW.hasFOTN)
 
 	• Grants [color=%positive%]+5%[/color] [color=%skill%]Scouting[/color] while in camp.
 
-	• For other weapons classified as Slings, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Slings, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistShepherd].Name = "Skirmisher";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistShepherd].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistShepherd;
@@ -262,11 +271,11 @@ if (!::TLW.hasFOTN)
 	A ruthless wielder of lash and chain, striking past defenses to deliver pain where it hurts most.
 
 	[color=%passive%][u]Passive:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+10%[/color] Chance to hit the head, effectiveness against armor and [color=%positive%]+5%[/color] damage ignoring armor while using Cat o nine tails or wooden flail.
+	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+10[/color] percentage points to hit the head while using a Cat o' Nine Tails or Wooden Flail. Gain [color=%positive%]+10%[/color] armor effectiveness and [color=%positive%]+5%[/color] armor penetration.
 
-	• When taking [color=%perk%]Flail Mastery[/color] or [color=%positive%]Cleaver Mastery[/color] you will also gain [color=%positive%]12%[/color] bonus damage.
+	• When taking [color=%perk%]Flail Mastery[/color] or [color=%perk%]Cleaver Mastery[/color] you will also gain [color=%positive%]12%[/color] bonus damage.
 
-	• For other weapons classified as Flails or Whips, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Flails or Whips, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistCultist].Name = "Tormentor";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistCultist].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistCultist;
@@ -278,7 +287,9 @@ if (!::TLW.hasFOTN)
 
 	• Also gain [color=%positive%]+20%[/color] effectiveness against armor and [color=%positive%]+10%[/color] armor penetration while using a Scythe or Warscythe.
 
-	• Reduce resolve of nearby opponents by [color=%negative%]4[/color].
+	• Gain [color=%positive%]+5[/color] Threat while wielding a Scythe or Warscythe.
+
+	• Area attacks with those weapons gain [color=%positive%]+10[/color] percentage points to hit and deal [color=%positive%]10%[/color] more damage.
 
 	• When taking [color=%perk%]Polearm Mastery[/color] or [color=%perk%]Cleaver Mastery[/color] you will also gain [color=%positive%]15%[/color] bonus damage.
 	";
@@ -288,15 +299,15 @@ if (!::TLW.hasFOTN)
 	A trained wielder of crude gunpowder weapons, striking with thunderous force and deadly precision.
 
 	[color=%passive%][u]Specialist Weapon Perk:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit while using a Firearm.
+	• Gain [color=%positive%]+10[/color] chance to hit with a Handgonne. [color=%skill%]Reload[/color] costs [color=%negative%]1[/color] less Action Point.
 
-	• Reduce AP cost for Handgonne [color=%skill%]Reload[/color] by [color=%negative%]1[/color] and [color=%positive%]14%[/color] bonus damage when taking [color=%perk%]Crossbow Mastery[/color].
+	• With [color=%perk%]Crossbow Mastery[/color], deal [color=%positive%]14%[/color] more damage with a Handgonne.
 
 	• Gain [color=%positive%]+10[/color] chance to hit while using a Firelance.
 
 	• When taking [color=%perk%]Spear Mastery[/color] you will also gain [color=%positive%]14%[/color] bonus damage.
 
-	• For other weapons classified as Firearms, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Firearms, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistInventor].Name = "Bombardier";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistInventor].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistInventor;
@@ -304,17 +315,15 @@ if (!::TLW.hasFOTN)
 	A hardened hunter of the unnatural, striking down witches and spirits with steady aim and an unbreakable will.
 
 	[color=%passive%][u]Specialist Weapon Perk:[/u][/color]
-	• Gain [color=%positive%]+8[/color] chance to hit while using Wooden Stakes, Hand Crossbows or Spiked Impaler.
-
-	• Gain [color=%positive%]+10[/color] chance to hit while using a Wooden Stake.
+	• Gain [color=%positive%]+8[/color] ranged accuracy with a Hand Crossbow or Spiked Impaler, and [color=%positive%]+10[/color] melee accuracy with a Wooden Stake.
 
 	• When taking [color=%perk%]Crossbow Mastery[/color] gain [color=%positive%]10%[/color] damage.
 
 	• [color=%positive%]+5[/color] Resolve at morale checks against fear, panic or mind control effects.
 
-	• For other weapons classified as Crossbows, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Crossbows, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 
-	• While using Crossbows the bonus will be doubled against Hexe and Alps.
+	• The accuracy and mastery damage bonuses double against Hexen and Alps.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistInquisition].Name = "Hexenjager";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistInquisition].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistInquisition;
@@ -322,11 +331,13 @@ if (!::TLW.hasFOTN)
 	A rough fighter who batters opponents into exhaustion, breaking their strength with relentless blows.
 
 	[color=%passive%][u]Specialist Weapon Perk:[/u][/color]
-	• Gain [color=%positive%]+10[/color] chance to hit and [color=%positive%]+5[/color] fatigue per hit while using a Wooden Stick or Bludgeon.
+	• Gain [color=%positive%]+10[/color] chance to hit while using a Wooden Stick or Bludgeon.
+
+	• Hits with any one-handed mace inflict [color=%positive%]+5[/color] Fatigue.
 
 	• When taking [color=%perk%]Mace Mastery[/color] gain [color=%positive%]14%[/color] damage.
 
-	• For other weapons classified as One-Handed Mace, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• Other one-handed maces get reduced accuracy and mastery damage bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistClub].Name = "Enforcer";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistClub].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistClub;
@@ -338,7 +349,7 @@ if (!::TLW.hasFOTN)
 
 	• When taking [color=%perk%]Axe Mastery[/color] or [color=%perk%]Throwing Mastery[/color] gain [color=%positive%]10%[/color] damage.
 
-	• For other weapons classified as One-Handed Axes, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as One-Handed Axes, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistRaider].Name = "Skullsplitter";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistRaider].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistRaider;
@@ -350,9 +361,9 @@ if (!::TLW.hasFOTN)
 
 	• When taking [color=%perk%]Throwing Specialization[/color] gain [color=%positive%]10%[/color] damage.
 
-	• Each time you use a throwing weapon, you can use [color=%skill%]Throw Net[/color] for free.
+	• Using a throwing weapon makes your next [color=%skill%]Throw Net[/color] cost [color=%positive%]0[/color] Action Points.
 
-	• For other weapons classified as Throwing, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other weapons classified as Throwing, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 	";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistSpearfisher].Name = "Fowler";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistSpearfisher].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistSpearfisher;
@@ -360,13 +371,13 @@ if (!::TLW.hasFOTN)
 	Hitting a mark at distance is second nature, with shots that rarely miss their target.
 
 	[color=%passive%][u]Specialist Weapon Perk:[/u][/color]
-	• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]1[/color] additional range while using a Warbow.
+	• Gain [color=%positive%]+12[/color] chance to hit while using a Warbow.
 
 	• When taking [color=%perk%]Bow Mastery[/color] gain [color=%positive%]10%[/color] damage.
 
-	• For other weapons classified as Longbows, get a percentage of these bonuses, starting from 10% and increasing up to 50% according to the character's level, up to level 10.
+	• For other bows, get reduced weapon bonuses, from 14% of the full bonus at level 1 to 50% at level 10.
 
-	• The additional range gained is still subject to vision penalties.
+	• Gain [color=%positive%]+1[/color] range on supported bow attacks, subject to vision penalties.
 	";
 
 ::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistSharpshooter].Name = "Sharpshooter";
@@ -424,14 +435,23 @@ if (!::TLW.hasFOTN)
 	• Additionally, damaging shield skills get [color="+ ::Const.UI.Color.PositiveValue + "]+20%[/color] damage.";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.ShieldExpert].Tooltip = ::Const.Strings.PerkDescription.ShieldExpert;
 
-	appendProfessionTooltip("LegendScholar", "]\n\n• Can read an [color="+ ::Const.UI.Color.PositiveValue + "]unlimited[/color] amount of books, and the burnout lasts for only 15 days.");
+	appendProfessionTooltip("LegendScholar", "]\n\n• Read [color="+ ::Const.UI.Color.PositiveValue + "]+92[/color] Books and Scrolls. Reading burnout is capped at 15 days.");
 
 	::Const.Strings.PerkDescription.Student +=@"
-	• Upon taking this perk, the character will begin [color="+ ::Const.UI.Color.PositiveValue + "]Learning to Read[/color] (if they don\'t know already). After some days, they will be able to benefit from skill books.";
+	• Upon taking this perk, the character will begin [color="+ ::Const.UI.Color.PositiveValue + "]Learning to Read[/color] (if they don\'t know already). Once they can read, they gain +1 to their limit for Books and Scrolls. Reading burnout is capped at 30 days.";
 	::Const.Perks.PerkDefObjects[::Legends.Perk.Student].Tooltip = ::Const.Strings.PerkDescription.Student;
 }
 
 // Aditions (Very Compatible)
+::Const.Strings.PerkDescription.LegendAmbidextrous += "\n• Gain [color=%positive%]+5[/color] Block while both hands are empty.";
+::Const.Perks.PerkDefObjects[::Legends.Perk.LegendAmbidextrous].Tooltip = ::Const.Strings.PerkDescription.LegendAmbidextrous;
+
+::Const.Strings.PerkDescription.LegendMasteryNets += "\n• Gain [color=%positive%]+8[/color] Block and [color=%positive%]+5[/color] Ranged Defense while holding a usable net.";
+::Const.Perks.PerkDefObjects[::Legends.Perk.LegendMasteryNets].Tooltip = ::Const.Strings.PerkDescription.LegendMasteryNets;
+
+::Const.Strings.PerkDescription.LegendSpecialistSpearfisher += "\n• [color=%skill%]Throw Net[/color] builds up [color=%negative%]20%[/color] less Fatigue, stacking with Net Mastery.\n\n• Gain [color=%positive%]+15%[/color] Melee and Ranged Skill when attacking [color=%status%]Netted[/color] enemies.";
+::Const.Perks.PerkDefObjects[::Legends.Perk.LegendSpecialistSpearfisher].Tooltip = ::Const.Strings.PerkDescription.LegendSpecialistSpearfisher;
+
 appendProfessionTooltip("LegendAlchemy", "\n\n• [color="+ ::Const.UI.Color.povPerkBlue + "]Enables the examination of magically infused remains and corpses[/color] in the crafting menu");
 
 local alchemyPathDescription = "\n\n• [color="+ ::Const.UI.Color.povPerkBlue + "]Starting this path eventually leads to unlocking Alchemy, allowing the dissection of some magically infused corpses[/color]\n";
@@ -442,10 +462,22 @@ foreach (profession in ["LegendCrafting", "LegendGathering", "LegendForaging", "
 
 appendProfessionTooltip("LegendFieldSurgery", "\n• [color="+ ::Const.UI.Color.povPerkBlue + "]Enables the dissection of non-supernatural corpses[/color] in the crafting menu");
 
-local surgeryPathDescription = "\n\n• [color="+ ::Const.UI.Color.povPerkBlue + "]Starting this path eventually leads to unlocking Field Surgery, allowing the dissection of most humanoid and beast corpses[/color]\n";
+local surgeryPathDescription = "\n\n• [color="+ ::Const.UI.Color.povPerkBlue + "]Monks, Surgeons, Anatomists, and certain other backgrounds versed in healing or magic can follow this path to Field Surgery, which allows the dissection of most humanoid and beast corpses.[/color]\n";
 foreach (profession in ["LegendHealing", "LegendBandageBales"])
 {
 	appendProfessionTooltip(profession, surgeryPathDescription);
+}
+
+foreach (background in ["Monk", "LegendVala", "LegendDruid", "LegendCommanderRanger"])
+{
+	if (background in ::Legends.BackgroundProfessionTrees)
+	{
+		local special = ::Legends.BackgroundProfessionTrees[background].Profession.Special;
+		if (special.find(::Legends.Profession.LegendFieldSurgery) == null)
+		{
+			special.push(::Legends.Profession.LegendFieldSurgery);
+		}
+	}
 }
 
 foreach (background in ["LegendVala", "LegendDruid"])

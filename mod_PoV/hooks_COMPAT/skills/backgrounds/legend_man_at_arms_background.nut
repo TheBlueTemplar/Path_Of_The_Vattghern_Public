@@ -24,7 +24,19 @@
 				text = "Damage done using spears increased by [color=" + this.Const.UI.Color.PositiveValue + "]8%[/color]."
 			}
 		);
+		ret.push({
+			id = 14,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "[color=%positive%]+2[/color] Block."
+		});
 		return ret;
+	}
+
+	q.onUpdate = @(__original) function (_properties)
+	{
+		__original(_properties);
+		_properties.Block += 2;
 	}
 
 	q.onAnySkillUsed = @(__original) function (_skill, _targetEntity, _properties)

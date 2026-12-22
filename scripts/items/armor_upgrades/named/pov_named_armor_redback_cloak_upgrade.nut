@@ -28,7 +28,7 @@ this.pov_named_armor_redback_cloak_upgrade <- this.inherit("scripts/items/armor_
 	function randomizeValues()
 	{
 		this.pov_named_armor_upgrade.randomizeValues();
-		this.m.SpecialValue = ::Math.min(50, ::Math.ceil(this.m.SpecialValue * ::Math.rand(110, 140) * 0.01));
+		::TLW.NamedItemRolls.prepare(this, "SpecialValue", [110, 140], @(_base, _roll) ::Math.min(50, ::Math.ceil(_base * _roll * 0.01)))();
 	}
 
 	function getTooltip()
@@ -38,7 +38,7 @@ this.pov_named_armor_redback_cloak_upgrade <- this.inherit("scripts/items/armor_
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]" + ::TLW.NamedItemRolls.getText(this, "SpecialValue", "%", -1)
 		});
 		return result;
 	}
@@ -49,7 +49,7 @@ this.pov_named_armor_redback_cloak_upgrade <- this.inherit("scripts/items/armor_
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]" + ::TLW.NamedItemRolls.getText(this, "SpecialValue", "%", -1)
 		});
 	}
 

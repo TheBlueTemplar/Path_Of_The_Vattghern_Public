@@ -3,7 +3,6 @@
 // 0 = Beginner, 1 = Veteran, 2 = Expert, 3 = Legendary
 
 ::Const.Difficulty = {
-// Tryout, Hire, and Daily costs are managed in player.nut hooks
 	Easy = 0,
 	Normal = 1,
 	Hard = 2,
@@ -13,6 +12,90 @@
 		1.05, 	// 1.00
 		1.10, 	// 1.05
 		1.15 	// 1.10
+	],
+	InjuryTreatmentPriceMult = [ // Huh??? XD
+		0.85,
+		1.00,
+		1.15,
+		1.40
+	],
+	TrainingPriceMult = [ // Training Hall sessions and trait rerolls
+		0.85,
+		1.00,
+		1.15,
+		1.40
+	],
+	TaxidermistPriceMult = [ // Self explanatory
+		0.80,
+		1.00,
+		1.20,
+		1.50
+	],
+	PortFareMult = [ // You must be DUMB not to get this
+		0.80,
+		1.00,
+		1.25,
+		1.60
+	],
+	TavernPriceMult = [ // Honestly wtf man learn to read ffs smh
+		0.80,
+		1.00,
+		1.20,
+		1.50
+	],
+	HireCostMult = [ // Upfront cost to hire recruits
+		0.90,
+		1.10, // usually Id rather have default values on normal diffs...
+		1.20,
+		1.45
+	],
+	WageMult = [ // Daily wages for company members
+		0.90,
+		1.10, // ...but in some cases I want to "slow things down"
+		1.25,
+		1.50
+	],
+	TryoutMult = [ // Cost to try out recruits
+		0.90,
+		1.15,
+		1.30,
+		1.55
+	],
+	RetinuePriceMult = [ // First-time (not last, roflmao) retinue hiring prices
+		0.80,
+		1.00,
+		1.15,
+		1.40
+	],
+	ItemAvailabilityMult = [ // Base item availability in shops, stacks with settlement situations
+		1.05,
+		1.00,
+		0.95,
+		0.90
+	],
+	LootCrownsMult = [ // Crowns looted from roaming parties and camps
+		1.15,
+		1.00,
+		0.80,
+		0.60
+	],
+	LootMedicineMult = [ // Medicine looted from roaming parties and camps
+		1.10,
+		1.00,
+		0.90,
+		0.80
+	],
+	LootAmmoMult = [ // Ammo looted from roaming parties and camps
+		1.10,
+		1.00,
+		0.85,
+		0.65
+	],
+	LootArmorPartsMult = [ // Tools looted from roaming parties and camps
+		1.10,
+		1.00,
+		0.90,
+		0.75
 	],
 	SellPriceMult = [ // Selling Prices Multiplier
 		1.05, 	// 1.05
@@ -44,6 +127,37 @@
 		4,		// 5
 		1 		// 1 
 	],
+	CampCraftingMult = [ // Crafting and autopsy work per hour in camp
+		1.10,
+		1.00,
+		0.90,
+		0.80
+	],
+	CampEnchantingMult = [ // Enchanting work per hour in camp
+		1.10,
+		1.00,
+		0.85,
+		0.70
+	],
+	CampFletchingMult = [ // Ammo produced per hour in camp
+		1.15,
+		1.00,
+		0.85,
+		0.65
+	],
+	CampGatheringMult = [ // Supply Tent gathering and hunting work per hour
+		1.10,
+		1.00,
+		0.90,
+		0.75
+	],
+	CampSalvagingMult = [ // Salvage work per hour and tools recovered per item
+		1.10,
+		1.00,
+		0.90,
+		0.80
+	],
+	EscortCampWorkMult = 0.75, // Camp work speed while escorting a caravan
 	HealMult = [ // Heal rate outside of camp
 		0.80, 	// 1.00
 		0.60, 	// 0.66
@@ -80,6 +194,21 @@
 		0.90, 	// 1.0
 		0.85  	// 1.0
 	],
+	BattleXPByDeployedBrothers = [ // Kill XP by brothers deployed at battle start (1, 2, 3, 4, 5+)
+		0.60,
+		0.70,
+		0.80,
+		0.90,
+		1.00
+	],
+	HumanBattleXPMult = [ // Kill XP from human enemies by combat difficulty
+		0.75,
+		0.70,
+		0.70,
+		0.65
+	],
+	BeastBattleXPMult = 1.20, // Kill XP from enemies in the Beasts faction
+	MutantBattleXPMult = 1.20, // Applied once per mutated enemy
 	MaxResources = [ 
 	// Max Resource Amount (Seems to do nothing XD, see below)
 	// Still changed them, but ignore that lmao, see below instead
@@ -204,6 +333,8 @@
 // Bandit Faction
 ::Const.EntityType.PovBanditGunner <-
 	::Const.EntityType.addNew("pov_bandit_gunner_orientation", "Brigand Gunner", "Brigand Gunners", this.Const.FactionType.Bandits);
+::Const.EntityType.PovBrigandBrawler <-
+	::Const.EntityType.addNew("pov_bandit_brawler_orientation", "Brigand Brawler", "Brigand Brawlers", this.Const.FactionType.Bandits);
 ::Const.EntityType.PovRogueSeer <-
 	::Const.EntityType.addNew("pov_rogue_seer_orientation", "Rogue Seer", "Rogue Seers", this.Const.FactionType.Bandits);
 
@@ -244,3 +375,7 @@
 
 ::Const.EntityType.PossessedWitchhunter <-
 	::Const.EntityType.addNew("pov_possessed_witchhunter_orientation", "Possessed Witchhunter", "Possessed Witchhunters", this.Const.FactionType.Zombies);
+
+// Nomad Faction
+::Const.EntityType.PovPunchMonk <-
+	::Const.EntityType.addNew("pov_punch_monk_orientation", "Silver Cloud Disciple", "Silver Cloud Disciples", this.Const.FactionType.OrientalBandits);

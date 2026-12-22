@@ -7,7 +7,7 @@ this.pov_autopsy_unhold3_item <- this.inherit("scripts/items/misc/anatomist/anat
 		this.m.Name = "Swamp Unhold Autopsy";
 		this.m.Description = "Almost every part of this huge beast has value, from its skin to its bones; a skilled brother may attempt to extract useful items from this unhold corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_unhold3.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_unhold3.png";
 		this.m.Value = 300;
 	}
 

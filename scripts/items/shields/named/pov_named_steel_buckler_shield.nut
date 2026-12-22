@@ -19,12 +19,29 @@ this.pov_named_steel_buckler_shield <- this.inherit("scripts/items/shields/named
 		this.m.Variant = this.m.Variants[this.Math.rand(0, this.m.Variants.len() - 1)];
 		this.updateVariant();
 		this.m.Value = 1250;
+		this.m.Block = 7;
 		this.m.MeleeDefense = 10;
 		this.m.RangedDefense = 10;
 		this.m.StaminaModifier = -7;
 		this.m.Condition = 50;
 		this.m.ConditionMax = 50;
 		this.randomizeValues();
+	}
+
+	function onSerialize(_out)
+	{
+		this.getFlags().set("PovSteelBucklerBlockAdjusted", true);
+		this.named_shield.onSerialize(_out);
+	}
+
+	function onDeserialize(_in)
+	{
+		this.named_shield.onDeserialize(_in);
+		if (!this.getFlags().has("PovSteelBucklerBlockAdjusted"))
+		{
+			// Older saves store the named roll against a base of 10.
+			this.m.Block = ::Math.round(this.m.Block * 0.7);
+		}
 	}
 
 	function getTooltip()
@@ -34,7 +51,7 @@ this.pov_named_steel_buckler_shield <- this.inherit("scripts/items/shields/named
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "In battle, [color=" + this.Const.UI.Color.PositiveValue + "]greatly increases[/color] defenses when engaged with one to three enemies."
+			text = "In battle, gain Melee Defense and Block equal to 7% of current Initiative, plus half that bonus as Ranged Defense."
 		});
 		return result;
 	}

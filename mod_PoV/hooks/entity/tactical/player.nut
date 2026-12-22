@@ -56,7 +56,7 @@
 		}
 
 		// Econ Diff Modifier
-		local difficultyModifier = [1.00, 1.10, 1.15, 1.20][::World.Assets.getEconomicDifficulty()];
+		local difficultyModifier = ::Const.Difficulty.TryoutMult[::World.Assets.getEconomicDifficulty()];
 		trymult *= difficultyModifier;
 
 		//::TLW.Mod.Debug.printLog("Returning tryout cost: " + ::Math.round(__original() * trymult));
@@ -80,7 +80,7 @@
 		}
 
 		// Econ Diff Modifier
-		local difficultyModifier = [1.00, 1.05, 1.10, 1.15][::World.Assets.getEconomicDifficulty()];
+		local difficultyModifier = ::Const.Difficulty.HireCostMult[::World.Assets.getEconomicDifficulty()];
 		hiremult *= difficultyModifier;
 
 		//::TLW.Mod.Debug.printLog("Returning hiring cost: " + ::Math.round(__original() * hiremult));
@@ -92,7 +92,7 @@
 		local costmult = 1.0;
 
 		// Econ Diff Modifier
-		local difficultyModifier = [1.00, 1.05, 1.10, 1.15][::World.Assets.getEconomicDifficulty()];
+		local difficultyModifier = ::Const.Difficulty.WageMult[::World.Assets.getEconomicDifficulty()];
 		costmult *= difficultyModifier;
 
 		return ::Math.round(__original() * costmult);

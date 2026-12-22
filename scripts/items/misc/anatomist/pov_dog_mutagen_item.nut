@@ -8,7 +8,7 @@ this.pov_dog_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_anat
 		this.m.Name = "Mutagen: Dog";
 		this.m.Description = "The wisest of anatomists, the most knowledgeable of researchers, the most powerful mages... None understand why this thing exists.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_dog.png";
+		this.m.Icon = "consumables/mutations/pov_potion_dog.png";
 		this.m.Value = 625;
 	}
 

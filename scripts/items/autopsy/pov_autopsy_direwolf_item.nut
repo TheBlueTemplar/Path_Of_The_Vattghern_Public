@@ -7,7 +7,7 @@ this.pov_autopsy_direwolf_item <- this.inherit("scripts/items/misc/anatomist/ana
 		this.m.Name = "Direwolf Autopsy";
 		this.m.Description = "Removing pelt, extract adrenal gland; a skilled brother may attempt to extract useful items from this direwolf corpse.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_direwolf.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_direwolf.png";
 		this.m.Value = 300;
 	}
 

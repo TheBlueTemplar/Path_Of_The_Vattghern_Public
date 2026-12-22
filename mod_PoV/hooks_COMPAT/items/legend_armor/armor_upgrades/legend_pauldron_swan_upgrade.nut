@@ -1,4 +1,6 @@
 ::TLW.HooksMod.hook("scripts/items/legend_armor/armor_upgrades/legend_pauldron_swan_upgrade", function (q) {
+	local rangedDefense = 4;
+
 	q.create = @(__original) function ()
 	{
 		__original();
@@ -24,7 +26,7 @@
 			id = 14,
 			type = "text",
 			icon = "ui/icons/ranged_defense.png",
-			text = "[color=%positive%]+5[/color] Ranged Defense"
+			text = "[color=%positive%]+" + rangedDefense + "[/color] Ranged Defense"
 		});
 		return result;
 	}
@@ -41,7 +43,7 @@
 			id = 14,
 			type = "text",
 			icon = "ui/icons/ranged_defense.png",
-			text = "[color=%positive%]+3[/color] Ranged Defense"
+			text = "[color=%positive%]+" + rangedDefense + "[/color] Ranged Defense"
 		});
 	}
 
@@ -56,7 +58,7 @@
 	q.onUpdateProperties = @(__original) function (_properties)
 	{
 		__original(_properties);
-		_properties.RangedDefense += 5;
+		_properties.RangedDefense += rangedDefense;
 	}
 });
 

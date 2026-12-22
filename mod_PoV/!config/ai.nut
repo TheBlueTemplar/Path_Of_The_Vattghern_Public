@@ -3,6 +3,10 @@
 ::Const.AI.Agent.ID.ArmorGhost <- "agent.armor_ghost";
 ::Const.AI.Agent.ID.PovSeer <- "agent.pov_seer";
 ::Const.AI.Agent.ID.PovGunnerHybrid <- "agent.pov_gunner_hybrid";
+::Const.AI.Agent.ID.PovBrigandBrawler <- "agent.pov_brigand_brawler";
+::Const.AI.Agent.ID.PovRogueVattghern <- "agent.pov_rogue_vattghern";
+
+::Const.AI.Agent.ID.PovPunchMonk <- "agent.pov_punch_monk";
 
 // Adding new skillz
 local count = ::Const.AI.Behavior.ID.COUNT;

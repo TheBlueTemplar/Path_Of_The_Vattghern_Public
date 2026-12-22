@@ -5,6 +5,9 @@
 	local info = null;
 	switch (_key)
 	{
+		case "PriceMult":
+			info = { Name = "Buying and Selling Prices", Icon = "money", Kind = "cost" };
+			break;
 		case "BuyPriceMult":
 			info = { Name = "Buying Prices", Icon = "money", Kind = "cost" };
 			break;
@@ -194,7 +197,7 @@
 	local changed = ::new("scripts/entity/world/settlement_modifiers");
 	_situation.onUpdate(changed);
 	local keys = [
-		"BuyPriceMult", "SellPriceMult", "FoodPriceMult", "MedicalPriceMult",
+		"PriceMult", "BuyPriceMult", "SellPriceMult", "FoodPriceMult", "MedicalPriceMult",
 		"BuildingPriceMult", "IncensePriceMult", "BeastPartsPriceMult",
 		"PovMutagenPriceMult", "PoVCorpsePriceMult",
 		"RarityMult", "FoodRarityMult", "MedicalRarityMult", "MineralRarityMult",

@@ -8,7 +8,7 @@ this.pov_donkey_mutagen_item <- this.inherit("scripts/items/misc/anatomist/pov_a
 		this.m.Name = "Mutagen: Donkey";
 		this.m.Description = "What...even is this...?";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_donkey.png";
+		this.m.Icon = "consumables/mutations/pov_potion_donkey.png";
 		this.m.Value = 750;
 	}
 

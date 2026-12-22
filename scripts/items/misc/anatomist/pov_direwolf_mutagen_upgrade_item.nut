@@ -7,7 +7,7 @@ this.pov_direwolf_mutagen_upgrade_item <- this.inherit("scripts/items/misc/anato
 		this.m.Name = "[color="+ ::Const.UI.Color.povEnemyMutation + "]White Direwolf Mutagen[/color]";
 		this.m.Description = "This mutagen is of a very rare and special kind, only able to be of use to those already attuned to the direwolf's mutations. Instead of granting new boons to the Vatt\'ghern, it instead improves their already existing direwolf mutation, thanks to the far more potent genes and characteristics of this mutagen. \n\n Expect this process to improve every aspect of the previous mutation, as well as limiting its drawbacks, without limiting the mutagenic potential of the Vatt\'ghern. Make good use of this!";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_potion_direwolf_upgrade.png";
+		this.m.Icon = "consumables/mutations/pov_potion_direwolf_upgrade.png";
 		this.m.Value = 2500;
 	}
 

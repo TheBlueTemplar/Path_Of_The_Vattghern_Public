@@ -6,7 +6,7 @@ this.pov_corpse_goblin3_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		this.m.ID = "supplies.pov_corpse_goblin3";
 		this.m.Name = "Goblin Overseer Corpse";
 		this.m.Description = "This corpse is still in fairly good condition.  However, goblin organs hold little value.\n\nA skilled medicus may be able to extract useful materials from it.";
-		this.m.Icon = "consumables/pov_corpse_goblin3.png";
+		this.m.Icon = "consumables/corpses/pov_corpse_goblin3.png";
 		this.m.GoodForDays = 10;
 	}
 
@@ -28,7 +28,7 @@ this.pov_corpse_goblin3_item <- this.inherit("scripts/items/misc/corpse/pov_corp
 		result.push({
 				id = 3,
 				type = "image",
-				image = "consumables/pov_enemy_goblin3.png",
+				image = "consumables/enemies/pov_enemy_goblin3.png",
 		});
 
 		result.push({

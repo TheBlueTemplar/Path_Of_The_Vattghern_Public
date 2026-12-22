@@ -7,7 +7,7 @@ this.pov_autopsy_orc3_item <- this.inherit("scripts/items/misc/anatomist/anatomi
 		this.m.Name = "Orc Elder Autopsy";
 		this.m.Description = "This orc elder is even larger and more developed than an adult orc.  An anatomist or surgeon has a better chance to extract a mutagen from it.";
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/pov_autopsy_orc3.png";
+		this.m.Icon = "consumables/autopsies/pov_autopsy_orc3.png";
 		this.m.Value = 300;
 	}
 

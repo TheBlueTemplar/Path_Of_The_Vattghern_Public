@@ -33,7 +33,7 @@ this.pov_vattghern_poison_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character has a vicious poison running through his veins and will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). \n\n While under this poison, they also lose [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] initiative and damage, and [color=" + this.Const.UI.Color.NegativeValue + "]4[/color] melee and ranged defense.";
+		return "This character has a vicious poison running through his veins and will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). \n\n While under this poison, they also lose [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] initiative and damage, [color=" + this.Const.UI.Color.NegativeValue + "]4[/color] melee and ranged defense, and [color=%negative%]25%[/color] Block.";
 	}
 
 	function resetTime()
@@ -81,6 +81,10 @@ this.pov_vattghern_poison_effect <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
+		if (!this.getContainer().hasSkill("effects.pov_vattghern_upgraded_poison"))
+		{
+			_properties.BlockMult *= 0.75;
+		}
 		_properties.InitiativeMult *= 0.90;
 		_properties.DamageTotalMult *= 0.90;
 		_properties.MeleeDefense -= 4;

@@ -4,6 +4,16 @@
 	q.m.PovPendingMutation <- null;
 	q.m.PovMutationFactionAssigned <- false;
 
+	q.onDamageReceived = @(__original) function (_attacker, _skill, _hitInfo)
+	{
+		if ("PovBrontDamageDirect" in _hitInfo)
+		{
+			_hitInfo.DamageDirect = _hitInfo.PovBrontDamageDirect;
+			delete _hitInfo.PovBrontDamageDirect;
+		}
+		return __original(_attacker, _skill, _hitInfo);
+	}
+
 	q.setFaction = @(__original) function (_faction) {
 		__original(_faction);
 		if (_faction == ::Const.Faction.None) return;

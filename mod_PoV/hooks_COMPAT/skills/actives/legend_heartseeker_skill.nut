@@ -4,6 +4,7 @@
 	{
 		__original();
 		this.m.DirectDamageMult = 0.45;
+		this.m.BlockBypass = 0.40;
 		if (this.m.IsPolearm || this.m.IsTwoHanded)
 		{
 			this.m.FatigueCost = 28;
@@ -12,6 +13,11 @@
 			//this.m.Description += " Has a range of 2 tiles.";
 		}
 	}
+
+	q.getTooltip = @(__original) function ()
+	{
+		return ::TLW.addBlockBypassTooltip(__original(), this.m.BlockBypass);
+	};
 
 	q.setItem = @(__original) function(_item)
 	{
