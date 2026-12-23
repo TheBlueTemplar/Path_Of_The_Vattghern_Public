@@ -1,3 +1,11 @@
+## Changelog v5.1.2 "Xmas Pro Max" Edition
+
+## FIXES
+
+* In the 5.1 Update, Camping while escorting a caravan should have been reenabled, with a 25% speed and efficiency penalty, but it wasn't
+* Well, now it is!
+* Also enforces latest Legends
+
 ## Changelog v5.1.1 "Xmas Pro Max" Edition
 
 ## IMPROVEMENTS

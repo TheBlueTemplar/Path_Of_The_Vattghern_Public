@@ -78,6 +78,22 @@
 	};
 });
 
+::TLW.HooksMod.hook("scripts/states/world/asset_manager", function (q)
+{
+	q.update = @(__original) function (_worldState)
+	{
+		// Legends only updates the camp here when the company is stationary and encamped.
+		local camp = ::World.Camp;
+		local wasCamping = camp.isCamping();
+		__original(_worldState);
+		if (wasCamping) return;
+
+		local escort = ::World.State.getEscortedEntity();
+		if (camp.m.IsEscorting || (escort != null && !escort.isNull()))
+			camp.update(_worldState);
+	};
+});
+
 ::TLW.HooksMod.hook("scripts/states/world_state", function (q)
 {
 	q.onCamp = @(__original) function ()
