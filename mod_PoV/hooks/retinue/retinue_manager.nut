@@ -59,10 +59,32 @@
 	{
 		local result = __original();
 		local researchSlot = ::TLW.MutagenResearchSlot;
-		result[researchSlot] = null;
+		local researchID = ::TLW.MutagenResearchID;
+		if (result.len() <= researchSlot) result.resize(researchSlot + 1);
+
+		local research = null;
+		if (this.hasFollower(researchID))
+		{
+			if (researchSlot < this.m.Slots.len()) research = this.m.Slots[researchSlot];
+			if (research == null || research.getID() != researchID) research = this.getFollower(researchID);
+		}
+		result[researchSlot] = research == null ? null : {
+			Image = research.getImage(),
+			ID = researchID,
+			Slot = researchSlot
+		};
+
+		if (this.getPoVChosenCampUpgrades().len() >= ::TLW.CampUpgradePurchaseLimit)
+		{
+			for (local i = 0; i < researchSlot; ++i)
+			{
+				if (result[i] != null && "ID" in result[i] && result[i].ID == "locked") result[i] = null;
+			}
+			return result;
+		}
 
 		// Once all ten camp slots are occupied, the Workshop still opens the shared list.
-		if (!this.hasFollower(::TLW.MutagenResearchID) && this.m.Slots.slice(0, researchSlot).find(null) == null)
+		if (research == null && this.m.Slots.slice(0, researchSlot).find(null) == null)
 		{
 			local workshopSlot = this.getPoVCampUpgradeSlot("upgrade.workshop");
 			result[workshopSlot].PoVOpenUpgradeList <- true;

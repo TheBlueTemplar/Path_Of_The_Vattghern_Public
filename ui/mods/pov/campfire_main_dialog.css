@@ -1,0 +1,9 @@
+.world-campfire-screen > .l-main-dialog-container .pov-mutagen-research-slot
+{
+	position: absolute;
+	left: 65.5rem;
+	bottom: 0;
+	width: 19.5rem;
+	height: 19.5rem;
+	z-index: 110;
+}

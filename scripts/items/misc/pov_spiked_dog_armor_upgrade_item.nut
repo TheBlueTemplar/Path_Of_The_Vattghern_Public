@@ -1,4 +1,5 @@
 this.pov_spiked_dog_armor_upgrade_item <- this.inherit("scripts/items/misc/wardog_heavy_armor_upgrade_item", {
+
 	m = {},
 
 	function create()

@@ -1,20 +1,32 @@
+## Changelog v5.1.1 "Xmas Pro Max" Edition
+
+## IMPROVEMENTS
+
+* The "+" buttons will no longer appear in the camp screen when you hit the retinue limit (ty atmus81)
+* PoV now Correctly enforces latest legends and modern hooks
+
+## FIXES
+
+* Fixed an issue with new PoV dog armors causing a variety of issues when interacting with Woditor, SSU, Rotu and potentially other mods. (ty abyss)
+* Fix the mutation table retinue not appearing in the camp (now it also has its own custom location) (ty atmus81)
+
 ## Changelog v5.1.0 "Xmas Pro Max" Edition
 
-*The festive update got a little out of hand. Swathes of new stuff, tweaks and changes. Honestly its too much to describe, but ill do a brief tldr below. If that changelog is too much to read for you, just look for the different titles in bold and read whatever catches your eye. Enjoy!! (Update includes angry monks that will punch your shit so behave)*
+*The festive update got a little out of hand. Swathes of new stuff, tweaks and changes. Honestly, it's too much to describe, but I'll give you a brief TL;DR below. If that changelog is too much to read for you, just look for the different titles in bold and read whatever catches your eye. Enjoy!! (Update includes angry monks that will punch your shit, so behave)*
 
-*TLDR Changelog: Functional Noble House Traits, Vast economic difficulty changes and new applications of it. Crisis additions. General progression rework. Some new enemies coming with new items. Implementation of Block into PoV systems and reworks. New PoV Font which is toggleable. Custom enemy vattghern AI. Lots of rebalancing, QoL improvements like crafting menu searchbar and brand new PoV Fonts, and fixes*
+*TL;DR: Functional noble house traits. Big changes to economic difficulty and what it affects. Crisis additions. General progression rework. Some new enemies coming with new items. Implementation of Block into PoV systems and reworks. Custom enemy Vatt'ghern AI. Lots of rebalancing, quality-of-life improvements like a crafting search box and optional PoV Fonts, and fixes.*
 
 ### NEW FEATURES
 
-* **Noble house traits now affect their settlements.** Move between houses to find different recruits, prices, services, and market stock. When entering a town, its UI you will be able to find its owner's name, their traits, and by hovering over them, what they do (you can also hover over the same traits in the relations screen).
+* **Noble house traits now affect their settlements.** Move between houses to find different recruits, prices, services, and market stock. The town screen shows the owner's name and traits. Hover over the traits there or on the relations screen to see what they do.
   * **Warmonger** gives +30% Combat and −30% Offended by Violence recruit weights, −20% food, medicine, and ammunition stock, and −10% hiring and tryout costs.
   * **Schemer** loses positive relations 30% faster and offers tavern rumours at half price, with better odds of useful information. From day 35, each house can sponsor one hostile mercenary company, loyal only to them. The daily chance rises with campaign age and combat difficulty. The company patrols for a few days. After it returns or is destroyed, the house waits for a while before rolling again.
   * **Sheriff** gives 10% better buy and sell prices at 70+ moral reputation and 10% worse prices at 30 or below. Contracts pay 15% more. Black market prices are 15% worse. Religious recruits gain weight while outlaw recruits lose it.
-  * **Collector** pays 15% more for valuables, monster parts, and goods crafted from monster parts. Educated recruits are more common. Random monster parts might appear in their settlemtns, with higher chances for civilian settlements (not castles), and larger ones. The marketplace also has a 10% chance per restock to add a named item. Named items cost and sell for 10% more.
+  * **Collector** pays 15% more for valuables, monster parts, and goods crafted from monster parts. Educated recruits are more common. Random monster parts might appear in their settlements, with higher chances for civilian settlements and larger settlements. The marketplace also has a 10% chance per restock to add a named item. Named items cost and sell for 10% more.
   * **Tyrant** has 20% fewer recruits, 30% more weight for Noble backgrounds, and 15% lower item availability.
   * **Man of the People** has 30% more weight for Lowborn backgrounds, 15% cheaper town services, 10% more food stock, and 10% lower food prices in both directions.
-  * **Marauder** rewards low moral reputation with 10% better prices and penalizes high reputation by the same amount. Outlaw backgrounds gain 30% weight. The market contains more weapons and armor than usual, even potentially some mid-tier ones, but they are damaged. "loot" - type valuable items might also be found there.
-* **Crisis Economy and Post-Crisis Recovery.** During a crisis, every settlement is affected. Buying prices rise 10%, selling prices fall 10%, item availability falls 15%, town services cost 20% more, and recruit availability rises 15%. When the crisis ends, all five changes reverse for three days. In the settlement's screen hover over a new ui element at the top left for the description and modifiers of these effects, and to see if they are in effect.
+  * **Marauder** rewards low moral reputation with 10% better prices and penalizes high reputation by the same amount. Outlaw backgrounds gain 30% weight. The market contains more weapons and armor than usual, even potentially some mid-tier ones, but they are damaged. "loot"-type valuable items might also be found there.
+* **Crisis Economy and Post-Crisis Recovery.** During a crisis, every settlement is affected. Buying prices rise 10%, selling prices fall 10%, item availability falls 15%, town services cost 20% more, and recruit availability rises 15%. When the crisis ends, all five changes reverse for three days. Hover over the icon at the top left of the settlement screen to see which effect is active and what it does.
 * **New Settlement Situations:**
    * **Field Hospital.** A new situation for non-southern settlements with a temple. Available recruits increase 20%, and the potential recruit pool gains Monks, Anatomists, Surgeons, and Inventors. Medicine costs twice as much and is half as available. Temple treatment is 35% cheaper and takes one extra day off injuries.
    * **Pirates!** Non-southern coastal settlements can be hit for four days, with smaller communities more likely to suffer. Buy prices rise 10%, sell prices fall 10%, and food availability is halved. Food gets a further 30% penalty in each direction. Fishermen and Raiders are more likely recruits. Sea travel costs six times as much if either port has the situation, with one surcharge per route.
@@ -22,22 +34,22 @@
 
 ### NEW ENEMIES
 
-* **Brigand Brawler.** A heavily armoured unarmed striker in brigand parties. He is focused on disrupting his enemies, especially with setting up and making good use of the kick skill. He has a 40% chance to drop his **Brigand Gauntlets**, a new item he has equipped, and increases his punch damage output and especially efficiency vs armor. Only one may appear per enemy party, where eligible.
+* **Brigand Brawler.** A heavily armoured unarmed striker in brigand parties. He is focused on disrupting his enemies, especially by setting up and using Kick. He has a 40% chance to drop his **Brigand Gauntlets**, which boost his punch damage and effectiveness against armour. Only one may appear per enemy party, where eligible.
 * **Silver Cloud Disciple.** A southern warrior monk who appears with Nomads and PoV mercenary companies. He fights in light robes and a covered helm, uses chokes and other disruptive attacks, and is overall quite resilient thanks to his great reflexes. He has a 40% chance to drop his **Monk Wraps**, a new item that he also has equipped, focused on boosting choke. They are limited to one per company.
 * **Heavy Armoured Wardog and Spiked Warhound.** Noble and mercenary companies can field heavy armoured wardogs. Large northern parties can field up to two spiked warhounds, and mercenary companies can field up to one of each armoured variant. The spiked dog kit and the equipped warhound are also rare kennel finds. (The Spiked Warhound uses a new dog armor, explained further below, granting good armor to both its body and head)
-* **Rogue Vatt'ghern's AI** Now has its own combat AI and makes better use of Signs, positioning, and follow-up attacks. It always drops a random basic mutagen and has a 5% chance to drop a Trial of the Grasses. (Instead of the past where he dropped a Trial all the time)
+* **Rogue Vatt'ghern.** Now has its own combat AI and makes better use of Signs, positioning, and follow-up attacks. It always drops a random basic mutagen and has a 5% chance to drop a Trial of the Grasses, which used to be guaranteed.
 
 ### OVERHAUL
-*In general, with this update, I did attempt to change how progression works in the game, hopefully to delay the lategame scaling of the player, and to also encourage more careful engagement with the game's economy, and more meaningful economic choices.*
+*In general, with this update, I did attempt to change how progression works in the game, hopefully to delay the late-game scaling of the player, and to also encourage more careful engagement with the game's economy, and more meaningful economic choices.*
 
 * **Armour protection (PoV's effect) and Block**
   * Protection against penetrating damage uses the current armour on the location hit. For player characters, it reaches 25% at the head and 30% at the body at 500 armour.
   * Innately fully direct attacks such as Puncture and Bront retain their bypass. Attacks that reach full penetration through stacked bonuses still face armour protection. The tooltip shows actual head and body armour and the calculated protection.
   * Each 100 points of combined current armour grants +1 Block, up to +10.
 * **Battle XP Rework**
-  * The general idea was to slow down rapid snowballing in some cases, and curate progression so fighting non-human enemies is more worthwhile. Humans used to be both lootbags and grant lots of XP. Small size or solo companies levelled up very quickly. Here are the tweaks:
+  * The general idea was to slow down rapid snowballing in some cases, and curate progression so fighting non-human enemies is more worthwhile. Humans used to be both loot bags and grant lots of XP. Small companies and solo characters levelled up very quickly. Here are the tweaks:
   * XP gain reduced for smaller companies, up to 5 members. Each individual soldier still earns more XP than in larger companies, but the previous gap between them was vastly reduced.
-  * Human enemies now overall give less XP when defeated, from -25% to -35% depending on compat difficulty. The intention is to incentivise fighting other kinds of enemies, that while they might offer less loot, and maybe with less risk too, they will offer more XP.
+  * Human enemies now overall give less XP when defeated, from -25% to -35% depending on combat difficulty. The intention is to incentivise fighting other kinds of enemies, that while they might offer less loot, and maybe with less risk too, they will offer more XP.
   * Overall XP gain was very slightly reduced as well, impacting mostly higher difficulties.
 * **Economic difficulty.** 
 *Various game systems that interact with money now scale with the chosen economic setting. Camp activities are also affected by the economic settings, as well as enemy loot*
@@ -63,7 +75,7 @@
     * Salvaging: ×1.10 / ×1.00 / ×0.90 / ×0.80 for both work and tools recovered.
 * **Professions and reading**
   * Literacy starts with room for two reads. Skill books, ancient scrolls, and Legends' training, experience, and natural talent scrolls share the same lifetime limit and reading burnout rules. Background bonuses still apply.
-  * Expanded access of "Field Surgery" to Monks, Valas, Druids, Commander Rangers, Vatt'ghern, and PoV Seers. Valas and Druids also know Bandage Bales. 
+  * Expanded access to "Field Surgery" to Monks, Valas, Druids, Commander Rangers, Vatt'ghern, and PoV Seers. Valas and Druids also know Bandage Bales. 
   * PoV Seers start with Herbcraft and can progress to Alchemy. 
   * Healing, Bandage Bales, and background descriptions explain which characters can advance to get these two perks important for PoV.
   * Only Inventors can make prosthetics. Their background tooltip explains that they can make them for injured brothers.
@@ -71,18 +83,18 @@
 
 ### IMPROVEMENTS / QOL
 
-* **PoV Fonts** Replaces the 3 Fonts Vanilla choices with 7 different curated fonts for PoV. Their intended style overall is intended to have a little bir more "character" than simple text, with a book/fantasy style overall. Toggleable at any moment in PoV options
+* **PoV Fonts.** Replaces vanilla's three fonts with seven PoV fonts chosen for a bookish fantasy style. You can toggle them at any time in PoV options.
 * Added a **recipe search box** to the camp crafting list. Search respects the active category and resets pagination when the query changes.
 * The town screen shows the northern owner's banner, name, and trait tooltips. The owner's panel uses dark oak with PoV UI on and a black background with it off. 
-* The company's banner hangs at the top right of  the camp screen. 
+* The company's banner hangs at the top right of the camp screen. 
 * Standardized the bullet symbol in affected tooltips (in some cases I just used * which does not look as nice).
 * PoV UI Improvements:
   * PoV's Inventory UI will no longer be distorted on low resolutions or high UI Scale rates.
   * The different camp activity buttons are now also changed by the optional PoV UI. 
-  * Reworked the wide dialog and obituary backgrounds for their actual dimensions, their texture will no longer appear "Stretched". 
+  * Reworked the wide dialog and obituary backgrounds at their actual dimensions so the textures no longer look stretched. 
   * Updated tactical HUD and title screen art. 
 * Improved main-menu art and raised its resolution for monitors over 1080p.
-* Named PoV accessories and armour attachments display applicable roll ranges through the Legends setting. Darkened range text and improved the lighter range text inside armour bars to make it more Visible.
+* Named PoV accessories and armour attachments display applicable roll ranges through the Legends setting. Darkened range text and improved the lighter range text inside armour bars to make it more visible.
 * Updated the economic difficulty descriptions and the character screen's **Books and Scrolls** and **Scrolls Read** labels. The Historian counts both books and scrolls toward their study bonuses.
 * Refreshed autopsy icons with dark reddish leather and corpse icons with candlelit linen backgrounds. 
 * (For Modders) Moved autopsy, corpse, enemy, and mutagen art into separate folders and updated the references. 
@@ -93,9 +105,9 @@
 
 * **Settlement situations (Changes I made, these are not their entire effects)**
   * **Word of Mouth:** +25% recruits instead of +50%, and 10% cheaper medicine. 
-  * **Abducted Children:** +15% buying prices and −15% selling prices instead of 25. 
+  * **Abducted Children:** +15% buying prices and −15% selling prices instead of 25%. 
   * **Bread and Games:** 20% cheaper food. 
-  * **Disappearing Villagers:** +15% item availability instead of 10.
+  * **Disappearing Villagers:** +15% item availability instead of 10%.
   * **Cultist Procession:** +10% recruits and two PoV Mutant draft entries. 
   * **Public Executions:** +10% item availability and four Executioner entries, using the southern background where appropriate. 
   * **Refugees:** +5% buying prices.
@@ -112,7 +124,7 @@
   * **Rallied Militia** and **Disbanded Troops** add Men-at-Arms regardless of origin
   * **Sickness** adds PoV Mutants
   * **Slave Revolt** adds a Gladiator draft entry. 
-  * **Mercenaries for Hire and Rallied Militia** Tooltips mention the situations they can clear.
+  * **Mercenaries for Hire and Rallied Militia** tooltips mention the situations they can clear.
 * **Dog combat**
 *Wardogs were tweaked, with the intention of overall improving their battle presence*
   * Wardogs have 60 HP and 12 AP, sighthounds have 50 HP and 13 AP, and warhounds have 80 HP and 11 AP. Rebalanced each breed's Fatigue, Resolve, Melee Skill, defenses, and Initiative.
@@ -127,7 +139,7 @@
   * Armoured enemy dogs can drop their armour upgrade. Spiked warhounds roll 3%, and the other supported variants roll 2%.
 * **Equipment**
   * The **Executioner's Sword** deals 90–125 damage with 130% armour effectiveness and 20% armour ignore. The named variant rolls from the new base stats.
-  * Replaced the vanilla named Buckler's art with carved wood and bronze, including damaged and destroyed sprites. It rolls 30–60 durability. The PoV named Steel Buckler rolls 60–80, 
+  * Replaced the vanilla named Buckler's art with carved wood and bronze, including damaged and destroyed sprites. It rolls 30–60 durability. The PoV named Steel Buckler rolls 60–80 durability. 
   * Both PoV Steel Bucklers grant 7 base Block. Heater Shields grant 12, Kite Shields 14, and Tower and Orc Heavy Shields 18.
   * The **Brigand Gauntlet** (new item) has a base value of 1,750. Punches deal 12–24 damage with 90% armour effectiveness and 20% armour ignore. The gauntlet adds 4–8 choke damage, +3 Block, and stacking 2-point bleed on punches that deal HP damage. It costs 2 Fatigue and can appear on black markets.
   * **Monk Wraps** (new item) have a base value of 1,000. Punches deal 9–18 damage with 55% armour effectiveness and 15% armour ignore. The wraps add 12–18 choke damage and +3 Initiative and Resolve, with no Fatigue penalty. They can appear in southern markets and on black markets.
@@ -141,7 +153,7 @@
   * Bront and Magic Missile ignore 50% of Block at base. Heartpiercer ignores 40%, and Halfsword ignores 20%. Magic Missile continues to benefit from the existing perk and mastery bonuses.
   * Orc mutations bypass 25% of Block, or 50% with Orc Charge. 
   * Base Schrat grants +3 Block and the upgraded mutation +7. 
-  * Ifrit mutations grants +5. 
+  * Ifrit mutations grant +5. 
   * Both Unhold mutations grant +10 at full HP. (Enemy mutations also use the new effects.)
   * Vatt'ghern poison cuts Block by 25%. 
   * Footmen gain +2 Block, Shieldmaidens +3, and Kingsguards and Retired Soldiers +1. 
@@ -156,7 +168,7 @@
   * **Reaper** gains +5 Threat with a scythe and 10% more area attack accuracy and damage.
   * **Game Hunter** helps with hunting at the Supply Tent and has its minimum bow damage adjusted. 
   * **Hexenjager** gains +5 Resolve against mental attacks. 
-  * **Harvester** Corrected injury-threshold check and capped improvised Gravedigging at five corpses.
+  * **Harvester.** Corrected injury-threshold check and capped improvised Gravedigging at five corpses.
   * **Fast Adaptation** still grants +10% hit chance per stack and refunds at most 1 AP. 
   * Night Owl and Night Blind now join the random enemy trait pool, alongside Pluviophile.
 
@@ -176,11 +188,11 @@
 * Fixed Axii using the wrong chance for Stun. 
 * Aard and Igni use their targeting logic when evaluating a move and cast.
 * Fixed Joint Cover's effect hooks and Ironmonger's hammer Fatigue discount applying to the wrong attacks. Fixed the blue southern veil's appearance in battle and the missing head armour on spiked dogs.
-* Fixed raw colour codes in the obituary when a mutant killed a brother
+* Fixed raw colour codes in the obituary when a mutant killed a brother.
 * Fixed the misaligned pause overlay.
 * Narrow inventory layouts now use their correctly proportioned backgrounds.
-* Fixed PoV Background having a male body even if they roll as a female (ty atmus81)
-* Fixed the Yrden Sign unintentionally affecting allies too (ty atmus81)
+* Fixed PoV recruits using a male body after rolling female (ty atmus81).
+* Fixed the Yrden Sign unintentionally affecting allies (ty atmus81).
 
 # v5.0.2 "Fk it we Ball" Edition
 

@@ -1,4 +1,5 @@
 this.pov_spiked_dog_armor <- this.inherit("scripts/items/armor/armor", {
+
 	m = {},
 
 	function create()
